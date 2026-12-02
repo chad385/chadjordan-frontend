@@ -23,6 +23,11 @@ function estimateReadingTime(body: string | null): number {
   return Math.max(1, Math.ceil(words / 200));
 }
 
+function heroImageUrl(value: string | null | undefined): string | null {
+  const url = value?.trim();
+  return url ? url : null;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -78,6 +83,7 @@ export default async function ArticlePage({
   const readingTime = estimateReadingTime(article.body);
   const publishedAt = article.published_at || article.created_at;
   const articleTags = (article.semantic_tags || []).slice(0, 4);
+  const heroImage = heroImageUrl(article.featured_image_url);
 
   return (
     <main>
@@ -116,12 +122,12 @@ export default async function ArticlePage({
         </div>
       </section>
 
-      <section className="px-6 pb-10">
-        <div className="max-w-5xl mx-auto">
-          {article.featured_image_url ? (
+      {heroImage && (
+        <section className="px-6 pb-10">
+          <div className="max-w-5xl mx-auto">
             <div className="overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03]">
               <Image
-                src={article.featured_image_url}
+                src={heroImage}
                 alt={article.title}
                 width={1792}
                 height={1024}
@@ -129,28 +135,9 @@ export default async function ArticlePage({
                 priority
               />
             </div>
-          ) : (
-            <div className="grid gap-px rounded-[2rem] border border-white/10 bg-white/10 p-px md:grid-cols-[1.15fr_0.85fr]">
-              <div className="min-h-[260px] rounded-[1.85rem] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--neutral-50)_8%,transparent),color-mix(in_srgb,var(--neutral-50)_3%,transparent))] px-8 py-8 flex flex-col justify-between">
-                <span className="inline-flex w-fit rounded-full border border-white/10 bg-black/25 px-3 py-1 text-[0.68rem] font-medium text-white/45">
-                  Editorial visual
-                </span>
-                <p className="max-w-[18ch] text-base leading-relaxed text-neutral-300">
-                  Add a hero image, abstract texture, illustration, or brand visual here.
-                </p>
-              </div>
-              <div className="min-h-[260px] rounded-[1.85rem] bg-[linear-gradient(180deg,color-mix(in_srgb,var(--neutral-50)_5%,transparent),color-mix(in_srgb,var(--neutral-50)_1.8%,transparent))] px-8 py-8 flex flex-col justify-between">
-                <span className="inline-flex w-fit rounded-full border border-white/10 bg-black/25 px-3 py-1 text-[0.68rem] font-medium text-white/45">
-                  Starter article
-                </span>
-                <p className="max-w-[18ch] text-base leading-relaxed text-neutral-300">
-                  This layout is intentionally clean so your actual content and voice can carry the page.
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+          </div>
+        </section>
+      )}
 
       <section className="px-6 pb-16">
         <div className="max-w-5xl mx-auto grid gap-10 xl:grid-cols-[minmax(0,1fr)_260px]">
