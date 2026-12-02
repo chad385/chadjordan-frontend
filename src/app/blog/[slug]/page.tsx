@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getOptimizedImageUrl } from '@/lib/image-loader';
+import { heroImageUrl } from '@/lib/hero-image';
 import { unlinkRetiredArticles } from '@/lib/article-links';
 import { createAdminClient } from '@/lib/supabase/server';
 import { absoluteUrl, DEFAULT_OG_PATH, getSiteUrl } from '@/lib/site-url';
@@ -21,11 +22,6 @@ function estimateReadingTime(body: string | null): number {
   if (!body) return 5;
   const words = body.replace(/<[^>]*>/g, '').split(/\s+/).length;
   return Math.max(1, Math.ceil(words / 200));
-}
-
-function heroImageUrl(value: string | null | undefined): string | null {
-  const url = value?.trim();
-  return url ? url : null;
 }
 
 export async function generateMetadata({

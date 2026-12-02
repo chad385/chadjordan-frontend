@@ -8,6 +8,7 @@ import { NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateRequest, unauthorizedResponse } from "@/lib/api/auth";
 import { jsonResponse, errorResponse, notFoundResponse } from "@/lib/api/response";
+import { heroImageUrl, isPublishWithoutHeroImage, MISSING_HERO_IMAGE_MESSAGE } from "@/lib/hero-image";
 import { toPublicContent } from "@/lib/public-content";
 
 export async function GET(
@@ -45,6 +46,29 @@ export async function PATCH(
   const body = await request.json();
 
   const supabase = createAdminClient();
+
+  // Publishing requires a hero image already on the row, or one in this request.
+  // Image generation lives on the backend.
+  if (body.status === "published") {
+    const imageProvided = Object.prototype.hasOwnProperty.call(body, "featured_image_url");
+    let featuredImageUrl: unknown = imageProvided ? body.featured_image_url : undefined;
+
+    if (!heroImageUrl(featuredImageUrl)) {
+      const { data: existing, error: lookupError } = await supabase
+        .from("content_objects")
+        .select("featured_image_url")
+        .eq("slug", slug)
+        .maybeSingle();
+
+      if (lookupError) return errorResponse(lookupError.message, 500);
+      if (!existing) return notFoundResponse("Content");
+      if (!imageProvided) featuredImageUrl = existing.featured_image_url;
+    }
+
+    if (isPublishWithoutHeroImage(body.status, featuredImageUrl)) {
+      return errorResponse(MISSING_HERO_IMAGE_MESSAGE, 409);
+    }
+  }
 
   // If publishing for the first time, set published_at
   if (body.status === "published" && !body.published_at) {
