@@ -14,6 +14,7 @@ import { NextRequest } from "next/server";
 import { createAdminClient } from "@/lib/supabase/server";
 import { authenticateRequest, unauthorizedResponse } from "@/lib/api/auth";
 import { jsonResponse, errorResponse, paginatedResponse, parsePagination } from "@/lib/api/response";
+import { isPublishWithoutHeroImage, MISSING_HERO_IMAGE_MESSAGE } from "@/lib/hero-image";
 import { toPublicContent } from "@/lib/public-content";
 import type { Enums } from "@/types/database";
 
@@ -68,6 +69,11 @@ export async function POST(request: NextRequest) {
   // Validate required fields
   if (!body.slug || !body.title) {
     return errorResponse("slug and title are required");
+  }
+
+  // Publishing requires a hero image. Image generation lives on the backend.
+  if (isPublishWithoutHeroImage(body.status, body.featured_image_url)) {
+    return errorResponse(MISSING_HERO_IMAGE_MESSAGE, 409);
   }
 
   const supabase = createAdminClient();
