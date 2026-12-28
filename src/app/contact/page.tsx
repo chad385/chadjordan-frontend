@@ -1,63 +1,58 @@
 import type { Metadata } from 'next';
-import LeadForm from '@/components/compound/LeadForm';
-import { absoluteUrl, configuredSiteUrl, DEFAULT_OG_PATH } from '@/lib/site-url';
-
-const SITE = configuredSiteUrl();
-const TITLE = 'Contact — Chad Jordan · Studio';
-const DESCRIPTION = 'Start a conversation. A 90-minute Strategic Session, and a one-page brief in your hands within 48 hours.';
-const OG_IMAGE = absoluteUrl(DEFAULT_OG_PATH, SITE);
+import ResumeLink from '@/components/contact/ResumeLink';
+import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: 'Contact',
+  description: 'Email, LinkedIn, and résumé for Chad Jordan.',
   alternates: { canonical: '/contact' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE}/contact`,
-    images: [{ url: OG_IMAGE, alt: 'Chad Jordan · Studio' }],
-  },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
 };
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen px-6 pt-40 pb-28">
-      <div className="max-w-[900px] mx-auto w-full">
-        <p className="label">Contact</p>
-        <h1 className="font-heading text-white mt-5 leading-[1.05] max-w-[18ch]"
-          style={{ fontSize: 'clamp(2.2rem, 5vw, 4rem)', fontWeight: 400 }}>
-          Start a <em>conversation.</em>
-        </h1>
-        <p className="text-text-muted mt-6 max-w-[56ch] text-[1.05rem] leading-relaxed">
-          Ninety minutes. One decision. A one-page brief in your hands within 48 hours — credited toward whatever
-          comes next. Leave your details and I&rsquo;ll be in touch.
-        </p>
-
-        <div className="mt-10">
-          <LeadForm source="contact" />
-        </div>
-
-        <div className="grid gap-px mt-16 sm:grid-cols-2" style={{ background: 'var(--border-hairline)' }}>
-          <div className="p-6" style={{ background: 'var(--surface-page)' }}>
-            <span className="label !text-[0.6rem] text-text-accent">Direct</span>
-            <p className="text-text-muted mt-3 text-[0.95rem] leading-relaxed">
-              Prefer email? Reach me at{' '}
-              <a className="text-white hover:text-text-accent transition-colors" href="mailto:hello@chadjordan.studio">
-                hello@chadjordan.studio
-              </a>.
+    <main>
+      <section className="band-dark min-h-[calc(100svh-7.5rem)] border-b border-[color:var(--hairline-dark)]">
+        <div className="mx-auto grid min-h-[calc(100svh-7.5rem)] max-w-[1440px] lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="border-b border-[color:var(--hairline-dark)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
+            <p className="label">Contact ///</p>
+            <h1 className="display mt-4 text-[clamp(3.2rem,8vw,6.6rem)]">
+              A direct line
+              <br />
+              is enough<span className="text-[color:var(--signal)]">.</span>
+            </h1>
+            <p className="mt-6 max-w-[42ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.74)]">
+              For professional conversations, use email or LinkedIn. The résumé is available as a PDF.
             </p>
           </div>
-          <div className="p-6" style={{ background: 'var(--surface-page)' }}>
-            <span className="label !text-[0.6rem] text-text-accent">Elsewhere</span>
-            <p className="text-text-muted mt-3 text-[0.95rem] leading-relaxed">
-              <a className="text-white hover:text-text-accent transition-colors" href="https://csgpro.app" target="_blank" rel="noreferrer">csgpro.app</a>
-              {' · '}
-              <a className="text-white hover:text-text-accent transition-colors" href="https://linkedin.com/in/chad-jordan-388ab624" target="_blank" rel="noreferrer">LinkedIn</a>
-            </p>
+          <div className="px-5 py-10 lg:px-8 lg:py-16">
+            <p className="font-[family-name:var(--font-heading)] text-5xl leading-none text-[color:var(--signal)]">+</p>
+            <dl className="mt-10 space-y-8">
+              <div className="border-t border-[color:var(--hairline-dark)] pt-5">
+                <dt className="label">Email</dt>
+                <dd className="mt-3 font-[family-name:var(--font-mono)] text-[0.92rem] uppercase tracking-[0.06em]">
+                  <a className="site-link-on-dark" href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                  </a>
+                </dd>
+              </div>
+              <div className="border-t border-[color:var(--hairline-dark)] pt-5">
+                <dt className="label">LinkedIn</dt>
+                <dd className="mt-3 font-[family-name:var(--font-mono)] text-[0.92rem] uppercase tracking-[0.06em]">
+                  <a className="site-link-on-dark" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                    LinkedIn ↗
+                  </a>
+                </dd>
+              </div>
+              <div className="border-t border-[color:var(--hairline-dark)] pt-5">
+                <dt className="label">Résumé</dt>
+                <dd className="mt-3 font-[family-name:var(--font-mono)] text-[0.92rem] uppercase tracking-[0.06em]">
+                  <ResumeLink className="site-link-on-dark" />
+                </dd>
+              </div>
+            </dl>
           </div>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

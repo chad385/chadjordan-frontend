@@ -1,37 +1,57 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import ResumeLink from '@/components/contact/ResumeLink';
+import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/site';
 
 export default function Footer() {
-  return (
-    <footer className="px-6 pt-16 pb-12 hairline" style={{ borderTop: '0.5px solid var(--border-hairline)' }}>
-      <div className="max-w-[1200px] mx-auto">
-        {/* The close — on every page. */}
-        <p className="font-heading text-3xl md:text-4xl text-white max-w-[18ch] leading-[1.1]">
-          Look like what you already <em className="pivot">are.</em>
-        </p>
-        <div className="mt-8">
-          <Link
-            href="/contact"
-            className="label !text-[0.62rem] inline-block border px-5 py-3 !text-text-accent hover:bg-[color:var(--brand-accent)] hover:!text-[color:var(--surface-page)] transition-colors"
-            style={{ borderColor: 'var(--border-accent-soft)' }}
-          >
-            Start a conversation →
-          </Link>
-        </div>
+  const pathname = usePathname();
+  const showClose = pathname !== '/contact';
 
-        <div
-          className="mt-14 pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 hairline"
-          style={{ borderTop: '0.5px solid var(--border-hairline)' }}
-        >
-          <span className="font-heading text-white">
-            Chad Jordan <span className="text-text-accent">·</span> Studio
-          </span>
-          <p className="label !tracking-[0.16em] !text-[0.62rem] text-white/45">
-            Nothing invented. Only what&rsquo;s true.
-          </p>
-          <ul className="flex gap-6 text-[0.85rem] text-white/55">
-            <li><Link className="hover:text-white transition-colors" href="/blog">Journal</Link></li>
-            <li><a className="hover:text-white transition-colors" href="https://csgpro.app" target="_blank" rel="noreferrer">csgpro.app</a></li>
-            <li><a className="hover:text-white transition-colors" href="https://linkedin.com/in/chad-jordan-388ab624" target="_blank" rel="noreferrer">LinkedIn</a></li>
+  return (
+    <footer>
+      {showClose ? (
+        <section className="band-dark border-t border-[color:var(--hairline-dark)]">
+          <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="border-b border-[color:var(--hairline-dark)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
+              <p className="label">Contact ///</p>
+              <h2 className="display mt-4 text-[clamp(3.2rem,8vw,6.4rem)]">
+                Direct line<span className="text-[color:var(--signal)]">.</span>
+              </h2>
+            </div>
+            <div className="flex flex-col justify-between px-5 py-10 lg:px-8 lg:py-16">
+              <p className="font-[family-name:var(--font-heading)] text-5xl leading-none text-[color:var(--signal)]">+</p>
+              <ul className="mt-10 space-y-4 font-[family-name:var(--font-mono)] text-[0.82rem] tracking-[0.08em] uppercase">
+                <li>
+                  <a className="site-link-on-dark" href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                  </a>
+                </li>
+                <li>
+                  <a className="site-link-on-dark" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                    LinkedIn ↗
+                  </a>
+                </li>
+                <li>
+                  <ResumeLink className="site-link-on-dark" />
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <div className="border-t border-[color:var(--hairline-light)] bg-[color:var(--offwhite)]">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-5 py-4 font-[family-name:var(--font-mono)] text-[0.68rem] tracking-[0.12em] uppercase text-[color:var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
+          <Link href="/" className="text-[color:var(--ink)]">
+            Chad Jordan
+          </Link>
+          <p>Philadelphia region // US + EU</p>
+          <ul className="flex gap-5">
+            <li><Link href="/work">Work</Link></li>
+            <li><Link href="/about">About</Link></li>
+            <li><Link href="/contact">Contact</Link></li>
           </ul>
         </div>
       </div>

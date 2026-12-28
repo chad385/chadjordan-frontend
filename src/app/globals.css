@@ -1,15 +1,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
-/* ============================================
-   Digital Home Design Tokens
-   Values are NOT hardcoded here — they're injected as :root custom
-   properties from design-system/tokens.json by src/app/layout.tsx
-   (see src/lib/theme/tokens.ts). This block only maps those variables
-   onto Tailwind's theme namespace so utility classes can consume them.
-   To change the theme, edit design-system/tokens.json, not this file.
-   ============================================ */
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -17,21 +8,6 @@
   --color-brand-secondary: var(--brand-secondary);
   --color-brand-accent: var(--brand-accent);
   --color-brand-highlight: var(--brand-highlight);
-  --color-neutral-50: var(--neutral-50);
-  --color-neutral-100: var(--neutral-100);
-  --color-neutral-200: var(--neutral-200);
-  --color-neutral-300: var(--neutral-300);
-  --color-neutral-400: var(--neutral-400);
-  --color-neutral-500: var(--neutral-500);
-  --color-neutral-600: var(--neutral-600);
-  --color-neutral-700: var(--neutral-700);
-  --color-neutral-800: var(--neutral-800);
-  --color-neutral-900: var(--neutral-900);
-  --color-neutral-950: var(--neutral-950);
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-error: var(--color-error);
-  --color-info: var(--color-info);
   --color-surface-page: var(--surface-page);
   --color-surface-card: var(--surface-card);
   --color-surface-elevated: var(--surface-elevated);
@@ -39,40 +15,32 @@
   --color-text-muted: var(--text-muted);
   --color-text-accent: var(--text-accent);
   --color-hairline: var(--border-hairline);
-
-  /* Rebind Tailwind's built-in white/black to the neutral scale so every
-     plain text-white / bg-black / border-white-with-opacity utility already
-     used across the components is token-driven with no per-usage rewrite —
-     editing tokens.json's neutral.50 / neutral.950 propagates everywhere. */
-  --color-white: var(--neutral-50);
-  --color-black: var(--neutral-950);
-
-  /* Typography — indirected through :root so the family names come from
-     tokens.json (see layout.tsx), not a literal string here. */
+  --color-ink: #0b0b0c;
+  --color-charcoal: #141416;
+  --color-offwhite: #f4f3ee;
+  --color-panel: #ffffff;
+  --color-signal: #e8431c;
+  --color-signal-dark: #c93614;
+  --color-signal-light: #ff4d24;
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
+}
 
-  /* Radii (exposed for future use — components currently use Tailwind's
-     standard radius scale via arbitrary values, since border radius isn't
-     brand-differentiating the way color/type are) */
-  --radius-token-sm: var(--radius-sm);
-  --radius-token-md: var(--radius-md);
-  --radius-token-lg: var(--radius-lg);
-  --radius-token-xl: var(--radius-xl);
-  --radius-token-2xl: var(--radius-2xl);
-  --radius-token-3xl: var(--radius-3xl);
+:root {
+  --ink: #0b0b0c;
+  --charcoal: #141416;
+  --offwhite: #f4f3ee;
+  --panel: #ffffff;
+  --signal: #e8431c;
+  --signal-dark: #c93614;
+  --signal-light: #ff4d24;
+  --hairline-light: rgba(11, 11, 12, 0.14);
+  --hairline-dark: rgba(244, 243, 238, 0.14);
+}
 
-  /* Shadows */
-  --shadow-sm: var(--shadow-sm);
-  --shadow-md: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
-
-  /* Animation */
-  --animate-duration-fast: var(--animate-duration-fast);
-  --animate-duration-normal: var(--animate-duration-normal);
-  --animate-duration-slow: var(--animate-duration-slow);
-  --ease-default: var(--ease-default);
+html {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -85,112 +53,174 @@ body {
   padding: 0;
 }
 
-/* ============================================================
-   Brand signatures — the four non-negotiables from the tokens
-   note, applied globally so components inherit them:
-   (a) sharp corners, (b) gold-italic pivot word, (c) DM Mono
-   uppercase labels, (d) gold 0.5px hairline rule. Flat/no shadow.
-   ============================================================ */
-
-/* (a) Sharp corners — the starter's components use Tailwind rounded-*
-   utilities; neutralise them so the whole system reads sharp. Genuinely
-   circular elements opt back in with .is-round. */
-[class*="rounded"]:not(.is-round) {
-  border-radius: 0 !important;
+a {
+  color: inherit;
 }
 
-/* (b) The pivot word: any <em> inside a heading is set gold + italic. */
-h1 em, h2 em, h3 em, .pivot {
-  font-style: italic;
-  color: var(--text-accent);
-  font-weight: 500;
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
 }
 
-/* (c) DM Mono uppercase label — eyebrows, meta, tags. */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--offwhite);
+  padding: 0.6rem 0.9rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.display {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
 .label {
   font-family: var(--font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.2em;
-  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  font-size: 0.68rem;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
-/* (d) The signature 0.5px gold hairline. */
-.hairline { border: none; border-top: 0.5px solid var(--border-hairline); }
-.hairline-b { border: none; border-bottom: 0.5px solid var(--border-hairline); }
+.hairline { border: none; border-top: 1px solid var(--border-hairline); }
+.hairline-b { border: none; border-bottom: 1px solid var(--border-hairline); }
+.rule { border-color: var(--hairline-light); }
+.rule-dark { border-color: var(--hairline-dark); }
 
-/* Reveal-on-scroll (matches the old site's .reveal → .visible). */
-.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.site-link {
+  color: var(--signal-dark);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-link:hover {
+  color: var(--ink);
+}
+
+.site-link-on-dark {
+  color: var(--signal-light);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.site-link-on-dark:hover {
+  color: var(--offwhite);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: var(--ink);
+  color: var(--offwhite);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.1rem;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--signal);
+  color: #0b0b0c;
+}
+
+.btn-signal {
+  background: var(--signal);
+  color: #0b0b0c;
+}
+
+.btn-signal:hover {
+  background: var(--ink);
+  color: var(--offwhite);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--signal);
+  color: var(--signal-dark);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.55rem;
+}
+
+.band-dark {
+  background: var(--ink);
+  color: var(--offwhite);
+}
+
+.band-dark .label {
+  color: rgba(244, 243, 238, 0.62);
+}
+
+.band-panel {
+  background: var(--panel);
+}
+
+.film-stage {
+  background: var(--ink);
+  color: var(--offwhite);
+}
+
+.film-stage video,
+.film-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.index-num {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  color: var(--signal);
+}
+
+.home-hero-kicker {
+  color: rgba(244, 243, 238, 0.8);
+}
+
+.home-breaker-cell .index-num,
+.home-breaker-cell .label,
+.home-breaker-cell .home-breaker-open {
+  color: #0b0b0c;
+}
+
+.home-breaker-cell:hover {
+  background: #0b0b0c;
+  color: #f4f3ee;
+}
+
+.home-breaker-cell:hover .index-num,
+.home-breaker-cell:hover .home-breaker-open {
+  color: var(--signal);
+}
+
+.home-breaker-cell:hover .label {
+  color: var(--offwhite);
+}
+
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-}
-
-/* Article body fallback styles.
-   The blog template also uses Tailwind Typography's `prose` classes, but these
-   rules preserve readable hierarchy if the plugin is removed during branding. */
-.article-body {
-  font-size: 1.125rem;
-  line-height: 1.85;
-  color: var(--neutral-300);
-}
-
-.article-body > * + * {
-  margin-top: 1.25rem;
-}
-
-.article-body h2 {
-  margin-top: 2.75rem;
-  margin-bottom: 0.9rem;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  line-height: 1.08;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--neutral-50);
-}
-
-.article-body h3 {
-  margin-top: 2rem;
-  margin-bottom: 0.75rem;
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
-  line-height: 1.18;
-  font-weight: 700;
-  letter-spacing: 0;
-  color: var(--neutral-100);
-}
-
-.article-body p,
-.article-body li {
-  color: var(--neutral-300);
-}
-
-.article-body strong {
-  color: var(--neutral-50);
-  font-weight: 700;
-}
-
-.article-body ul,
-.article-body ol {
-  padding-left: 1.35rem;
-}
-
-.article-body ul {
-  list-style: disc;
-}
-
-.article-body ol {
-  list-style: decimal;
-}
-
-.article-body blockquote {
-  border-left: 2px solid var(--brand-accent);
-  padding-left: 1.25rem;
-  color: var(--neutral-100);
-  font-style: italic;
-}
-
-.article-body a {
-  color: var(--neutral-50);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
