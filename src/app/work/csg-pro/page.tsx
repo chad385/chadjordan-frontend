@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CaseIntro from '@/components/work/CaseIntro';
+import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
 import LayerSchematic from '@/components/work/LayerSchematic';
@@ -104,12 +105,13 @@ export default function CsgProPage() {
             format, and the professional use of the method.
           </p>
           <p>
-            The same discipline — lock the world, then produce — is what later projects such as NORDLYS and Clip Factory
-            depend on.
+            The same discipline — lock the world, then produce — is what later projects such as If I Could, NORDLYS, and
+            Clip Factory depend on.
           </p>
         </div>
       </CaseSection>
 
+      <CasePager slug="csg-pro" />
       <RelatedWork slug="csg-pro" />
     </main>
   );
