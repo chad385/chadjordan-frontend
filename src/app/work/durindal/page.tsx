@@ -4,6 +4,7 @@ import CaseIntro from '@/components/work/CaseIntro';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
 import FilmStage from '@/components/media/FilmStage';
+import NativeStill from '@/components/media/NativeStill';
 import UiFrame from '@/components/media/UiFrame';
 import { DURINDAL_QUOTES, DURINDAL_STILLS, MOSAIC_FILM, getProject } from '@/lib/work';
 
@@ -16,16 +17,23 @@ export const metadata: Metadata = {
 };
 
 export default function DurindalPage() {
-  const [hero, briefing, windowStill, dossier, map, carabiner, duffel] = DURINDAL_STILLS;
+  const [hero, briefing, windowStill, dossier, map, carabiner] = DURINDAL_STILLS;
 
   return (
     <main>
       <CaseIntro
         project={project}
+        visualFit="native"
         visual={
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={project.leadImage} alt={project.leadAlt} className="absolute inset-0 h-full w-full object-cover" />
+            <img
+              src={project.leadImage}
+              alt={project.leadAlt}
+              width={1200}
+              height={896}
+              className="block h-auto w-full"
+            />
           </>
         }
       >
@@ -86,7 +94,7 @@ export default function DurindalPage() {
               <img
                 src="/media/durindal/durindal-mobile-390x844.webp"
                 alt="Durindal website homepage at mobile width"
-                className="w-full h-auto"
+                className="h-auto w-full"
               />
             </div>
             <figcaption className="label mt-3">Mobile · 390×844</figcaption>
@@ -94,44 +102,22 @@ export default function DurindalPage() {
         </div>
       </CaseSection>
 
-      <CaseSection kicker="Brand world" title="Identity, imagery, and objects from the same system." tone="dark">
+      <CaseSection kicker="Brand world" title="Identity and founder imagery from the same system." tone="dark">
         <div className="grid gap-4">
-          <figure>
-            <div className="overflow-hidden bg-[color:var(--charcoal)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={hero.src} alt={hero.alt} className="w-full h-auto" />
-            </div>
-            <figcaption className="label mt-2">{hero.caption}</figcaption>
-          </figure>
-          <div className="grid gap-4 md:grid-cols-2">
-            {[briefing, windowStill].map((still) => (
-              <figure key={still.src}>
-                <div className="overflow-hidden bg-[color:var(--charcoal)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={still.src} alt={still.alt} className="h-full w-full object-cover" />
-                </div>
-                <figcaption className="label mt-2">{still.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {[dossier, map, carabiner].map((still) => (
-              <figure key={still.src}>
-                <div className="aspect-[4/5] overflow-hidden bg-[color:var(--charcoal)]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={still.src} alt={still.alt} className="h-full w-full object-cover" />
-                </div>
-                <figcaption className="label mt-2">{still.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <figure>
-            <div className="overflow-hidden bg-[color:var(--charcoal)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={duffel.src} alt={duffel.alt} className="w-full h-auto" />
-            </div>
-            <figcaption className="label mt-2">{duffel.caption}</figcaption>
-          </figure>
+          <NativeStill {...hero} onDark />
+          <NativeStill {...briefing} onDark />
+          <NativeStill {...windowStill} onDark className="mx-auto w-full max-w-[560px]" />
+        </div>
+      </CaseSection>
+
+      <CaseSection kicker="Brand collateral" title="Dossier, map, and identity as object.">
+        <p className="mb-8 max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+          Tactical dossier, operational map, and identity translated into a machined object. The world, fully inhabited.
+        </p>
+        <div className="grid gap-4">
+          <NativeStill {...dossier} />
+          <NativeStill {...map} />
+          <NativeStill {...carabiner} className="mx-auto w-full max-w-[420px]" />
         </div>
       </CaseSection>
 

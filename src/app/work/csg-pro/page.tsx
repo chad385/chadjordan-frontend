@@ -3,6 +3,7 @@ import CaseIntro from '@/components/work/CaseIntro';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
 import LayerSchematic from '@/components/work/LayerSchematic';
+import InputOutputProof from '@/components/work/InputOutputProof';
 import UiFrame from '@/components/media/UiFrame';
 import { CSG_FORMATS, CSG_PANELS, getProject } from '@/lib/work';
 
@@ -19,10 +20,17 @@ export default function CsgProPage() {
     <main>
       <CaseIntro
         project={project}
+        visualFit="native"
         visual={
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={project.leadImage} alt={project.leadAlt} className="absolute inset-0 h-full w-full object-cover object-top" />
+            <img
+              src="/media/csg-pro/pan-hero.webp"
+              alt="Watch lifestyle sequence output: coastal overlook with locked subject, light, and wardrobe"
+              width={1376}
+              height={768}
+              className="block h-auto w-full"
+            />
           </>
         }
       />
@@ -42,30 +50,10 @@ export default function CsgProPage() {
 
       <CaseSection kicker="The system" title="Seven layers. One coherent world." tone="dark">
         <LayerSchematic />
-        <div className="mt-10">
-          <UiFrame src={CSG_PANELS[4].src} alt={CSG_PANELS[4].alt} caption={CSG_PANELS[4].caption} />
-        </div>
       </CaseSection>
 
-      <CaseSection kicker="Interface" title="The product, shown as it is used.">
-        <div className="space-y-12">
-          <UiFrame src={CSG_PANELS[0].src} alt={CSG_PANELS[0].alt} caption={CSG_PANELS[0].caption} />
-          <div className="grid gap-8 lg:grid-cols-2">
-            <UiFrame
-              src={CSG_PANELS[1].src}
-              alt={CSG_PANELS[1].alt}
-              caption={CSG_PANELS[1].caption}
-              crop={CSG_PANELS[1].crop}
-            />
-            <UiFrame
-              src={CSG_PANELS[2].src}
-              alt={CSG_PANELS[2].alt}
-              caption={CSG_PANELS[2].caption}
-              crop={CSG_PANELS[2].crop}
-            />
-          </div>
-          <UiFrame src={CSG_PANELS[3].src} alt={CSG_PANELS[3].alt} caption={CSG_PANELS[3].caption} />
-        </div>
+      <CaseSection kicker="The unfair advantage" title="Minimal input. Massive output.">
+        <InputOutputProof />
       </CaseSection>
 
       <CaseSection kicker="Formats" title="From a single shot to a reusable world." tone="panel">
@@ -77,6 +65,32 @@ export default function CsgProPage() {
             </li>
           ))}
         </ul>
+      </CaseSection>
+
+      <CaseSection kicker="Inside the interface" title="The product, shown as it is used.">
+        <p className="mb-8 max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+          The screens below are the working product. They support the output above: a brief, a locked world, and a
+          sequence that stays consistent.
+        </p>
+        <div className="grid gap-8 lg:grid-cols-2">
+          <UiFrame src={CSG_PANELS[0].src} alt={CSG_PANELS[0].alt} caption={CSG_PANELS[0].caption} />
+          <UiFrame src={CSG_PANELS[3].src} alt={CSG_PANELS[3].alt} caption={CSG_PANELS[3].caption} />
+          <UiFrame
+            src={CSG_PANELS[1].src}
+            alt={CSG_PANELS[1].alt}
+            caption={CSG_PANELS[1].caption}
+            crop={CSG_PANELS[1].crop}
+          />
+          <UiFrame
+            src={CSG_PANELS[2].src}
+            alt={CSG_PANELS[2].alt}
+            caption={CSG_PANELS[2].caption}
+            crop={CSG_PANELS[2].crop}
+          />
+        </div>
+        <div className="mt-8">
+          <UiFrame src={CSG_PANELS[4].src} alt={CSG_PANELS[4].alt} caption={CSG_PANELS[4].caption} />
+        </div>
       </CaseSection>
 
       <CaseSection kicker="Limits and relevance" title="The system structures direction. Judgment still decides.">

@@ -17,11 +17,11 @@ export default function Footer() {
             <div className="border-b border-[color:var(--hairline-dark)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
               <p className="label">Contact ///</p>
               <h2 className="display mt-4 text-[clamp(3.2rem,8vw,6.4rem)]">
-                Direct line<span className="text-[color:var(--signal)]">.</span>
+                Direct line<span className="text-[color:var(--signal-light)]">.</span>
               </h2>
             </div>
             <div className="flex flex-col justify-between px-5 py-10 lg:px-8 lg:py-16">
-              <p className="font-[family-name:var(--font-heading)] text-5xl leading-none text-[color:var(--signal)]">+</p>
+              <p className="font-[family-name:var(--font-heading)] text-5xl leading-none text-[color:var(--signal-light)]">+</p>
               <ul className="mt-10 space-y-4 font-[family-name:var(--font-mono)] text-[0.82rem] tracking-[0.08em] uppercase">
                 <li>
                   <a className="site-link-on-dark" href={`mailto:${CONTACT_EMAIL}`}>

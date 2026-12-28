@@ -18,14 +18,14 @@ export default function ContactPage() {
             <h1 className="display mt-4 text-[clamp(3.2rem,8vw,6.6rem)]">
               A direct line
               <br />
-              is enough<span className="text-[color:var(--signal)]">.</span>
+              is enough<span className="text-[color:var(--signal-light)]">.</span>
             </h1>
             <p className="mt-6 max-w-[42ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.74)]">
               For professional conversations, use email or LinkedIn. The résumé is available as a PDF.
             </p>
           </div>
           <div className="px-5 py-10 lg:px-8 lg:py-16">
-            <p className="font-[family-name:var(--font-heading)] text-5xl leading-none text-[color:var(--signal)]">+</p>
+            <p className="font-[family-name:var(--font-heading)] text-5xl leading-none text-[color:var(--signal-light)]">+</p>
             <dl className="mt-10 space-y-8">
               <div className="border-t border-[color:var(--hairline-dark)] pt-5">
                 <dt className="label">Email</dt>

@@ -19,9 +19,15 @@
   --color-charcoal: #141416;
   --color-offwhite: #f4f3ee;
   --color-panel: #ffffff;
-  --color-signal: #e8431c;
-  --color-signal-dark: #c93614;
-  --color-signal-light: #ff4d24;
+  --color-signal: #596673;
+  --color-signal-dark: #46525e;
+  --color-signal-light: #8fa1b3;
+  --color-steel: #596673;
+  --color-steel-deep: #46525e;
+  --color-steel-mid: #5d6975;
+  --color-steel-highlight: #657582;
+  --color-steel-light: #8fa1b3;
+  --color-steel-breaker: #4e5b68;
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
@@ -32,9 +38,16 @@
   --charcoal: #141416;
   --offwhite: #f4f3ee;
   --panel: #ffffff;
-  --signal: #e8431c;
-  --signal-dark: #c93614;
-  --signal-light: #ff4d24;
+  --signal: #596673;
+  --signal-dark: #46525e;
+  --signal-light: #8fa1b3;
+  --steel: #596673;
+  --steel-deep: #46525e;
+  --steel-mid: #5d6975;
+  --steel-highlight: #657582;
+  --steel-light: #8fa1b3;
+  --steel-breaker: #4e5b68;
+  --steel-sheen: linear-gradient(90deg, #46525e 0%, #5d6975 35%, #657582 55%, #596673 78%, #46525e 100%);
   --hairline-light: rgba(11, 11, 12, 0.14);
   --hairline-dark: rgba(244, 243, 238, 0.14);
 }
@@ -135,12 +148,12 @@ a {
 
 .btn:hover {
   background: var(--signal);
-  color: #0b0b0c;
+  color: var(--offwhite);
 }
 
 .btn-signal {
   background: var(--signal);
-  color: #0b0b0c;
+  color: var(--offwhite);
 }
 
 .btn-signal:hover {
@@ -151,7 +164,7 @@ a {
 .pill {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--signal);
+  border: 1px solid var(--signal-dark);
   color: var(--signal-dark);
   font-family: var(--font-mono);
   font-size: 0.66rem;
@@ -168,6 +181,10 @@ a {
 
 .band-dark .label {
   color: rgba(244, 243, 238, 0.62);
+}
+
+.band-dark .index-num {
+  color: var(--signal-light);
 }
 
 .band-panel {
@@ -198,10 +215,20 @@ a {
   color: rgba(244, 243, 238, 0.8);
 }
 
+.home-breaker {
+  background: var(--steel-sheen);
+  color: #f4f3ee;
+}
+
+.home-breaker-cell {
+  color: #f4f3ee;
+  border-color: rgba(244, 243, 238, 0.22);
+}
+
 .home-breaker-cell .index-num,
 .home-breaker-cell .label,
 .home-breaker-cell .home-breaker-open {
-  color: #0b0b0c;
+  color: #f4f3ee;
 }
 
 .home-breaker-cell:hover {
@@ -211,7 +238,7 @@ a {
 
 .home-breaker-cell:hover .index-num,
 .home-breaker-cell:hover .home-breaker-open {
-  color: var(--signal);
+  color: var(--signal-light);
 }
 
 .home-breaker-cell:hover .label {

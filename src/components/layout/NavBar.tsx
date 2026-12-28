@@ -41,7 +41,7 @@ export default function NavBar() {
               </Link>
             );
           })}
-          <ResumeLink className="flex items-center border-l border-[color:var(--hairline-light)] bg-[color:var(--signal)] px-5 font-[family-name:var(--font-mono)] text-[0.72rem] tracking-[0.14em] uppercase text-[color:var(--ink)] hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)]" />
+          <ResumeLink className="flex items-center border-l border-[color:var(--hairline-light)] bg-[color:var(--signal)] px-5 font-[family-name:var(--font-mono)] text-[0.72rem] tracking-[0.14em] uppercase text-[color:var(--offwhite)] hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)]" />
         </div>
 
         <button
@@ -73,7 +73,7 @@ export default function NavBar() {
               </li>
             ))}
             <li>
-              <ResumeLink className="block bg-[color:var(--signal)] px-5 py-4 font-[family-name:var(--font-mono)] text-[0.78rem] tracking-[0.14em] uppercase" />
+              <ResumeLink className="block bg-[color:var(--signal)] px-5 py-4 font-[family-name:var(--font-mono)] text-[0.78rem] tracking-[0.14em] uppercase text-[color:var(--offwhite)]" />
             </li>
           </ul>
         </div>

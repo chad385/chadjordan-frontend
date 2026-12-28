@@ -6,14 +6,16 @@ export default function CaseIntro({
   project,
   children,
   visual,
+  visualFit = 'cover',
 }: {
   project: Project;
   children?: ReactNode;
   visual?: ReactNode;
+  visualFit?: 'cover' | 'native';
 }) {
   return (
     <header className="border-b border-[color:var(--hairline-light)]">
-      <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[1.05fr_0.95fr]">
+      <div className={`mx-auto grid max-w-[1440px] lg:grid-cols-[1.05fr_0.95fr] ${visualFit === 'native' ? 'lg:items-start' : ''}`}>
         <div className="border-b border-[color:var(--hairline-light)] px-5 py-10 lg:border-b-0 lg:border-r lg:px-8 lg:py-14">
           <Link href="/work" className="label hover:text-[color:var(--ink)]">
             ← Work
@@ -40,7 +42,7 @@ export default function CaseIntro({
           </dl>
           {children}
         </div>
-        <div className="relative min-h-[320px] bg-[color:var(--ink)]">
+        <div className={visualFit === 'native' ? 'bg-[color:var(--ink)]' : 'relative min-h-[320px] bg-[color:var(--ink)]'}>
           {visual}
         </div>
       </div>

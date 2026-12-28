@@ -87,9 +87,9 @@ export const PROJECTS: Project[] = [
       'Brand, website, and the MOSAIC film treated as one communication system for a complex business proposition.',
     role: 'Writer, strategist, and creative director',
     scope: 'Brand, site, film',
-    cardImage: '/work/durindal/dur_hero.png',
+    cardImage: '/media/durindal/dur-hero.webp',
     cardAlt: 'Durindal brand still: a gloved hand closing a black dossier',
-    leadImage: '/work/durindal/dur_hero.png',
+    leadImage: '/media/durindal/dur-hero.webp',
     leadAlt: 'Durindal brand hero: a gloved hand and a black dossier in low light',
     cardFit: 'cover',
   },
@@ -282,13 +282,176 @@ export const DURINDAL_QUOTES = [
 ] as const;
 
 export const DURINDAL_STILLS: ProjectImage[] = [
-  { src: '/work/durindal/dur_hero.png', alt: 'Durindal brand hero: a figure in low light, the posture of a firm that does not need to announce itself', caption: 'Brand hero' },
-  { src: '/work/durindal/dur_briefing.png', alt: 'Durindal founder imagery from the briefing', caption: 'The briefing' },
-  { src: '/work/durindal/dur_window.png', alt: 'Durindal field intelligence seen through glass', caption: 'Through glass' },
-  { src: '/work/durindal/dur_dossier.png', alt: 'Durindal tactical dossier as brand collateral', caption: 'Dossier' },
-  { src: '/work/durindal/dur_map.png', alt: 'Durindal tactical operational map as brand collateral', caption: 'Operational map' },
-  { src: '/work/durindal/dur_carabiner.png', alt: 'Durindal identity translated into a machined carabiner', caption: 'Identity as object' },
-  { src: '/work/durindal/dur_duffel.png', alt: 'Durindal branded duffel in the field', caption: 'Product in world' },
+  {
+    src: '/media/durindal/dur-hero.webp',
+    alt: 'Durindal brand hero: a gloved hand closing a black dossier in low light',
+    caption: 'Brand hero — GRID 42T / REV 1.2',
+    width: 1200,
+    height: 896,
+  },
+  {
+    src: '/media/durindal/dur-briefing.webp',
+    alt: 'Durindal founder imagery: three figures in a glass-walled briefing',
+    caption: 'The briefing',
+    width: 1376,
+    height: 768,
+  },
+  {
+    src: '/media/durindal/dur-window.webp',
+    alt: 'Durindal field intelligence: a figure reading a tablet through rain-streaked glass',
+    caption: 'Through glass',
+    width: 1024,
+    height: 1024,
+  },
+  {
+    src: '/media/durindal/dur-dossier.webp',
+    alt: 'Durindal brand world: a figure standing in a lit interior, seen through a wet glass facade',
+    caption: 'Interior, after rain',
+    width: 1376,
+    height: 768,
+  },
+  {
+    src: '/media/durindal/dur-map.webp',
+    alt: 'Durindal tactical operational map as brand collateral',
+    caption: 'Operational map',
+    width: 1200,
+    height: 896,
+  },
+  {
+    src: '/media/durindal/dur-carabiner.webp',
+    alt: 'Durindal identity translated into a machined carabiner',
+    caption: 'Identity as object',
+    width: 928,
+    height: 1152,
+  },
+];
+
+export type ProofFrame = ProjectImage & { width: number; height: number };
+
+export type ProofBlock = {
+  n: '01' | '02' | '03';
+  title: string;
+  classification: string;
+  input: string;
+  output: string;
+  frames: ProofFrame[];
+};
+
+export const CSG_PROOF_BLOCKS: ProofBlock[] = [
+  {
+    n: '01',
+    title: 'Watch Lifestyle Sequence',
+    classification: 'Independent system study',
+    input: 'Two reference images and five words.',
+    output:
+      'Full coastal lifestyle campaign — locked subject, light, wardrobe, and macro product fidelity across every frame.',
+    frames: [
+      {
+        src: '/media/csg-pro/pan-hero.webp',
+        alt: 'Watch lifestyle sequence: coastal overlook, locked subject and wardrobe',
+        caption: 'Coastal overlook',
+        width: 1376,
+        height: 768,
+      },
+      {
+        src: '/media/csg-pro/pan-portrait.webp',
+        alt: 'Watch lifestyle sequence: portrait with yellow lenses and the same watch',
+        caption: 'Portrait',
+        width: 1376,
+        height: 768,
+      },
+      {
+        src: '/media/csg-pro/pan-walk.webp',
+        alt: 'Watch lifestyle sequence: the same figure walking a coastal path',
+        caption: 'Coastal walk',
+        width: 1376,
+        height: 768,
+      },
+      {
+        src: '/media/csg-pro/pan-macro-horiz.webp',
+        alt: 'Watch lifestyle sequence: horizontal macro of the watch, strap, and wrist',
+        caption: 'Macro — horizontal',
+        width: 1376,
+        height: 768,
+      },
+      {
+        src: '/media/csg-pro/pan-macro-vert.webp',
+        alt: 'Watch lifestyle sequence: vertical macro of the dial, crown guard, and strap',
+        caption: 'Macro — vertical',
+        width: 800,
+        height: 1328,
+      },
+    ],
+  },
+  {
+    n: '02',
+    title: 'NORDLYS Brand World',
+    classification: 'Independent concept study',
+    input: 'One seven-layer world brief.',
+    output:
+      'Complete outdoor brand world — editorial landscapes, consistent talent, and product atmosphere built from scratch.',
+    frames: [
+      {
+        src: '/media/nordlys/nordlys-02-hero-ridge-profile.webp',
+        alt: 'NORDLYS: profile of a figure on a knife-edge ridge against open sky',
+        caption: 'Ridge profile',
+        width: 816,
+        height: 1456,
+      },
+      {
+        src: '/media/nordlys/nordlys-04-sequence-ridge-peak.webp',
+        alt: 'NORDLYS: the same figure standing at the ridge peak',
+        caption: 'Ridge peak',
+        width: 816,
+        height: 1456,
+      },
+      {
+        src: '/media/nordlys/nordlys-05-sequence-plateau-walk.webp',
+        alt: 'NORDLYS: walking the plateau in the same world',
+        caption: 'Plateau walk',
+        width: 816,
+        height: 1456,
+      },
+      {
+        src: '/media/nordlys/nordlys-10-detail-seam-snap.webp',
+        alt: 'NORDLYS: seam and snap hardware on the parka shell',
+        caption: 'Seam and snap',
+        width: 816,
+        height: 1456,
+      },
+    ],
+  },
+  {
+    n: '03',
+    title: 'Durindal Brand System',
+    classification: 'Client world build',
+    input: 'Founder vision + seven-layer optical grammar.',
+    output:
+      'Cohesive tactical-luxury brand world across environments, physical dossiers, and campaign film.',
+    frames: [
+      {
+        src: '/media/durindal/dur-briefing.webp',
+        alt: 'Durindal brand world: a glass-walled briefing in low light',
+        caption: 'The briefing',
+        width: 1376,
+        height: 768,
+      },
+      {
+        src: '/media/durindal/dur-dossier.webp',
+        alt: 'Durindal brand world: a figure in a lit interior, seen through wet glass',
+        caption: 'Interior, after rain',
+        width: 1376,
+        height: 768,
+      },
+      {
+        src: '/media/durindal/dur-map.webp',
+        alt: 'Durindal operational map as a physical brand dossier',
+        caption: 'Operational map',
+        width: 1200,
+        height: 896,
+      },
+    ],
+  },
 ];
 
 export const NORDLYS_STILLS: Array<ProjectImage & { role: 'hero' | 'sequence' | 'detail' | 'motion' | 'landscape' }> = [
