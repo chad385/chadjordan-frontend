@@ -22,8 +22,8 @@ export default function WorkPage() {
             One approach<span className="text-[color:var(--signal)]">.</span>
           </h1>
           <p className="mt-6 max-w-[52ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
-            CSG PRO is the flagship. Clip Factory, If I Could, Durindal, and NORDLYS show how that kind of judgment
-            moves into film, healthcare awareness, brand experience, and commercial art direction.
+            CSG PRO is the flagship. Clip Factory, Durindal, NORDLYS, and If I Could show how that kind of judgment
+            moves into film, brand experience, commercial art direction, and healthcare awareness.
           </p>
         </div>
       </section>

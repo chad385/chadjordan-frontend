@@ -106,7 +106,7 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1440px] md:grid-cols-3">
           {[
             ['01', 'Healthcare advertising and regulated environments', 'The healthcare work is the professional foundation: briefing, craft, review, and communication that has to hold up in complex regulated environments. That discipline carries into the independent systems work.'],
-            ['02', 'AI Pioneers', 'I participate in an internal AI Pioneers program exploring professional AI integration. The public work on this site — CSG PRO, Clip Factory, If I Could, Durindal, and NORDLYS — is where that exploration is made visible.'],
+            ['02', 'AI Pioneers', 'I participate in an internal AI Pioneers program exploring professional AI integration. The public work on this site — CSG PRO, Clip Factory, Durindal, NORDLYS, and If I Could — is where that exploration is made visible.'],
             ['03', 'Confidentiality', 'Selected professional healthcare advertising work is not publicly displayed due to confidentiality obligations. Independent projects are presented to demonstrate creative capabilities, methodologies and areas of ongoing exploration.'],
           ].map(([n, title, body]) => (
             <article key={n} className="border-b border-[color:var(--hairline-light)] px-5 py-8 md:border-b-0 md:border-r md:last:border-r-0 lg:px-8">

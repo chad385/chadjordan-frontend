@@ -105,7 +105,7 @@ export default function CsgProPage() {
             format, and the professional use of the method.
           </p>
           <p>
-            The same discipline — lock the world, then produce — is what later projects such as If I Could, NORDLYS, and
+            The same discipline — lock the world, then produce — is what later projects such as NORDLYS, If I Could, and
             Clip Factory depend on.
           </p>
         </div>

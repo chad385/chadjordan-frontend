@@ -15,9 +15,9 @@ const HOME_EXPERIENCE =
 export default function HomePage() {
   const flagship = PROJECTS[0];
   const clip = PROJECTS[1];
-  const ifICould = PROJECTS[2];
-  const durindal = PROJECTS[3];
-  const nordlys = PROJECTS[4];
+  const durindal = PROJECTS[2];
+  const nordlys = PROJECTS[3];
+  const ifICould = PROJECTS[4];
 
   return (
     <main>
@@ -55,7 +55,7 @@ export default function HomePage() {
             </Link>
           </div>
           <p className="mt-5 font-[family-name:var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] text-[color:rgba(244,243,238,0.72)]">
-            05 / NORDLYS /// landscape fog
+            04 / NORDLYS /// landscape fog
           </p>
         </div>
       </section>
@@ -187,28 +187,28 @@ export default function HomePage() {
             <p className="label hidden sm:block">{'/// atmosphere from the work'}</p>
           </div>
           <div className="grid lg:grid-cols-3">
-            <Link href={ifICould.href} className="group relative min-h-[320px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ifICould.cardImage} alt={ifICould.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
-                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">03 / IF I COULD</p>
-                <h3 className="display mt-2 text-[2.2rem]">Awareness concept</h3>
-              </div>
-            </Link>
             <Link href={durindal.href} className="group relative min-h-[320px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={durindal.cardImage} alt={durindal.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
-                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">04 / Durindal</p>
+                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">03 / Durindal</p>
                 <h3 className="display mt-2 text-[2.2rem]">Brand system</h3>
               </div>
             </Link>
-            <Link href={nordlys.href} className="group relative min-h-[320px]">
+            <Link href={nordlys.href} className="group relative min-h-[320px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={nordlys.cardImage} alt={nordlys.cardAlt} className="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
-                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">05 / NORDLYS</p>
+                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">04 / NORDLYS</p>
                 <h3 className="display mt-2 text-[2.2rem]">Spec campaign</h3>
+              </div>
+            </Link>
+            <Link href={ifICould.href} className="group relative min-h-[320px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ifICould.cardImage} alt={ifICould.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
+              <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
+                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">05 / IF I COULD</p>
+                <h3 className="display mt-2 text-[2.2rem]">Awareness concept</h3>
               </div>
             </Link>
           </div>
@@ -234,7 +234,7 @@ export default function HomePage() {
               [
                 '03',
                 'Creative systems development',
-                'CSG PRO, Clip Factory, If I Could, Durindal, and NORDLYS are the public demonstration of method: how creative work is developed, produced, and held together as a system.',
+                'CSG PRO, Clip Factory, Durindal, NORDLYS, and If I Could are the public demonstration of method: how creative work is developed, produced, and held together as a system.',
               ],
             ].map(([n, title, body]) => (
               <li key={n} className="border-b border-[color:var(--hairline-dark)] px-5 py-6 last:border-b-0 lg:px-8">

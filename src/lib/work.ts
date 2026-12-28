@@ -3,7 +3,7 @@
  * Add a project here and a matching route under `src/app/work/` — no CMS required.
  */
 
-export type ProjectSlug = 'csg-pro' | 'clip-factory' | 'if-i-could' | 'durindal' | 'nordlys';
+export type ProjectSlug = 'csg-pro' | 'clip-factory' | 'durindal' | 'nordlys' | 'if-i-could';
 
 export type ProjectImage = {
   src: string;
@@ -77,26 +77,9 @@ export const PROJECTS: Project[] = [
     cardFit: 'cover',
   },
   {
-    slug: 'if-i-could',
-    href: '/work/if-i-could',
-    index: '03',
-    title: 'IF I COULD',
-    kicker: 'Supporting',
-    classification: 'Independent, unbranded healthcare-awareness concept',
-    summary:
-      'Migraine. Seen from the other side. If I could take it away, I would. An independent, unbranded healthcare-awareness concept told from the observer’s perspective.',
-    role: 'Writer, art director, and creative director',
-    scope: 'Concept, stills, systems',
-    cardImage: '/media/if-i-could/if-i-could-01-threshold.webp',
-    cardAlt: 'IF I COULD still: a partner paused at a bedroom doorway, watching from the threshold',
-    leadImage: '/media/if-i-could/if-i-could-01-threshold.webp',
-    leadAlt: 'IF I COULD hero: a partner paused at a bedroom doorway, watching from the threshold',
-    cardFit: 'cover',
-  },
-  {
     slug: 'durindal',
     href: '/work/durindal',
-    index: '04',
+    index: '03',
     title: 'Durindal',
     kicker: 'Supporting',
     classification: 'Integrated brand experience and strategic communication',
@@ -113,7 +96,7 @@ export const PROJECTS: Project[] = [
   {
     slug: 'nordlys',
     href: '/work/nordlys',
-    index: '05',
+    index: '04',
     title: 'NORDLYS',
     kicker: 'Supporting',
     classification: 'Independent commercial spec campaign',
@@ -125,6 +108,23 @@ export const PROJECTS: Project[] = [
     cardAlt: 'NORDLYS landscape hero: a figure walking into fog across a dark plateau',
     leadImage: '/media/nordlys/nordlys-01-hero-ridge.webp',
     leadAlt: 'NORDLYS hero: a solitary figure on a knife-edge ridge',
+    cardFit: 'cover',
+  },
+  {
+    slug: 'if-i-could',
+    href: '/work/if-i-could',
+    index: '05',
+    title: 'IF I COULD',
+    kicker: 'Supporting',
+    classification: 'Independent, unbranded healthcare-awareness concept',
+    summary:
+      'Migraine. Seen from the other side. If I could take it away, I would. An independent, unbranded healthcare-awareness concept told from the observer’s perspective.',
+    role: 'Writer, art director, and creative director',
+    scope: 'Concept, stills, systems',
+    cardImage: '/media/if-i-could/if-i-could-01-threshold.webp',
+    cardAlt: 'IF I COULD still: a partner paused at a bedroom doorway, watching from the threshold',
+    leadImage: '/media/if-i-could/if-i-could-01-threshold.webp',
+    leadAlt: 'IF I COULD hero: a partner paused at a bedroom doorway, watching from the threshold',
     cardFit: 'cover',
   },
 ];
