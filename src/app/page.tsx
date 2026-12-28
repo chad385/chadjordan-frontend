@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { PROJECTS } from '@/lib/work';
+import { CLIP_FACTORY_STAGES, PROJECTS } from '@/lib/work';
 import { HOME_SUPPORTING, SITE_DESCRIPTION } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -8,6 +8,9 @@ export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
   alternates: { canonical: '/' },
 };
+
+const HOME_EXPERIENCE =
+  'Two decades of creative experience. More than a decade in healthcare advertising. Building systems for what comes next.';
 
 export default function HomePage() {
   const flagship = PROJECTS[0];
@@ -28,7 +31,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.42)_0%,rgba(11,11,12,0.18)_28%,rgba(11,11,12,0.55)_68%,rgba(11,11,12,0.9)_100%)] lg:bg-[linear-gradient(180deg,rgba(11,11,12,0.28)_0%,rgba(11,11,12,0.12)_36%,rgba(11,11,12,0.78)_100%)]" />
         <div className="relative mx-auto flex min-h-[78svh] max-w-[1440px] flex-col justify-end px-5 py-12 text-[color:var(--offwhite)] lg:min-h-[86svh] lg:px-8 lg:py-16">
           <p className="label home-hero-kicker">Philadelphia region // US + EU</p>
-          <h1 className="display mt-6 max-w-[12ch] text-[clamp(3.2rem,8.4vw,7.2rem)]">
+          <h1 className="display mt-5 max-w-[12ch] text-[clamp(3.2rem,8.4vw,7.2rem)]">
             Creative
             <br />
             direction.
@@ -39,15 +42,18 @@ export default function HomePage() {
             <br />
             systems<span className="text-[color:var(--signal-light)]">.</span>
           </h1>
-          <p className="mt-7 max-w-[38ch] text-[1.12rem] leading-relaxed text-[color:rgba(244,243,238,0.88)]">
+          <p className="mt-5 max-w-[46ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.92)]">
+            {HOME_EXPERIENCE}
+          </p>
+          <p className="mt-3 max-w-[38ch] text-[1.02rem] leading-relaxed text-[color:rgba(244,243,238,0.78)]">
             {HOME_SUPPORTING}
           </p>
-          <div className="mt-10">
+          <div className="mt-7">
             <Link href="/work" className="btn btn-signal">
               View selected work ↗
             </Link>
           </div>
-          <p className="mt-8 font-[family-name:var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] text-[color:rgba(244,243,238,0.72)]">
+          <p className="mt-5 font-[family-name:var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] text-[color:rgba(244,243,238,0.72)]">
             04 / NORDLYS /// landscape fog
           </p>
         </div>
@@ -76,65 +82,124 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="band-dark border-b border-[color:var(--hairline-dark)]">
-        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[0.9fr_1.1fr]">
-          <div className="border-b border-[color:var(--hairline-dark)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
-            <p className="label">Flagship</p>
-            <p className="index-num mt-4 text-[clamp(5rem,12vw,9rem)]">01</p>
-            <h2 className="display mt-4 text-[clamp(3rem,6vw,5.4rem)]">CSG PRO</h2>
-            <p className="mt-6 max-w-[40ch] text-[1.05rem] leading-relaxed text-[color:rgba(244,243,238,0.74)]">
-              {flagship.summary} The work is a methodology and a product.
-            </p>
-            <div className="mt-8 grid grid-cols-7 gap-px bg-[color:var(--hairline-dark)]">
-              {['01', '02', '03', '04', '05', '06', '07'].map((n) => (
-                <div key={n} className="bg-[color:var(--ink)] px-1 py-3 text-center font-[family-name:var(--font-mono)] text-[0.62rem] text-[color:var(--signal-light)]">
-                  {n}
-                </div>
-              ))}
+      <section className="border-b border-[color:var(--hairline-light)]">
+        <div className="mx-auto max-w-[1440px]">
+          <div className="flex items-end justify-between border-b border-[color:var(--hairline-light)] px-5 py-6 lg:px-8">
+            <div>
+              <p className="label">Systems /// 01–02</p>
+              <h2 className="display mt-2 text-[clamp(2.4rem,5vw,4rem)]">
+                Develop.
+                <br />
+                Produce<span className="text-[color:var(--signal)]">.</span>
+              </h2>
             </div>
-            <Link href={flagship.href} className="btn btn-signal mt-8">
-              Read the case study ↗
-            </Link>
+            <p className="label hidden sm:block">{'/// two systems, one practice'}</p>
           </div>
-          <Link href={flagship.href} className="block bg-[color:var(--charcoal)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={flagship.leadImage} alt={flagship.leadAlt} className="h-full w-full object-cover object-top" />
-          </Link>
+
+          <div className="grid border-b border-[color:var(--hairline-light)] lg:grid-cols-2">
+            <article className="flex h-full flex-col border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
+              <div className="flex flex-1 flex-col px-5 py-10 lg:px-8 lg:py-12">
+                <p className="label">01 / CSG PRO</p>
+                <h3 className="display mt-3 text-[clamp(2.6rem,5vw,4.4rem)]">CSG PRO</h3>
+                <p className="mt-4 font-[family-name:var(--font-heading)] text-[1.35rem] font-bold uppercase leading-none tracking-[-0.02em] text-[color:var(--signal-dark)]">
+                  How creative work is developed.
+                </p>
+                <p className="mt-5 max-w-[42ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)] lg:min-h-[6.75rem]">
+                  {flagship.summary} The work is a methodology and a product.
+                </p>
+                <div className="mt-8 grid grid-cols-7 gap-px bg-[color:var(--hairline-light)]">
+                  {['01', '02', '03', '04', '05', '06', '07'].map((n) => (
+                    <div
+                      key={n}
+                      className="bg-[color:var(--offwhite)] px-1 py-3 text-center font-[family-name:var(--font-mono)] text-[0.62rem] text-[color:var(--signal-dark)]"
+                    >
+                      {n}
+                    </div>
+                  ))}
+                </div>
+                <Link href={flagship.href} className="btn mt-8 self-start">
+                  Read the case study ↗
+                </Link>
+              </div>
+              <Link href={flagship.href} className="mt-auto block border-t border-[color:var(--hairline-light)] bg-[color:var(--ink)]">
+                <span className="block aspect-[16/9] w-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/media/csg-pro/pan-hero.webp"
+                    alt="Watch lifestyle sequence output: coastal overlook with locked subject, light, and wardrobe"
+                    width={1376}
+                    height={768}
+                    className="block h-full w-full object-contain"
+                  />
+                </span>
+              </Link>
+            </article>
+
+            <article className="flex h-full flex-col">
+              <div className="flex flex-1 flex-col px-5 py-10 lg:px-8 lg:py-12">
+                <p className="label">02 / Clip Factory</p>
+                <h3 className="display mt-3 text-[clamp(2.6rem,5vw,4.4rem)]">Clip Factory</h3>
+                <p className="mt-4 font-[family-name:var(--font-heading)] text-[1.35rem] font-bold uppercase leading-none tracking-[-0.02em] text-[color:var(--signal-dark)]">
+                  How creative work is produced.
+                </p>
+                <p className="mt-5 max-w-[42ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)] lg:min-h-[6.75rem]">
+                  {clip.summary}
+                </p>
+                <div className="mt-8 grid grid-cols-7 gap-px bg-[color:var(--hairline-light)]">
+                  {CLIP_FACTORY_STAGES.map((stage) => (
+                    <div
+                      key={stage.n}
+                      className="bg-[color:var(--offwhite)] px-1 py-3 text-center font-[family-name:var(--font-mono)] text-[0.62rem] text-[color:var(--signal-dark)]"
+                    >
+                      {stage.n}
+                    </div>
+                  ))}
+                </div>
+                <Link href={clip.href} className="btn mt-8 self-start">
+                  Read the case study ↗
+                </Link>
+              </div>
+              <Link href={clip.href} className="mt-auto block border-t border-[color:var(--hairline-light)] bg-[color:var(--ink)]">
+                <span className="block aspect-[16/9] w-full">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={clip.cardImage}
+                    alt={clip.cardAlt}
+                    width={1280}
+                    height={720}
+                    className="block h-full w-full object-contain"
+                  />
+                </span>
+              </Link>
+            </article>
+          </div>
         </div>
       </section>
 
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto max-w-[1440px]">
-          <div className="flex items-end justify-between border-b border-[color:var(--hairline-light)] px-5 py-6">
+          <div className="flex items-end justify-between border-b border-[color:var(--hairline-light)] px-5 py-6 lg:px-8">
             <div>
               <p className="label">Selected work</p>
-              <h2 className="display mt-2 text-[clamp(2.4rem,5vw,4rem)]">02 — 04</h2>
+              <h2 className="display mt-2 text-[clamp(2.4rem,5vw,4rem)]">03 — 04</h2>
             </div>
             <p className="label hidden sm:block">{'/// atmosphere from the work'}</p>
           </div>
-          <div className="grid lg:grid-cols-[1.25fr_0.75fr]">
-            <Link href={clip.href} className="group relative min-h-[420px] border-b border-[color:var(--hairline-light)] lg:row-span-2 lg:border-b-0 lg:border-r">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={clip.cardImage} alt={clip.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
-                <p className="label text-[color:var(--signal-light)]">02 / Clip Factory</p>
-                <h3 className="display mt-2 text-[2.6rem]">The Observer</h3>
-              </div>
-            </Link>
-            <Link href={durindal.href} className="group relative min-h-[240px] border-b border-[color:var(--hairline-light)]">
+          <div className="grid lg:grid-cols-2">
+            <Link href={durindal.href} className="group relative min-h-[320px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={durindal.cardImage} alt={durindal.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
-              <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-4 text-[color:var(--offwhite)]">
+              <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
                 <p className="label text-[color:var(--signal-light)]">03 / Durindal</p>
-                <h3 className="display mt-1 text-[2.1rem]">Brand system</h3>
+                <h3 className="display mt-2 text-[2.4rem]">Brand system</h3>
               </div>
             </Link>
-            <Link href={nordlys.href} className="group relative min-h-[280px]">
+            <Link href={nordlys.href} className="group relative min-h-[320px]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={nordlys.cardImage} alt={nordlys.cardAlt} className="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
-              <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-4 text-[color:var(--offwhite)]">
+              <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
                 <p className="label text-[color:var(--signal-light)]">04 / NORDLYS</p>
-                <h3 className="display mt-1 text-[2.1rem]">Spec campaign</h3>
+                <h3 className="display mt-2 text-[2.4rem]">Spec campaign</h3>
               </div>
             </Link>
           </div>
@@ -157,7 +222,11 @@ export default function HomePage() {
             {[
               ['01', '10+ years in regulated healthcare', 'Briefing, craft, and review that have to hold up when communication must be precise.'],
               ['02', 'AI Pioneers program', 'Internal exploration of professional AI integration, made visible through independent systems.'],
-              ['03', 'Confidentiality and public proof', 'Selected healthcare work stays unpublished. The independent projects are the public evidence of method.'],
+              [
+                '03',
+                'Creative systems development',
+                'CSG PRO, Clip Factory, Durindal, and NORDLYS are the public demonstration of method: how creative work is developed, produced, and held together as a system.',
+              ],
             ].map(([n, title, body]) => (
               <li key={n} className="border-b border-[color:var(--hairline-dark)] px-5 py-6 last:border-b-0 lg:px-8">
                 <p className="label">

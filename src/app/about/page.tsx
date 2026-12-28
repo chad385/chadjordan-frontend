@@ -31,12 +31,14 @@ export default function AboutPage() {
         <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)]">
           <div className="border-b border-[color:var(--hairline-light)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
             <p className="label">About ///</p>
-            <h1 className="display mt-4 text-[clamp(2.8rem,6vw,5.2rem)]">
-              Creative judgment,
+            <h1 className="display mt-4 max-w-[12ch] text-[clamp(2.8rem,6vw,5.2rem)]">
+              Two decades
               <br />
-              with a longer
+              of craft.
               <br />
-              record behind it<span className="text-[color:var(--signal)]">.</span>
+              Built for
+              <br />
+              what&apos;s next<span className="text-[color:var(--signal)]">.</span>
             </h1>
             <div className="mt-10 max-w-[62ch] space-y-5 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
               {BIO.map((paragraph) => (
