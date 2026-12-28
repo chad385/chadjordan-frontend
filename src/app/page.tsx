@@ -191,7 +191,7 @@ export default function HomePage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={ifICould.cardImage} alt={ifICould.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
-                <p className="label text-[color:var(--signal-light)]">03 / IF I COULD</p>
+                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">03 / IF I COULD</p>
                 <h3 className="display mt-2 text-[2.2rem]">Awareness concept</h3>
               </div>
             </Link>
@@ -199,7 +199,7 @@ export default function HomePage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={durindal.cardImage} alt={durindal.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
-                <p className="label text-[color:var(--signal-light)]">04 / Durindal</p>
+                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">04 / Durindal</p>
                 <h3 className="display mt-2 text-[2.2rem]">Brand system</h3>
               </div>
             </Link>
@@ -207,7 +207,7 @@ export default function HomePage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={nordlys.cardImage} alt={nordlys.cardAlt} className="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
-                <p className="label text-[color:var(--signal-light)]">05 / NORDLYS</p>
+                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">05 / NORDLYS</p>
                 <h3 className="display mt-2 text-[2.2rem]">Spec campaign</h3>
               </div>
             </Link>
