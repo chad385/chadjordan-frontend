@@ -116,9 +116,9 @@ export const PROJECTS: Project[] = [
     index: '05',
     title: 'IF I COULD',
     kicker: 'Supporting',
-    classification: 'Independent, unbranded healthcare-awareness concept',
+    classification: 'Independent healthcare-awareness concept',
     summary:
-      'Migraine. Seen from the other side. If I could take it away, I would. An independent, unbranded healthcare-awareness concept told from the observer’s perspective.',
+      'An unbranded migraine campaign told entirely from the perspective of someone who loves a person living with it.',
     role: 'Writer, art director, and creative director',
     scope: 'Concept, stills, systems',
     cardImage: '/media/if-i-could/if-i-could-01-threshold.webp',
