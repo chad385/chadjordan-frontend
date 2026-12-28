@@ -13,7 +13,7 @@ export default function WorkPage() {
     <main>
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto max-w-[1440px] px-5 py-12 lg:px-8 lg:py-16">
-          <p className="label">Work /// 01–04</p>
+          <p className="label">Work /// 01–05</p>
           <h1 className="display mt-4 max-w-[14ch] text-[clamp(3.2rem,8vw,6.6rem)]">
             Different
             <br />
@@ -22,8 +22,8 @@ export default function WorkPage() {
             One approach<span className="text-[color:var(--signal)]">.</span>
           </h1>
           <p className="mt-6 max-w-[52ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
-            CSG PRO is the flagship. Clip Factory, Durindal, and NORDLYS show how that kind of judgment moves into film,
-            brand experience, and commercial art direction.
+            CSG PRO is the flagship. Clip Factory, Durindal, NORDLYS, and If I Could show how that kind of judgment
+            moves into film, brand experience, commercial art direction, and healthcare awareness.
           </p>
         </div>
       </section>

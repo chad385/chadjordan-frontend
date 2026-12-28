@@ -3,7 +3,7 @@
  * Add a project here and a matching route under `src/app/work/` — no CMS required.
  */
 
-export type ProjectSlug = 'csg-pro' | 'clip-factory' | 'durindal' | 'nordlys';
+export type ProjectSlug = 'csg-pro' | 'clip-factory' | 'durindal' | 'nordlys' | 'if-i-could';
 
 export type ProjectImage = {
   src: string;
@@ -25,7 +25,7 @@ export type FilmAsset = {
 export type Project = {
   slug: ProjectSlug;
   href: `/work/${ProjectSlug}`;
-  index: '01' | '02' | '03' | '04';
+  index: '01' | '02' | '03' | '04' | '05';
   title: string;
   kicker: string;
   classification: string;
@@ -110,6 +110,23 @@ export const PROJECTS: Project[] = [
     leadAlt: 'NORDLYS hero: a solitary figure on a knife-edge ridge',
     cardFit: 'cover',
   },
+  {
+    slug: 'if-i-could',
+    href: '/work/if-i-could',
+    index: '05',
+    title: 'IF I COULD',
+    kicker: 'Supporting',
+    classification: 'Independent, unbranded healthcare-awareness concept',
+    summary:
+      'Migraine. Seen from the other side. If I could take it away, I would. An independent, unbranded healthcare-awareness concept told from the observer’s perspective.',
+    role: 'Writer, art director, and creative director',
+    scope: 'Concept, stills, systems',
+    cardImage: '/media/if-i-could/if-i-could-01-threshold.webp',
+    cardAlt: 'IF I COULD still: a partner paused at a bedroom doorway, watching from the threshold',
+    leadImage: '/media/if-i-could/if-i-could-01-threshold.webp',
+    leadAlt: 'IF I COULD hero: a partner paused at a bedroom doorway, watching from the threshold',
+    cardFit: 'cover',
+  },
 ];
 
 export const PROJECT_SLUGS = PROJECTS.map((project) => project.slug);
@@ -120,6 +137,15 @@ export function getProject(slug: string): Project | undefined {
 
 export function relatedProjects(slug: ProjectSlug): Project[] {
   return PROJECTS.filter((project) => project.slug !== slug);
+}
+
+export function adjacentProjects(slug: ProjectSlug): { previous?: Project; next?: Project } {
+  const index = PROJECTS.findIndex((project) => project.slug === slug);
+  if (index < 0) return {};
+  return {
+    previous: index > 0 ? PROJECTS[index - 1] : undefined,
+    next: index < PROJECTS.length - 1 ? PROJECTS[index + 1] : undefined,
+  };
 }
 
 export const CSG_LAYERS = [
@@ -451,6 +477,113 @@ export const CSG_PROOF_BLOCKS: ProofBlock[] = [
         height: 896,
       },
     ],
+  },
+];
+
+export const IF_I_COULD_STILLS: Array<ProjectImage & { width: number; height: number }> = [
+  {
+    src: '/media/if-i-could/if-i-could-01-threshold.webp',
+    alt: 'IF I COULD still: a partner paused at a bedroom doorway, watching from the threshold',
+    caption: '01 — Threshold',
+    width: 1456,
+    height: 816,
+  },
+  {
+    src: '/media/if-i-could/if-i-could-02-hallway-walk.webp',
+    alt: 'IF I COULD still: a partner walking a domestic hallway, carrying a folded cloth',
+    caption: '02 — Hallway walk',
+    width: 1456,
+    height: 816,
+  },
+  {
+    src: '/media/if-i-could/if-i-could-03-kitchen-kettle.webp',
+    alt: 'IF I COULD still: a partner waiting with a kettle in a quiet kitchen',
+    caption: '03 — Kitchen kettle',
+    width: 1456,
+    height: 816,
+  },
+  {
+    src: '/media/if-i-could/if-i-could-04-tea-insert.webp',
+    alt: 'IF I COULD detail: tea steaming on a worn kitchen island, a quiet gesture of care',
+    caption: '04 — Tea insert',
+    width: 1456,
+    height: 816,
+  },
+  {
+    src: '/media/if-i-could/if-i-could-05-hallway-vigil.webp',
+    alt: 'IF I COULD still: a partner leaning in a hallway, holding the weight of the day',
+    caption: '05 — Hallway vigil',
+    width: 1456,
+    height: 816,
+  },
+  {
+    src: '/media/if-i-could/if-i-could-06-water-glass.webp',
+    alt: 'IF I COULD still: a glass of water set within reach while a partner rests',
+    caption: '06 — Water glass',
+    width: 1456,
+    height: 816,
+  },
+  {
+    src: '/media/if-i-could/if-i-could-07-bedside.webp',
+    alt: 'IF I COULD still: a partner seated at the bedside, offering presence instead of words',
+    caption: '07 — Bedside',
+    width: 1456,
+    height: 816,
+  },
+  {
+    src: '/media/if-i-could/if-i-could-08-end-card.webp',
+    alt: 'IF I COULD end card: If I could take it away, I would. Migraine. Seen from the other side. An independent healthcare awareness concept.',
+    caption: '08 — End card',
+    width: 1456,
+    height: 816,
+  },
+];
+
+export const IF_I_COULD_PROCESS: Array<ProjectImage & { width: number; height: number }> = [
+  {
+    src: '/media/if-i-could/if-i-could-csg-moodboard.webp',
+    alt: 'CSG PRO concept and Visual DNA moodboard for IF I COULD',
+    caption: 'CSG PRO — concept and Visual DNA moodboard',
+    width: 1710,
+    height: 1400,
+  },
+  {
+    src: '/media/if-i-could/if-i-could-csg-storyboard.webp',
+    alt: 'CSG PRO nine-shot storyboard for IF I COULD',
+    caption: 'CSG PRO — nine-shot storyboard',
+    width: 1710,
+    height: 1188,
+  },
+  {
+    src: '/media/clip-factory/cf-ui-library.webp',
+    alt: 'Clip Factory library grid of IF I COULD stills',
+    caption: 'Clip Factory — Library',
+    width: 1710,
+    height: 1656,
+  },
+  {
+    src: '/media/clip-factory/cf-ui-directions.webp',
+    alt: 'Clip Factory Two directions editorial rationale for IF I COULD',
+    caption: 'Clip Factory — Two directions',
+    width: 1710,
+    height: 1281,
+  },
+];
+
+export const CLIP_FACTORY_INTERFACE: Array<ProjectImage & { width: number; height: number }> = [
+  {
+    src: '/media/clip-factory/cf-ui-library.webp',
+    alt: 'Clip Factory Library grid showing a still library held as source material',
+    caption: 'Library. The working interface, holding the stills as source material.',
+    width: 1710,
+    height: 1656,
+  },
+  {
+    src: '/media/clip-factory/cf-ui-directions.webp',
+    alt: 'Clip Factory Two directions view with editorial rationale before a direction is built',
+    caption: 'Two directions. Editorial rationale before a direction is built.',
+    width: 1710,
+    height: 1281,
   },
 ];
 

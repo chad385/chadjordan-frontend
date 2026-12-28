@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CaseIntro from '@/components/work/CaseIntro';
+import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
 import PipelineBar from '@/components/work/PipelineBar';
 import FilmStage from '@/components/media/FilmStage';
 import UiFrame from '@/components/media/UiFrame';
-import { CLIP_FACTORY_STAGES, MOSAIC_FILM, OBSERVER_FILM, getProject } from '@/lib/work';
+import { CLIP_FACTORY_INTERFACE, CLIP_FACTORY_STAGES, MOSAIC_FILM, OBSERVER_FILM, getProject } from '@/lib/work';
 
 const project = getProject('clip-factory')!;
 
@@ -79,6 +80,19 @@ export default function ClipFactoryPage() {
         </div>
       </section>
 
+      <CaseSection kicker="Interface" title="The working product, shown at native ratio.">
+        <p className="mb-8 max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+          These screens are the real Clip Factory interface. The Library holds the stills as source material. Two
+          directions records the editorial rationale before a direction is built. They sit alongside the seven-stage
+          method above.
+        </p>
+        <div className="grid gap-8">
+          {CLIP_FACTORY_INTERFACE.map((frame) => (
+            <UiFrame key={frame.src} src={frame.src} alt={frame.alt} caption={frame.caption} />
+          ))}
+        </div>
+      </CaseSection>
+
       <CaseSection kicker="Related film" title="MOSAIC, from the same pilot world." tone="dark">
         <FilmStage
           film={MOSAIC_FILM}
@@ -105,6 +119,7 @@ export default function ClipFactoryPage() {
         </div>
       </CaseSection>
 
+      <CasePager slug="clip-factory" />
       <RelatedWork slug="clip-factory" />
     </main>
   );

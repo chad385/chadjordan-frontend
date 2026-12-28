@@ -17,6 +17,7 @@ export default function HomePage() {
   const clip = PROJECTS[1];
   const durindal = PROJECTS[2];
   const nordlys = PROJECTS[3];
+  const ifICould = PROJECTS[4];
 
   return (
     <main>
@@ -60,15 +61,15 @@ export default function HomePage() {
       </section>
 
       <section className="home-breaker border-b border-[color:var(--ink)]">
-        <div className="mx-auto grid max-w-[1440px] sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-[1440px] sm:grid-cols-2 lg:grid-cols-5">
           {PROJECTS.map((project) => (
             <Link
               key={project.slug}
               href={project.href}
-              className="home-breaker-cell group border-b px-5 py-6 hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)] sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
+              className="home-breaker-cell group border-b px-5 py-6 hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)] sm:border-r sm:[&:nth-child(2n)]:border-r-0 sm:last:col-span-2 sm:last:border-r-0 lg:col-span-1 lg:border-b-0 lg:border-r lg:last:col-span-1 lg:last:border-r-0"
             >
               <p className="index-num text-[2.2rem]">{project.index}</p>
-              <p className="mt-4 font-[family-name:var(--font-heading)] text-[1.7rem] font-bold uppercase leading-none">
+              <p className="mt-4 font-[family-name:var(--font-heading)] text-[1.45rem] font-bold uppercase leading-none lg:text-[1.35rem] xl:text-[1.55rem]">
                 {project.title}
               </p>
               <p className="label mt-3">
@@ -181,25 +182,33 @@ export default function HomePage() {
           <div className="flex items-end justify-between border-b border-[color:var(--hairline-light)] px-5 py-6 lg:px-8">
             <div>
               <p className="label">Selected work</p>
-              <h2 className="display mt-2 text-[clamp(2.4rem,5vw,4rem)]">03 — 04</h2>
+              <h2 className="display mt-2 text-[clamp(2.4rem,5vw,4rem)]">03 — 05</h2>
             </div>
             <p className="label hidden sm:block">{'/// atmosphere from the work'}</p>
           </div>
-          <div className="grid lg:grid-cols-2">
+          <div className="grid lg:grid-cols-3">
             <Link href={durindal.href} className="group relative min-h-[320px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={durindal.cardImage} alt={durindal.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
-                <p className="label text-[color:var(--signal-light)]">03 / Durindal</p>
-                <h3 className="display mt-2 text-[2.4rem]">Brand system</h3>
+                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">03 / Durindal</p>
+                <h3 className="display mt-2 text-[2.2rem]">Brand system</h3>
               </div>
             </Link>
-            <Link href={nordlys.href} className="group relative min-h-[320px]">
+            <Link href={nordlys.href} className="group relative min-h-[320px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={nordlys.cardImage} alt={nordlys.cardAlt} className="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
-                <p className="label text-[color:var(--signal-light)]">04 / NORDLYS</p>
-                <h3 className="display mt-2 text-[2.4rem]">Spec campaign</h3>
+                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">04 / NORDLYS</p>
+                <h3 className="display mt-2 text-[2.2rem]">Spec campaign</h3>
+              </div>
+            </Link>
+            <Link href={ifICould.href} className="group relative min-h-[320px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ifICould.cardImage} alt={ifICould.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
+              <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
+                <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">05 / IF I COULD</p>
+                <h3 className="display mt-2 text-[2.2rem]">Awareness concept</h3>
               </div>
             </Link>
           </div>
@@ -225,7 +234,7 @@ export default function HomePage() {
               [
                 '03',
                 'Creative systems development',
-                'CSG PRO, Clip Factory, Durindal, and NORDLYS are the public demonstration of method: how creative work is developed, produced, and held together as a system.',
+                'CSG PRO, Clip Factory, Durindal, NORDLYS, and If I Could are the public demonstration of method: how creative work is developed, produced, and held together as a system.',
               ],
             ].map(([n, title, body]) => (
               <li key={n} className="border-b border-[color:var(--hairline-dark)] px-5 py-6 last:border-b-0 lg:px-8">

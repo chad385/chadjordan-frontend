@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import CaseIntro from '@/components/work/CaseIntro';
+import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
 import FilmStage from '@/components/media/FilmStage';
@@ -156,6 +157,7 @@ export default function NordlysPage() {
         </p>
       </CaseSection>
 
+      <CasePager slug="nordlys" />
       <RelatedWork slug="nordlys" />
     </main>
   );

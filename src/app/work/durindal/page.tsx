@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import CaseIntro from '@/components/work/CaseIntro';
+import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
 import FilmStage from '@/components/media/FilmStage';
@@ -144,6 +145,7 @@ export default function DurindalPage() {
         </p>
       </CaseSection>
 
+      <CasePager slug="durindal" />
       <RelatedWork slug="durindal" />
     </main>
   );
