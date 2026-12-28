@@ -16,7 +16,7 @@ export default function NavBar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-[color:var(--offwhite)]/95 backdrop-blur-sm border-b border-[color:var(--hairline-light)]">
+    <nav className="site-header sticky top-0 z-50 bg-[color:var(--offwhite)]/95 backdrop-blur-sm border-b border-[color:var(--hairline-light)]">
       <div className="mx-auto flex h-[64px] max-w-[1440px] items-stretch">
         <Link
           href="/"
@@ -33,7 +33,7 @@ export default function NavBar() {
                 key={link.href}
                 href={link.href}
                 className={`flex items-center border-l border-[color:var(--hairline-light)] px-5 font-[family-name:var(--font-mono)] text-[0.72rem] tracking-[0.14em] uppercase ${
-                  active ? 'bg-[color:var(--ink)] text-[color:var(--offwhite)]' : 'hover:bg-white'
+                  active ? 'nav-link-active bg-[color:var(--ink)] text-[#F4F3EE]' : 'hover:bg-white'
                 }`}
                 aria-current={active ? 'page' : undefined}
               >
@@ -41,7 +41,7 @@ export default function NavBar() {
               </Link>
             );
           })}
-          <ResumeLink className="flex items-center border-l border-[color:var(--hairline-light)] bg-[color:var(--signal)] px-5 font-[family-name:var(--font-mono)] text-[0.72rem] tracking-[0.14em] uppercase text-[color:var(--ink)] hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)]" />
+          <ResumeLink className="nav-resume flex items-center border-l border-[color:var(--hairline-light)] bg-[color:var(--signal)] px-5 font-[family-name:var(--font-mono)] text-[0.72rem] tracking-[0.14em] uppercase text-[#F4F3EE] hover:bg-[color:var(--ink)] hover:text-[#F4F3EE]" />
         </div>
 
         <button
@@ -66,14 +66,18 @@ export default function NavBar() {
                 <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className="block px-5 py-4 font-[family-name:var(--font-mono)] text-[0.78rem] tracking-[0.14em] uppercase"
+                  className={`block px-5 py-4 font-[family-name:var(--font-mono)] text-[0.78rem] tracking-[0.14em] uppercase ${
+                    pathname === link.href || pathname.startsWith(`${link.href}/`)
+                      ? 'nav-link-active bg-[color:var(--ink)] text-[#F4F3EE]'
+                      : ''
+                  }`}
                 >
                   {link.label}
                 </Link>
               </li>
             ))}
             <li>
-              <ResumeLink className="block bg-[color:var(--signal)] px-5 py-4 font-[family-name:var(--font-mono)] text-[0.78rem] tracking-[0.14em] uppercase" />
+              <ResumeLink className="nav-resume block bg-[color:var(--signal)] px-5 py-4 font-[family-name:var(--font-mono)] text-[0.78rem] tracking-[0.14em] uppercase text-[#F4F3EE]" />
             </li>
           </ul>
         </div>

@@ -15,7 +15,7 @@ export default function LayerSchematic() {
         {CSG_LAYERS.map((layer, index) => (
           <div
             key={layer.n}
-            className={`h-2 ${index < 4 ? 'bg-[color:var(--signal)]' : 'bg-[color:var(--offwhite)]'}`}
+            className={`h-2 ${index < 4 ? 'bg-[color:var(--signal-light)]' : 'bg-[color:var(--offwhite)]'}`}
             title={layer.name}
           />
         ))}

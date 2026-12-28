@@ -37,7 +37,7 @@ export default function HomePage() {
             <br />
             Repeatable
             <br />
-            systems<span className="text-[color:var(--signal)]">.</span>
+            systems<span className="text-[color:var(--signal-light)]">.</span>
           </h1>
           <p className="mt-7 max-w-[38ch] text-[1.12rem] leading-relaxed text-[color:rgba(244,243,238,0.88)]">
             {HOME_SUPPORTING}
@@ -53,13 +53,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-[color:var(--ink)] bg-[#F2542D] text-[color:var(--ink)]">
+      <section className="home-breaker border-b border-[color:var(--ink)]">
         <div className="mx-auto grid max-w-[1440px] sm:grid-cols-2 lg:grid-cols-4">
           {PROJECTS.map((project) => (
             <Link
               key={project.slug}
               href={project.href}
-              className="home-breaker-cell group border-b border-[rgba(11,11,12,0.28)] px-5 py-6 hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)] sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
+              className="home-breaker-cell group border-b px-5 py-6 hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)] sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
             >
               <p className="index-num text-[2.2rem]">{project.index}</p>
               <p className="mt-4 font-[family-name:var(--font-heading)] text-[1.7rem] font-bold uppercase leading-none">
@@ -87,7 +87,7 @@ export default function HomePage() {
             </p>
             <div className="mt-8 grid grid-cols-7 gap-px bg-[color:var(--hairline-dark)]">
               {['01', '02', '03', '04', '05', '06', '07'].map((n) => (
-                <div key={n} className="bg-[color:var(--ink)] px-1 py-3 text-center font-[family-name:var(--font-mono)] text-[0.62rem] text-[color:var(--signal)]">
+                <div key={n} className="bg-[color:var(--ink)] px-1 py-3 text-center font-[family-name:var(--font-mono)] text-[0.62rem] text-[color:var(--signal-light)]">
                   {n}
                 </div>
               ))}
@@ -150,7 +150,7 @@ export default function HomePage() {
               <br />
               in regulated
               <br />
-              environments<span className="text-[color:var(--signal)]">.</span>
+              environments<span className="text-[color:var(--signal-light)]">.</span>
             </h2>
           </div>
           <ol>
@@ -161,7 +161,7 @@ export default function HomePage() {
             ].map(([n, title, body]) => (
               <li key={n} className="border-b border-[color:var(--hairline-dark)] px-5 py-6 last:border-b-0 lg:px-8">
                 <p className="label">
-                  <span className="text-[color:var(--signal)]">{n}</span> / {title}
+                  <span className="text-[color:var(--signal-light)]">{n}</span> / {title}
                 </p>
                 <p className="mt-3 max-w-[46ch] text-[0.98rem] leading-relaxed text-[color:rgba(244,243,238,0.74)]">{body}</p>
               </li>
