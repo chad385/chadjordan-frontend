@@ -49,7 +49,7 @@ export default function AboutPage() {
             <figure className="w-[min(100%,280px)] border border-[color:var(--hairline-light)] bg-[color:var(--ink)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/media/about-chad-bw.webp"
+                src="/media/about-chad-duotone.webp"
                 alt="Chad Jordan"
                 width={1152}
                 height={864}
