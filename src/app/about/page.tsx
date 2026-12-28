@@ -46,7 +46,7 @@ export default function AboutPage() {
           </div>
 
           <aside className="px-5 py-10 lg:px-8 lg:py-16">
-            <figure className="w-[min(100%,280px)] border border-[color:var(--hairline-light)] bg-[color:var(--ink)]">
+            <figure className="w-[min(100%,280px)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/media/about-chad-duotone.webp"
