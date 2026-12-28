@@ -1,225 +1,283 @@
-// Case-study content, ported from the old site's case pages into structured
-// data. The /work/[slug] route renders these; the homepage grid links to them.
+/**
+ * Static case-study data for the public portfolio.
+ * Add a project here and a matching route under `src/app/work/` — no CMS required.
+ */
 
-export type GalleryBlock = { images: string[]; caption: string; num?: string };
-export type MetaRow = { label: string; value: string };
-export type Step = { title: string; body: string };
+export type ProjectSlug = 'csg-pro' | 'clip-factory' | 'durindal' | 'nordlys';
 
-export type Case = {
-  slug: string;
-  num: string;            // "01 — Spec Campaign"
-  category: string;       // short tag e.g. "Spec"
-  titleLead: string;      // first line
-  titlePivot: string;     // gold-italic second line
-  subtitle: string;
-  heroImg: string;
-  briefLead: string;      // brief heading lead
-  briefPivot: string;     // gold-italic part of heading
-  briefBody: string[];
-  meta: MetaRow[];
-  steps: Step[];
-  gallery: GalleryBlock[];
-  insight: string;
-  postscript?: string;    // optional closing note after the insight (e.g. what happened since)
-  next: string;           // slug of next case
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
 };
 
-const P = '/work';
+export type FilmAsset = {
+  src: string;
+  poster: string;
+  label: string;
+  aspect: 'landscape' | 'portrait';
+  durationLabel: string;
+};
 
-export const CASES: Record<string, Case> = {
-  nasa: {
-    slug: 'nasa',
-    num: '01 — Spec Campaign',
-    category: 'Spec',
-    titleLead: 'NASA × Ralph Lauren',
-    titlePivot: 'Black Label — Artemis',
-    subtitle: 'Fashion Editorial · Kennedy Space Center · 2025',
-    heroImg: `${P}/nasa/nasa_01.png`,
-    briefLead: 'A complete fashion editorial',
-    briefPivot: 'at the most restricted location on earth.',
-    briefBody: [
-      'The brief was simple: what if Ralph Lauren Black Label partnered with NASA on the Artemis program — a prestige collection for the people who build missions? The Artemis patch, the wool overcoat, the hand-polished dress shoes on launch tower grating.',
-      'No location permit. No casting director. No production crew. No travel budget. One creative director, a clear visual brief, and a 7-layer AI direction system. Nine campaign-ready images delivered as a complete fashion editorial.',
-    ],
-    meta: [
-      { label: 'Project Type', value: 'Spec Campaign — Fashion Editorial' },
-      { label: 'Brand', value: 'NASA × Ralph Lauren Black Label' },
-      { label: 'Location', value: 'Kennedy Space Center' },
-      { label: 'Deliverables', value: '9-image campaign, print & digital ready' },
-      { label: 'Tools', value: 'CSG PRO' },
-      { label: 'Year', value: '2025' },
-    ],
-    steps: [
-      { title: 'Concept & Brief', body: 'Established the brand collision — prestige menswear meets space program. Defined the emotional territory: gravity, precision, legacy. The Artemis mission patch as the product hero.' },
-      { title: 'Location Direction', body: 'Mapped KSC landmarks — the VAB, launch pad 39B, the crawler path, the access tower grating. Each location chosen for its visual weight and what it communicates about the brand.' },
-      { title: 'Shot Architecture', body: 'Built a 9-shot sequence — hero editorial, wide establishing, character studies, detail work, ensemble. Each frame directed with specific lens specs, lighting conditions, and talent direction.' },
-      { title: 'Production', body: 'Executed through the CSG PRO 7-layer system — Scene Foundation through Render Parameters. Character consistency maintained across all nine frames without a single re-cast.' },
-    ],
-    gallery: [
-      { images: [`${P}/nasa/nasa_01.png`], caption: 'Campaign Hero — Artemis patch detail, launch pad 39B', num: '01 / 06' },
-      { images: [`${P}/nasa/nasa_03.png`], caption: 'Establishing Shot — The approach, crawler path, SLS at golden hour', num: '02 / 06' },
-      { images: [`${P}/nasa/nasa_02.png`, `${P}/nasa/nasa_04.png`], caption: 'Character Studies — Pre-launch transport / VAB Door 7', num: '03–04 / 06' },
-      { images: [`${P}/nasa/nasa_06.png`], caption: 'Detail — Hand-polished Black Label oxfords, launch access tower grating', num: '05 / 06' },
-      { images: [`${P}/nasa/nasa_05.png`], caption: 'Complete Campaign — 9 images, print and digital ready', num: '06 / 06' },
-    ],
-    insight: 'No location permit. No talent agency. No production crew. No six-figure budget. A complete fashion editorial — built with a brief and a system.',
-    next: 'gshock',
+export type Project = {
+  slug: ProjectSlug;
+  href: `/work/${ProjectSlug}`;
+  title: string;
+  kicker: string;
+  classification: string;
+  summary: string;
+  role: string;
+  cardImage: string;
+  cardAlt: string;
+  featured?: boolean;
+};
+
+export const PROJECTS: Project[] = [
+  {
+    slug: 'csg-pro',
+    href: '/work/csg-pro',
+    title: 'CSG PRO',
+    kicker: 'Flagship',
+    classification: 'Creative systems and applied AI',
+    summary:
+      'A structured system for intentional AI-enabled creative development. Seven layers hold a set of images together as one coherent world.',
+    role: 'Creator, product designer, and creative director',
+    cardImage: '/media/csg-pro/csg-01-brief-input.webp',
+    cardAlt: 'CSG PRO interface: choose a scene, sequence, or thumbnail, then describe the idea',
+    featured: true,
   },
-
-  gshock: {
-    slug: 'gshock',
-    num: '02 — Spec Campaign',
-    category: 'Spec',
-    titleLead: 'G-Shock DW5600',
-    titlePivot: 'New England Fisherman',
-    subtitle: 'Product Campaign · 5-Shot Series · Print Ad · 2025',
-    heroImg: `${P}/gshock/gs_01.png`,
-    briefLead: 'One product image.',
-    briefPivot: 'A complete campaign.',
-    briefBody: [
-      'The brief: G-Shock DW5600 — a watch built for conditions where everything else fails. The concept: a New England commercial fisherman, 4AM, North Atlantic. No crew, no location, no talent agency.',
-      'Started with a single product reference pulled online, upscaled it to 4K, then used it as a reference image to build five distinct campaign shots — each with specific lens specs, lighting conditions, and a consistent character across every frame. Finished with a complete print ad including headline and body copy.',
-    ],
-    meta: [
-      { label: 'Project Type', value: 'Spec Campaign — Product' },
-      { label: 'Brand', value: 'G-Shock / Casio DW5600' },
-      { label: 'Concept', value: 'New England Fisherman, North Atlantic' },
-      { label: 'Deliverables', value: '5 campaign shots + full print ad' },
-      { label: 'Tools', value: 'CSG PRO' },
-      { label: 'Year', value: '2025' },
-    ],
-    steps: [
-      { title: 'Product Reference', body: 'Sourced a clean product image online. Prompted a 4K high-resolution upscale and loaded it as a reference image — establishing the exact colorway, face, and proportions to maintain across every shot.' },
-      { title: 'Character & World', body: 'Established the character brief: rugged 45-year-old New England crabber, pre-dawn, North Atlantic. Defined the emotional territory — grit, reliability, zero tolerance for failure — then built the world around it.' },
-      { title: 'Shot Architecture', body: 'Built a five-shot sequence with specific lens specs for each: 35mm wide establishing, 85mm close detail, interior cabin scene, helm in storm, underwater submersion. Each frame a different emotional beat.' },
-      { title: 'Print Ad', body: 'Finished with a complete print ad — headline, body copy, product integration, and logo placement. Campaign-ready for any media format without a single day on location.' },
-    ],
-    gallery: [
-      { images: [`${P}/gshock/gs_01.png`], caption: 'Hero Shot — 35mm Arri Master Prime, North Atlantic, pre-dawn', num: '01 / 06' },
-      { images: [`${P}/gshock/gs_02.png`, `${P}/gshock/gs_05.png`], caption: 'Detail Shots — 85mm close / underwater submersion', num: '02–03 / 06' },
-      { images: [`${P}/gshock/gs_03.png`, `${P}/gshock/gs_04.png`], caption: 'Environmental Shots — Cabin interior / helm in storm', num: '04–05 / 06' },
-      { images: [`${P}/gshock/gs_ad.png`], caption: 'The Print Ad — headline, body copy, campaign-ready', num: '06 / 06' },
-    ],
-    insight: 'One product reference image. Five cinematic campaign shots. A finished print ad. Built in a single session.',
-    next: 'panerai',
+  {
+    slug: 'clip-factory',
+    href: '/work/clip-factory',
+    title: 'Clip Factory',
+    kicker: 'Supporting',
+    classification: 'A controlled workflow for AI film production',
+    summary:
+      'A seven-stage production method that takes a still library through assessment, shot planning, approval, generation, review, and assembly.',
+    role: 'System designer and director of the pilot run',
+    cardImage: '/media/films/observer-poster.webp',
+    cardAlt: 'The Observer v8, the Clip Factory pilot cut for Durindal and MOSAIC',
   },
-
-  panerai: {
-    slug: 'panerai',
-    num: '03 — Spec',
-    category: 'Spec',
-    titleLead: 'Panerai Luminor Marina',
-    titlePivot: 'Open Water.',
-    subtitle: 'Luxury Watch · Lifestyle Campaign · 2025',
-    heroImg: `${P}/panerai/pan_hero.png`,
-    briefLead: 'Five frames.',
-    briefPivot: 'One watch earning its place in the world.',
-    briefBody: [
-      'Panerai doesn’t need an introduction. The Luminor Marina has been worn by navy divers and design obsessives for decades — the case bold enough to clear a room, the movement precise enough to trust your life to. The question isn’t what the watch is. It’s where it belongs.',
-      'The brief was to find that location. Not a studio. Not a velvet box. Somewhere the watch earns its keep — where the yellow strap reads as intention, not accident. A windswept Atlantic coast in late autumn. Golden light at a low angle. A character who doesn’t need to prove anything.',
-    ],
-    meta: [
-      { label: 'Project Type', value: 'Luxury Watch Lifestyle Campaign' },
-      { label: 'Brand', value: 'Panerai — Luminor Marina' },
-      { label: 'Format', value: 'Spec' },
-      { label: 'Deliverables', value: '5-shot campaign, print & digital' },
-      { label: 'Tools', value: 'CSG PRO' },
-      { label: 'Year', value: '2025' },
-    ],
-    steps: [
-      { title: 'Character First', body: 'Built the archetype before the watch. Someone who’s made enough decisions he doesn’t need to prove anything. Orange beanie, grey hoodie, yellow-lens aviators. The accessories define the strap before the strap defines the watch.' },
-      { title: 'Environment as Argument', body: 'CSG PRO locked the scene foundation to Atlantic-facing coastline in late autumn — geological texture, lichen rock, salt grass. Lighting specified as low-angle raking sun, maximum three hours before golden hour.' },
-      { title: 'Editorial Sequencing', body: 'Built the sequence wide-to-tight: establishing landscape, mid lifestyle, portrait, wrist establishing, macro close-up. The watch becomes a conclusion, not an introduction. Each frame earns the next.' },
-      { title: 'The Close-Up Last', body: 'The macro dial shots came after the lifestyle was locked. Once the character and environment were established, the close-up language was already defined — same light, same texture, same weight.' },
-    ],
-    gallery: [
-      { images: [`${P}/panerai/pan_hero.png`, `${P}/panerai/pan_overlook.png`], caption: 'Shot 01 — Establishing / Coastal Overlook. Character, environment, watch secondary.', num: '01–02 / 06' },
-      { images: [`${P}/panerai/pan_walk.png`, `${P}/panerai/pan_portrait.png`], caption: 'Shot 05 — Cinematic walk / Shot 04 — Portrait. Yellow strap in dialogue with yellow lenses.', num: '03–04 / 06' },
-      { images: [`${P}/panerai/pan_macro_horiz.png`, `${P}/panerai/pan_macro_vert.png`], caption: 'Shot 01A — Macro / Crown guard, sub-seconds detail, strap texture. Final frame in the sequence.', num: '05–06 / 06' },
-    ],
-    insight: 'A luxury object earns its close-up only after you’ve earned the wider frame. The watch is the last thing you notice — and the only thing you remember.',
-    next: 'durindal',
-  },
-
-  durindal: {
+  {
     slug: 'durindal',
-    num: '04 — Brand System',
-    category: 'System',
-    titleLead: 'Durindal',
-    titlePivot: 'Tactical Luxury',
-    subtitle: 'Engagement 2024 · DefenseTech GTM · Full Brand System · Cinematic Identity',
-    heroImg: `${P}/durindal/dur_hero.png`,
-    briefLead: 'Where defense meets',
-    briefPivot: 'precision luxury.',
-    briefBody: [
-      'In 2024, when this engagement ran, Durindal was a DefenseTech go-to-market firm. The brief began as a website. It expanded into something larger: a complete brand world that had to operate in both the boardroom and the field without blinking.',
-      'Tactical Luxury became the brand system — identity, cinematic founder imagery, moodboards, site redesign, and a strategic decision-filter framework. Everything built to communicate that this is a firm where precision is non-negotiable and the aesthetic matches the capability.',
-    ],
-    meta: [
-      { label: 'Project Type', value: 'Full Brand System' },
-      { label: 'Client', value: 'Durindal — DefenseTech GTM (at the time of the engagement)' },
-      { label: 'Positioning', value: 'Tactical Luxury' },
-      { label: 'Deliverables', value: 'Identity · Imagery · Site · Brand Framework' },
-      { label: 'Tools', value: 'CSG PRO' },
-      { label: 'Year', value: '2024' },
-    ],
-    steps: [
-      { title: 'Brand Positioning', body: 'Established Tactical Luxury as the brand territory — the intersection where defense-grade precision meets high-end aesthetic sensibility. A filter for every creative decision that followed.' },
-      { title: 'Cinematic Identity', body: 'Built the visual language around glass, concrete, low light, and controlled motion. Every image directed to communicate authority without aggression — the posture of a firm that doesn’t need to announce itself.' },
-      { title: 'Brand Extension', body: 'Extended the system into product territory — a branded duffel in six environments, a logo translated into a machined metal carabiner, and a tactical operational map as brand collateral. The world, fully inhabited.' },
-      { title: 'Decision Framework', body: 'Delivered a brand decision filter — a strategic tool the founders use to evaluate whether any creative, messaging, or positioning decision is on-brand. Tactical Luxury as a living operating system.' },
-    ],
-    gallery: [
-      { images: [`${P}/durindal/dur_hero.png`], caption: 'Brand Hero — The posture of authority. GRID 42T / REV 1.2', num: '01 / 07' },
-      { images: [`${P}/durindal/dur_briefing.png`, `${P}/durindal/dur_window.png`], caption: 'Founder Imagery — The briefing / Field intelligence', num: '02–03 / 07' },
-      { images: [`${P}/durindal/dur_dossier.png`, `${P}/durindal/dur_map.png`], caption: 'Brand Collateral — Tactical dossier, carbon fiber, GRID 42T markings', num: '04–05 / 07' },
-      { images: [`${P}/durindal/dur_carabiner.png`, `${P}/durindal/dur_duffel.png`], caption: 'Brand Extensions — Identity as object / Product in world', num: '06–07 / 07' },
-    ],
-    insight: 'The brief was a website. The output was a complete brand world — identity, imagery, collateral, and a decision filter the founders still use today.',
-    postscript: 'Durindal has since evolved into a product company. The identity carried through the transition.',
-    next: 'porsche',
+    href: '/work/durindal',
+    title: 'Durindal',
+    kicker: 'Supporting',
+    classification: 'Integrated brand experience and strategic communication',
+    summary:
+      'Brand, website, and the MOSAIC film treated as one communication system for a complex business proposition.',
+    role: 'Writer, strategist, and creative director',
+    cardImage: '/media/durindal/durindal-desktop-1440x900.webp',
+    cardAlt: 'Durindal website homepage on desktop',
   },
+  {
+    slug: 'nordlys',
+    href: '/work/nordlys',
+    title: 'NORDLYS',
+    kicker: 'Supporting',
+    classification: 'Independent commercial spec campaign',
+    summary:
+      'The parka built for the end of the map. A vertical commercial film and still campaign, clearly identified as independent spec work.',
+    role: 'Art director and filmmaker',
+    cardImage: '/media/nordlys/nordlys-01-hero-ridge.webp',
+    cardAlt: 'NORDLYS campaign still: a figure on a snow-cut ridge above open water',
+  },
+];
 
-  porsche: {
-    slug: 'porsche',
-    num: '05 — Spec',
-    category: 'Spec',
-    titleLead: 'Porsche 928',
-    titlePivot: 'The Forgotten Grand Tourer',
-    subtitle: 'Automotive Editorial · Mood Direction · Personal Work · 2025',
-    heroImg: `${P}/porsche/p_sleeping.png`,
-    briefLead: 'The Porsche that',
-    briefPivot: 'history got wrong.',
-    briefBody: [
-      'The 928 was supposed to replace the 911. Instead it became the most misunderstood car Porsche ever built — too grand for the purists, too unconventional for everyone else. It ended production in 1995 with a devoted following and almost no cultural moment of its own.',
-      'This is a personal project. No brief, no client. Just four shots built to give the 928 the editorial it never had — cinematic, restrained, and honest about what it actually is: a front-engined V8 grand tourer that aged into something genuinely beautiful.',
-    ],
-    meta: [
-      { label: 'Project Type', value: 'Spec' },
-      { label: 'Subject', value: 'Porsche 928 — 1977–1995' },
-      { label: 'Concept', value: 'The Forgotten Grand Tourer' },
-      { label: 'Deliverables', value: '4-shot editorial series' },
-      { label: 'Tools', value: 'CSG PRO' },
-      { label: 'Year', value: '2025' },
-    ],
-    steps: [],
-    gallery: [
-      { images: [`${P}/porsche/p_sleeping.png`], caption: 'The Sleeping Grand Tourer — Rear symmetry, industrial warehouse', num: '01 / 04' },
-      { images: [`${P}/porsche/p_garage.png`], caption: 'The Sweeping Profile — Three-quarter front, brick warehouse, diffused light', num: '02 / 04' },
-      { images: [`${P}/porsche/p_cockpit.png`, `${P}/porsche/p_profile.png`], caption: 'Analog Cockpit / The Glass Hatch — Interior detail and clean profile', num: '03–04 / 04' },
-    ],
-    insight: 'No brief. No client. No budget. Just a car that deserved better than the editorial history gave it.',
-    next: 'nasa',
+export const PROJECT_SLUGS = PROJECTS.map((project) => project.slug);
+
+export function getProject(slug: string): Project | undefined {
+  return PROJECTS.find((project) => project.slug === slug);
+}
+
+export function relatedProjects(slug: ProjectSlug): Project[] {
+  return PROJECTS.filter((project) => project.slug !== slug);
+}
+
+export const CSG_LAYERS = [
+  { n: '01', name: 'Scene Foundation', line: 'You never start from a blank page again.' },
+  { n: '02', name: 'Character Anchor', line: 'Your subject stays the same person in every frame.' },
+  { n: '03', name: 'Style Preset', line: 'Your campaign has a world. Not just a look.' },
+  { n: '04', name: 'Shot Structure', line: 'You know exactly what each frame is doing before you generate it.' },
+  { n: '05', name: 'Cinematic Prompt', line: 'Copy. Paste. Generate. Done.' },
+  { n: '06', name: 'Camera & Composition', line: 'Your images look directed. Not generated.' },
+  { n: '07', name: 'Render Parameters', line: 'Every image in the set looks like it came from the same shoot.' },
+] as const;
+
+export const CSG_FORMATS = [
+  { code: '/scene', line: 'One fully realized shot.' },
+  { code: '/sequence', line: 'A 6 to 8 shot visual narrative.' },
+  { code: '/campaign', line: 'A full product launch campaign.' },
+  { code: '/thumbnail', line: 'High-converting visual hooks.' },
+  { code: '/campaign_system', line: 'A reusable brand asset system.' },
+  { code: '/world_builder', line: 'A complete visual world your brand lives inside.' },
+] as const;
+
+export const CSG_PANELS: ProjectImage[] = [
+  {
+    src: '/media/csg-pro/csg-01-brief-input.webp',
+    alt: 'CSG PRO brief input: choose a single image, a campaign or sequence, or a thumbnail, then describe the idea',
+    caption: 'Brief input. The work starts with a format and a creative intention, not a blank generator.',
   },
+  {
+    src: '/media/csg-pro/csg-02-advanced-controls.webp',
+    alt: 'CSG PRO advanced controls for film stock, lens kit, lighting style, and style presets',
+    caption: 'Advanced controls. Film stock, lens kit, lighting, and saved style presets keep the set consistent.',
+  },
+  {
+    src: '/media/csg-pro/csg-03-how-it-works.webp',
+    alt: 'CSG PRO how-to panel: write the brief, then generate the image',
+    caption: 'How the system is used. Write the brief, then generate. The brief remains the hard part.',
+  },
+  {
+    src: '/media/csg-pro/csg-04-storyboard-structure.webp',
+    alt: 'CSG PRO storyboard structure showing an eight-shot sequence with director and studio variants',
+    caption: 'Storyboard structure. Each shot has a job in the sequence before any image is made.',
+  },
+  {
+    src: '/media/csg-pro/csg-05-seven-layers.webp',
+    alt: 'CSG PRO sales-page section: Seven layers. One coherent world.',
+    caption: 'The seven-layer format as presented on the product itself.',
+  },
+];
+
+export const CLIP_FACTORY_STAGES = [
+  {
+    n: '01',
+    title: 'Library',
+    body: 'Start from a still library, not from a blank generation. The Durindal pilot opened with 52 frames already in the world of the brand.',
+    image: {
+      src: '/media/clip-factory/cf-01-library-52.webp',
+      alt: 'Clip Factory library view of 52 Durindal stills',
+      caption: 'Stage 1 — Library. 52 stills, scanned and held as source material.',
+    },
+  },
+  {
+    n: '02',
+    title: 'Frame assessment',
+    body: 'Read the library as a film, not as a gallery. Select the frames that can carry motion, and set aside experiments that would break the world.',
+    image: {
+      src: '/media/clip-factory/cf-02-frame-assessment.webp',
+      alt: 'Clip Factory creative assessment of the Durindal still library',
+      caption: 'Stage 2 — Assessment. Creative selection before any shot is planned.',
+    },
+  },
+  {
+    n: '03',
+    title: 'Shot plan',
+    body: 'Each selected frame gets a shot plan: intent, camera, crop, and cleanup. The plan is reviewed before anything is generated.',
+    image: {
+      src: '/media/clip-factory/cf-03-shot-plan-structure.webp',
+      alt: 'Clip Factory shot plan structure before generation',
+      caption: 'Stage 3 — Shot plan. Prepared for motion, reviewed before generation.',
+    },
+  },
+  {
+    n: '04',
+    title: 'Cost and approval',
+    body: 'A take is not sent until the plan is approved and the live generation cost is confirmed. Control sits with the director, not with the model.',
+    image: {
+      src: '/media/clip-factory/cf-04-take-cost-approval.webp',
+      alt: 'Clip Factory per-take cost and approval controls before a take exists',
+      caption: 'Stage 4 — Approval. Cost is fetched and confirmed before a take is sent.',
+    },
+  },
+  {
+    n: '05',
+    title: 'Generated takes',
+    body: 'Approved plans return as short takes. Each take is counted, timed, and held against the plan that produced it.',
+    image: {
+      src: '/media/clip-factory/cf-05-generated-takes.webp',
+      alt: 'Clip Factory returned take after approval, with player and counted cost',
+      caption: 'Stage 5 — Generated take. The returned clip, marked succeeded and counted.',
+    },
+  },
+  {
+    n: '06',
+    title: 'Clip review',
+    body: 'Ready clips are reviewed as a set. Alternates stay available. Risky shots can be held back without collapsing the sequence.',
+    image: {
+      src: '/media/clip-factory/cf-06-clip-review.webp',
+      alt: 'Clip Factory review board with six ready clips and alternates',
+      caption: 'Stage 6 — Review. Six ready clips, with alternates and held-back frames.',
+    },
+  },
+  {
+    n: '07',
+    title: 'Film assembly',
+    body: 'Approved clips are assembled into a cut. Timing, order, and titles remain editable. The Observer v8 is the assembled pilot.',
+    image: {
+      src: '/media/clip-factory/cf-07-film-assembly-v8.webp',
+      alt: 'Clip Factory film assembly timeline for The Observer v8',
+      caption: 'Stage 7 — Assembly. The Observer v8 cut, ready to export.',
+    },
+  },
+] as const;
+
+export const OBSERVER_FILM: FilmAsset = {
+  src: '/media/films/observer-v8.mp4',
+  poster: '/media/films/observer-poster.webp',
+  label: 'The Observer v8 — Clip Factory pilot cut for Durindal and MOSAIC',
+  aspect: 'landscape',
+  durationLabel: '29 seconds',
 };
 
-export const CASE_SLUGS = Object.keys(CASES);
+export const MOSAIC_FILM: FilmAsset = {
+  src: '/media/films/mosaic-film.mp4',
+  poster: '/media/films/mosaic-poster.webp',
+  label: 'MOSAIC — 32-second film for Durindal',
+  aspect: 'landscape',
+  durationLabel: '32 seconds',
+};
 
-// Homepage grid — 5 internal case studies + CSG PRO linking to its live app.
-export type WorkCard = { img: string; title: string; sub: string; tag: string; href: string; external?: boolean };
-export const WORK_CARDS: WorkCard[] = [
-  { img: '/media/home/nasa.webp', title: 'NASA × Ralph Lauren', sub: 'Artemis Collection · Kennedy Space Center', tag: 'Spec', href: '/work/nasa' },
-  { img: '/media/home/durindal.webp', title: 'Durindal', sub: 'Tactical Luxury · Full Identity · 2024', tag: 'System', href: '/work/durindal' },
-  { img: '/media/home/gshock.webp', title: 'G-Shock DW5600', sub: 'New England Fisherman · 5-Shot Series', tag: 'Spec', href: '/work/gshock' },
-  { img: '/media/home/panerai.webp', title: 'Panerai Luminor Marina', sub: 'Open Water · Lifestyle Campaign', tag: 'Spec', href: '/work/panerai' },
+export const NORDLYS_FILM: FilmAsset = {
+  src: '/media/films/nordlys-film.mp4',
+  poster: '/media/films/nordlys-poster.webp',
+  label: 'NORDLYS — vertical commercial film',
+  aspect: 'portrait',
+  durationLabel: '32 seconds',
+};
+
+export const DURINDAL_QUOTES = [
+  {
+    q: 'It feels alive because we can live it. It’s like walking into a house.',
+    name: 'Garrath L. Robinson',
+    role: 'COO & Co-Founder, Durindal',
+  },
+  {
+    q: 'Design that drives results is basically a form of engineering. Chad isn’t the cheapest designer that way, and that’s fine, because if you want outcomes over looks, even $25,000 is a bargain.',
+    name: 'Sebastian D.P. Hidalgo',
+    role: 'CSO & Co-Founder, Durindal',
+  },
+] as const;
+
+export const DURINDAL_STILLS: ProjectImage[] = [
+  { src: '/work/durindal/dur_hero.png', alt: 'Durindal brand hero: a figure in low light, the posture of a firm that does not need to announce itself', caption: 'Brand hero' },
+  { src: '/work/durindal/dur_briefing.png', alt: 'Durindal founder imagery from the briefing', caption: 'The briefing' },
+  { src: '/work/durindal/dur_window.png', alt: 'Durindal field intelligence seen through glass', caption: 'Through glass' },
+  { src: '/work/durindal/dur_dossier.png', alt: 'Durindal tactical dossier as brand collateral', caption: 'Dossier' },
+  { src: '/work/durindal/dur_map.png', alt: 'Durindal tactical operational map as brand collateral', caption: 'Operational map' },
+  { src: '/work/durindal/dur_carabiner.png', alt: 'Durindal identity translated into a machined carabiner', caption: 'Identity as object' },
+  { src: '/work/durindal/dur_duffel.png', alt: 'Durindal branded duffel in the field', caption: 'Product in world' },
+];
+
+export const NORDLYS_STILLS: Array<ProjectImage & { role: 'hero' | 'sequence' | 'detail' | 'motion' | 'landscape' }> = [
+  { src: '/media/nordlys/nordlys-01-hero-ridge.webp', alt: 'NORDLYS hero: a solitary figure on a knife-edge ridge above fog and water', caption: 'Hero — ridge', role: 'hero' },
+  { src: '/media/nordlys/nordlys-02-hero-ridge-profile.webp', alt: 'NORDLYS hero: profile of the ridge and the figure against open sky', caption: 'Hero — ridge profile', role: 'hero' },
+  { src: '/media/nordlys/nordlys-03-hero-landscape-fog.webp', alt: 'NORDLYS landscape hero: a figure walking into fog across a dark plateau', caption: 'Hero — landscape fog', role: 'landscape' },
+  { src: '/media/nordlys/nordlys-04-sequence-ridge-peak.webp', alt: 'NORDLYS sequence still: the figure at the ridge peak', caption: 'Sequence — ridge peak', role: 'sequence' },
+  { src: '/media/nordlys/nordlys-05-sequence-plateau-walk.webp', alt: 'NORDLYS sequence still: walking the plateau', caption: 'Sequence — plateau walk', role: 'sequence' },
+  { src: '/media/nordlys/nordlys-06-sequence-rear-stand.webp', alt: 'NORDLYS sequence still: rear view, standing in weather', caption: 'Sequence — rear stand', role: 'sequence' },
+  { src: '/media/nordlys/nordlys-07-sequence-rear-walk.webp', alt: 'NORDLYS sequence still: rear view, walking away', caption: 'Sequence — rear walk', role: 'sequence' },
+  { src: '/media/nordlys/nordlys-08-sequence-rear-product.webp', alt: 'NORDLYS sequence still: rear product view of the parka in landscape', caption: 'Sequence — rear product', role: 'sequence' },
+  { src: '/media/nordlys/nordlys-09-detail-shell-folds.webp', alt: 'NORDLYS detail: shell fabric folds and seam', caption: 'Detail — shell folds', role: 'detail' },
+  { src: '/media/nordlys/nordlys-10-detail-seam-snap.webp', alt: 'NORDLYS detail: seam and snap hardware', caption: 'Detail — seam and snap', role: 'detail' },
+  { src: '/media/nordlys/nordlys-11-detail-hood-low-angle.webp', alt: 'NORDLYS detail: hood from a low angle', caption: 'Detail — hood, low angle', role: 'detail' },
+  { src: '/media/nordlys/nordlys-12-triptych-clean.webp', alt: 'NORDLYS clean triptych of campaign frames', caption: 'Triptych — clean', role: 'sequence' },
+  { src: '/media/nordlys/nordlys-13-motion-triptych.webp', alt: 'NORDLYS motion triptych: deliberate blur echoing the film’s kinetic frames', caption: 'Motion — triptych', role: 'motion' },
+  { src: '/media/nordlys/nordlys-14-motion-ridge.webp', alt: 'NORDLYS motion frame on the ridge, deliberately blurred', caption: 'Motion — ridge', role: 'motion' },
+  { src: '/media/nordlys/nordlys-15-motion-plateau-walk.webp', alt: 'NORDLYS motion frame of the plateau walk, deliberately blurred', caption: 'Motion — plateau walk', role: 'motion' },
+  { src: '/media/nordlys/nordlys-16-motion-stride.webp', alt: 'NORDLYS motion frame of a stride, deliberately blurred', caption: 'Motion — stride', role: 'motion' },
 ];

@@ -1,62 +1,49 @@
 import type { Metadata } from 'next';
-import LeadForm from '@/components/compound/LeadForm';
-import { absoluteUrl, configuredSiteUrl, DEFAULT_OG_PATH } from '@/lib/site-url';
-
-const SITE = configuredSiteUrl();
-const TITLE = 'Contact — Chad Jordan · Studio';
-const DESCRIPTION = 'Start a conversation. A 90-minute Strategic Session, and a one-page brief in your hands within 48 hours.';
-const OG_IMAGE = absoluteUrl(DEFAULT_OG_PATH, SITE);
+import ResumeLink from '@/components/contact/ResumeLink';
+import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
+  title: 'Contact',
+  description: 'Email, LinkedIn, and résumé for Chad Jordan.',
   alternates: { canonical: '/contact' },
-  openGraph: {
-    title: TITLE,
-    description: DESCRIPTION,
-    url: `${SITE}/contact`,
-    images: [{ url: OG_IMAGE, alt: 'Chad Jordan · Studio' }],
-  },
-  twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
 };
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen px-6 pt-40 pb-28">
-      <div className="max-w-[900px] mx-auto w-full">
+    <main className="px-6 pt-16 pb-24">
+      <div className="max-w-[760px] mx-auto">
         <p className="label">Contact</p>
-        <h1 className="font-heading text-white mt-5 leading-[1.05] max-w-[18ch]"
-          style={{ fontSize: 'clamp(2.2rem, 5vw, 4rem)', fontWeight: 400 }}>
-          Start a <em>conversation.</em>
+        <h1 className="mt-4 text-[clamp(2.1rem,4.5vw,3.4rem)] font-medium leading-[1.08] tracking-tight">
+          A direct line is enough.
         </h1>
-        <p className="text-text-muted mt-6 max-w-[56ch] text-[1.05rem] leading-relaxed">
-          Ninety minutes. One decision. A one-page brief in your hands within 48 hours — credited toward whatever
-          comes next. Leave your details and I&rsquo;ll be in touch.
+        <p className="mt-6 text-[1.08rem] leading-relaxed text-[color:var(--text-muted)] max-w-[48ch]">
+          For professional conversations, use email or LinkedIn. The résumé is available as a PDF.
         </p>
 
-        <div className="mt-10">
-          <LeadForm source="contact" />
-        </div>
-
-        <div className="grid gap-px mt-16 sm:grid-cols-2" style={{ background: 'var(--border-hairline)' }}>
-          <div className="p-6" style={{ background: 'var(--surface-page)' }}>
-            <span className="label !text-[0.6rem] text-text-accent">Direct</span>
-            <p className="text-text-muted mt-3 text-[0.95rem] leading-relaxed">
-              Prefer email? Reach me at{' '}
-              <a className="text-white hover:text-text-accent transition-colors" href="mailto:hello@chadjordan.studio">
-                hello@chadjordan.studio
-              </a>.
-            </p>
+        <dl className="mt-14 space-y-10">
+          <div className="hairline pt-6">
+            <dt className="label">Email</dt>
+            <dd className="mt-3 text-xl">
+              <a className="site-link" href={`mailto:${CONTACT_EMAIL}`}>
+                {CONTACT_EMAIL}
+              </a>
+            </dd>
           </div>
-          <div className="p-6" style={{ background: 'var(--surface-page)' }}>
-            <span className="label !text-[0.6rem] text-text-accent">Elsewhere</span>
-            <p className="text-text-muted mt-3 text-[0.95rem] leading-relaxed">
-              <a className="text-white hover:text-text-accent transition-colors" href="https://csgpro.app" target="_blank" rel="noreferrer">csgpro.app</a>
-              {' · '}
-              <a className="text-white hover:text-text-accent transition-colors" href="https://linkedin.com/in/chad-jordan-388ab624" target="_blank" rel="noreferrer">LinkedIn</a>
-            </p>
+          <div className="hairline pt-6">
+            <dt className="label">LinkedIn</dt>
+            <dd className="mt-3 text-xl">
+              <a className="site-link" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                linkedin.com/in/chad-jordan-388ab624
+              </a>
+            </dd>
           </div>
-        </div>
+          <div className="hairline pt-6">
+            <dt className="label">Résumé</dt>
+            <dd className="mt-3 text-xl">
+              <ResumeLink className="site-link" />
+            </dd>
+          </div>
+        </dl>
       </div>
     </main>
   );

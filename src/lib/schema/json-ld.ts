@@ -180,7 +180,7 @@ export function websiteJsonLd(): JsonLdObject {
     "@type": "WebSite",
     name: siteName,
     url: siteUrl,
-    description: "Brand worlds for firms that do serious, discreet work.",
+    description: "Creative direction, applied AI, and repeatable systems.",
     publisher: {
       "@type": "Organization",
       name: siteName,
