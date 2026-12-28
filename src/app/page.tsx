@@ -17,58 +17,58 @@ export default function HomePage() {
 
   return (
     <main>
-      <section className="border-b border-[color:var(--hairline-light)]">
-        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[1.05fr_0.95fr]">
-          <div className="flex flex-col justify-end border-b border-[color:var(--hairline-light)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
-            <p className="label">Philadelphia region // US + EU</p>
-            <h1 className="display mt-6 text-[clamp(3.4rem,8.4vw,7.2rem)]">
-              Creative
-              <br />
-              direction.
-              <br />
-              Applied AI.
-              <br />
-              Repeatable
-              <br />
-              systems<span className="text-[color:var(--signal)]">.</span>
-            </h1>
-            <p className="mt-7 max-w-[38ch] text-[1.12rem] leading-relaxed text-[color:var(--text-muted)]">
-              {HOME_SUPPORTING}
-            </p>
-            <div className="mt-10">
-              <Link href="/work" className="btn">
-                View selected work ↗
-              </Link>
-            </div>
+      <section className="relative isolate min-h-[78svh] overflow-hidden border-b border-[color:var(--ink)] bg-[color:var(--ink)] lg:min-h-[86svh]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/media/nordlys/nordlys-03-hero-landscape-fog.webp"
+          alt="NORDLYS landscape: a figure walking into fog across a dark plateau"
+          className="absolute inset-0 h-full w-full object-cover object-[34%_48%] lg:object-[center_38%]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,12,0.78)_0%,rgba(11,11,12,0.42)_46%,rgba(11,11,12,0.12)_78%,rgba(11,11,12,0.08)_100%)] lg:bg-[linear-gradient(90deg,rgba(11,11,12,0.86)_0%,rgba(11,11,12,0.62)_38%,rgba(11,11,12,0.22)_68%,rgba(11,11,12,0.1)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.42)_0%,rgba(11,11,12,0.18)_28%,rgba(11,11,12,0.55)_68%,rgba(11,11,12,0.9)_100%)] lg:bg-[linear-gradient(180deg,rgba(11,11,12,0.28)_0%,rgba(11,11,12,0.12)_36%,rgba(11,11,12,0.78)_100%)]" />
+        <div className="relative mx-auto flex min-h-[78svh] max-w-[1440px] flex-col justify-end px-5 py-12 text-[color:var(--offwhite)] lg:min-h-[86svh] lg:px-8 lg:py-16">
+          <p className="label text-[color:rgba(244,243,238,0.78)]">Philadelphia region // US + EU</p>
+          <h1 className="display mt-6 max-w-[12ch] text-[clamp(3.2rem,8.4vw,7.2rem)]">
+            Creative
+            <br />
+            direction.
+            <br />
+            Applied AI.
+            <br />
+            Repeatable
+            <br />
+            systems<span className="text-[color:var(--signal)]">.</span>
+          </h1>
+          <p className="mt-7 max-w-[38ch] text-[1.12rem] leading-relaxed text-[color:rgba(244,243,238,0.88)]">
+            {HOME_SUPPORTING}
+          </p>
+          <div className="mt-10">
+            <Link href="/work" className="btn btn-signal">
+              View selected work ↗
+            </Link>
           </div>
-          <div className="relative min-h-[62vh] bg-[color:var(--ink)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/media/films/observer-poster.webp"
-              alt="The Observer v8: aerial light breaking over the Capitol"
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-            <p className="absolute bottom-0 left-0 right-0 border-t border-[color:var(--hairline-dark)] bg-[color:var(--ink)]/80 px-5 py-3 font-[family-name:var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] text-[color:var(--offwhite)]">
-              02 / Clip Factory /// The Observer v8
-            </p>
-          </div>
+          <p className="mt-8 font-[family-name:var(--font-mono)] text-[0.66rem] uppercase tracking-[0.14em] text-[color:rgba(244,243,238,0.72)]">
+            04 / NORDLYS /// landscape fog
+          </p>
         </div>
       </section>
 
-      <section className="band-dark border-b border-[color:var(--hairline-dark)]">
+      <section className="border-b border-[color:var(--ink)] bg-[#F2542D] text-[color:var(--ink)]">
         <div className="mx-auto grid max-w-[1440px] sm:grid-cols-2 lg:grid-cols-4">
           {PROJECTS.map((project) => (
             <Link
               key={project.slug}
               href={project.href}
-              className="border-b border-[color:var(--hairline-dark)] px-5 py-6 hover:bg-[color:var(--charcoal)] sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
+              className="group border-b border-[rgba(11,11,12,0.28)] px-5 py-6 hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)] sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:border-b-0 lg:[&:nth-child(2n)]:border-r lg:last:border-r-0"
             >
-              <p className="index-num text-[2.2rem]">{project.index}</p>
+              <p className="index-num text-[2.2rem] text-[color:var(--ink)] group-hover:text-[color:var(--signal)]">{project.index}</p>
               <p className="mt-4 font-[family-name:var(--font-heading)] text-[1.7rem] font-bold uppercase leading-none">
                 {project.title}
               </p>
-              <p className="label mt-3">{project.classification}</p>
-              <span className="mt-5 inline-block font-[family-name:var(--font-mono)] text-[0.72rem] tracking-[0.12em] text-[color:var(--signal-light)]">
+              <p className="label mt-3 text-[color:var(--ink)] group-hover:text-[color:var(--offwhite)]">
+                {project.classification}
+              </p>
+              <span className="mt-5 inline-block font-[family-name:var(--font-mono)] text-[0.72rem] tracking-[0.12em] text-[color:var(--ink)] group-hover:text-[color:var(--signal-light)]">
                 Open ↗
               </span>
             </Link>
