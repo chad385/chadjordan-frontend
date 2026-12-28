@@ -1,26 +1,35 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
+import ResumeLink from '@/components/contact/ResumeLink';
+import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Chad Jordan is a creative professional with more than a decade of healthcare advertising experience, working across applied AI and creative systems.',
+    'Chad Jordan is a creative professional with more than two decades of experience spanning consumer brands, retail, music and healthcare advertising, including more than a decade in the healthcare industry.',
   alternates: { canonical: '/about' },
 };
+
+const BIO = [
+  'I’m a creative professional with more than two decades of experience spanning consumer brands, retail, music and healthcare advertising, including more than a decade in the healthcare industry.',
+  'My background is rooted in traditional creative development, art direction and visual storytelling, with a current focus on applied AI, creative systems and emerging technology.',
+  'I’m particularly interested in how technology can expand creative capabilities without sacrificing judgment, craft or originality.',
+  'Alongside my agency work, I build independent creative systems and develop projects that explore new approaches to creative development, production and digital experiences.',
+  'I’m based in the Philadelphia region and hold dual U.S. and Croatian citizenship, with eligibility to work in both American and European Union markets.',
+] as const;
+
+const RECORD = [
+  ['01', 'Location', 'Philadelphia region'],
+  ['02', 'Citizenship', 'Dual U.S. and Croatian'],
+  ['03', 'Markets', 'American and European Union'],
+] as const;
 
 export default function AboutPage() {
   return (
     <main>
       <section className="border-b border-[color:var(--hairline-light)]">
-        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[0.85fr_1.15fr]">
-          <figure className="min-h-[420px] border-b border-[color:var(--hairline-light)] bg-[color:var(--ink)] lg:min-h-0 lg:border-b-0 lg:border-r">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/media/home/about-chad.webp"
-              alt="Chad Jordan at the desk, working through storyboards and studies"
-              className="h-full min-h-[420px] w-full object-cover lg:min-h-full"
-            />
-          </figure>
-          <div className="px-5 py-12 lg:px-8 lg:py-16">
+        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)]">
+          <div className="border-b border-[color:var(--hairline-light)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
             <p className="label">About ///</p>
             <h1 className="display mt-4 text-[clamp(2.8rem,6vw,5.2rem)]">
               Creative judgment,
@@ -29,26 +38,65 @@ export default function AboutPage() {
               <br />
               record behind it<span className="text-[color:var(--signal)]">.</span>
             </h1>
-            <div className="mt-8 max-w-[54ch] space-y-5 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-              <p>
-                I’m a creative professional with more than a decade of experience in healthcare advertising. My background
-                is rooted in traditional creative development, with an evolving focus on applied AI, creative systems and
-                emerging technology.
-              </p>
-              <p>
-                I’m particularly interested in how emerging technologies can expand creative capabilities without
-                sacrificing judgment, craft or originality.
-              </p>
-              <p>
-                Alongside my agency work, I develop independent projects that explore new approaches to creative
-                development, visual storytelling and digital experiences.
-              </p>
-              <p>
-                I’m based in the Philadelphia region and hold dual U.S. and Croatian citizenship, with eligibility to work
-                in both American and European Union markets.
-              </p>
+            <div className="mt-10 max-w-[62ch] space-y-5 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+              {BIO.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
           </div>
+
+          <aside className="px-5 py-10 lg:px-8 lg:py-16">
+            <figure className="w-[min(100%,280px)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/media/about-chad-duotone.webp"
+                alt="Chad Jordan"
+                width={1152}
+                height={864}
+                className="block h-auto w-full"
+              />
+            </figure>
+
+            <p className="label mt-10">Record ///</p>
+            <dl className="mt-8">
+              {RECORD.map(([n, label, value]) => (
+                <div key={n} className="border-t border-[color:var(--hairline-light)] py-5">
+                  <dt className="label">
+                    <span className="text-[color:var(--signal)]">{n}</span> / {label}
+                  </dt>
+                  <dd className="mt-3 font-[family-name:var(--font-heading)] text-[1.7rem] font-bold uppercase leading-none tracking-[-0.02em]">
+                    {value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="border-t border-[color:var(--hairline-light)] pt-5">
+              <p className="label">
+                <span className="text-[color:var(--signal)]">04</span> / Contact
+              </p>
+              <ul className="mt-4 space-y-3 font-[family-name:var(--font-mono)] text-[0.78rem] uppercase tracking-[0.08em]">
+                <li>
+                  <a className="site-link" href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                  </a>
+                </li>
+                <li>
+                  <a className="site-link" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                    LinkedIn ↗
+                  </a>
+                </li>
+                <li>
+                  <ResumeLink className="site-link" />
+                </li>
+                <li>
+                  <Link className="site-link" href="/contact">
+                    Contact page ↗
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </aside>
         </div>
       </section>
 
