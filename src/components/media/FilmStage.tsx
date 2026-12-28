@@ -13,11 +13,11 @@ export default function FilmStage({ film, caption, id, onDark = false }: FilmSta
   return (
     <figure id={id} className={id ? 'scroll-mt-24' : undefined}>
       <div
-        className={`film-stage ${portrait ? 'mx-auto w-full max-w-[420px]' : 'w-full'}`}
+        className={`film-stage border border-[color:var(--hairline-dark)] ${portrait ? 'mx-auto w-full max-w-[420px]' : 'w-full'}`}
         style={{ aspectRatio: portrait ? '9 / 16' : '16 / 9' }}
       >
         <video
-          className="h-full w-full object-contain bg-[color:var(--charcoal)]"
+          className="h-full w-full object-contain bg-[color:var(--ink)]"
           controls
           playsInline
           preload="metadata"
@@ -27,7 +27,7 @@ export default function FilmStage({ film, caption, id, onDark = false }: FilmSta
           <source src={film.src} type="video/mp4" />
         </video>
       </div>
-      <figcaption className={`mt-3 text-sm ${onDark ? 'text-white/75' : 'text-[color:var(--text-muted)]'}`}>
+      <figcaption className={`label mt-3 ${onDark ? 'text-[color:rgba(244,243,238,0.7)]' : ''}`}>
         {caption ?? `${film.label} · ${film.durationLabel}`}
       </figcaption>
     </figure>

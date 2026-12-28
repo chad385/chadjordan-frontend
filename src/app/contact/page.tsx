@@ -10,41 +10,49 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <main className="px-6 pt-16 pb-24">
-      <div className="max-w-[760px] mx-auto">
-        <p className="label">Contact</p>
-        <h1 className="mt-4 text-[clamp(2.1rem,4.5vw,3.4rem)] font-medium leading-[1.08] tracking-tight">
-          A direct line is enough.
-        </h1>
-        <p className="mt-6 text-[1.08rem] leading-relaxed text-[color:var(--text-muted)] max-w-[48ch]">
-          For professional conversations, use email or LinkedIn. The résumé is available as a PDF.
-        </p>
-
-        <dl className="mt-14 space-y-10">
-          <div className="hairline pt-6">
-            <dt className="label">Email</dt>
-            <dd className="mt-3 text-xl">
-              <a className="site-link" href={`mailto:${CONTACT_EMAIL}`}>
-                {CONTACT_EMAIL}
-              </a>
-            </dd>
+    <main>
+      <section className="band-dark min-h-[calc(100svh-7.5rem)] border-b border-[color:var(--hairline-dark)]">
+        <div className="mx-auto grid min-h-[calc(100svh-7.5rem)] max-w-[1440px] lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="border-b border-[color:var(--hairline-dark)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
+            <p className="label">Contact ///</p>
+            <h1 className="display mt-4 text-[clamp(3.2rem,8vw,6.6rem)]">
+              A direct line
+              <br />
+              is enough<span className="text-[color:var(--signal)]">.</span>
+            </h1>
+            <p className="mt-6 max-w-[42ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.74)]">
+              For professional conversations, use email or LinkedIn. The résumé is available as a PDF.
+            </p>
           </div>
-          <div className="hairline pt-6">
-            <dt className="label">LinkedIn</dt>
-            <dd className="mt-3 text-xl">
-              <a className="site-link" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
-                linkedin.com/in/chad-jordan-388ab624
-              </a>
-            </dd>
+          <div className="px-5 py-10 lg:px-8 lg:py-16">
+            <p className="font-[family-name:var(--font-heading)] text-5xl leading-none text-[color:var(--signal)]">+</p>
+            <dl className="mt-10 space-y-8">
+              <div className="border-t border-[color:var(--hairline-dark)] pt-5">
+                <dt className="label">Email</dt>
+                <dd className="mt-3 font-[family-name:var(--font-mono)] text-[0.92rem] uppercase tracking-[0.06em]">
+                  <a className="site-link-on-dark" href={`mailto:${CONTACT_EMAIL}`}>
+                    {CONTACT_EMAIL}
+                  </a>
+                </dd>
+              </div>
+              <div className="border-t border-[color:var(--hairline-dark)] pt-5">
+                <dt className="label">LinkedIn</dt>
+                <dd className="mt-3 font-[family-name:var(--font-mono)] text-[0.92rem] uppercase tracking-[0.06em]">
+                  <a className="site-link-on-dark" href={LINKEDIN_URL} target="_blank" rel="noreferrer">
+                    LinkedIn ↗
+                  </a>
+                </dd>
+              </div>
+              <div className="border-t border-[color:var(--hairline-dark)] pt-5">
+                <dt className="label">Résumé</dt>
+                <dd className="mt-3 font-[family-name:var(--font-mono)] text-[0.92rem] uppercase tracking-[0.06em]">
+                  <ResumeLink className="site-link-on-dark" />
+                </dd>
+              </div>
+            </dl>
           </div>
-          <div className="hairline pt-6">
-            <dt className="label">Résumé</dt>
-            <dd className="mt-3 text-xl">
-              <ResumeLink className="site-link" />
-            </dd>
-          </div>
-        </dl>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }

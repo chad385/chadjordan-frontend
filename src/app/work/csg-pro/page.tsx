@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import CaseIntro from '@/components/work/CaseIntro';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
-import { CSG_FORMATS, CSG_LAYERS, CSG_PANELS, getProject } from '@/lib/work';
+import LayerSchematic from '@/components/work/LayerSchematic';
+import UiFrame from '@/components/media/UiFrame';
+import { CSG_FORMATS, CSG_PANELS, getProject } from '@/lib/work';
 
 const project = getProject('csg-pro')!;
 
@@ -15,7 +17,15 @@ export const metadata: Metadata = {
 export default function CsgProPage() {
   return (
     <main>
-      <CaseIntro project={project} />
+      <CaseIntro
+        project={project}
+        visual={
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={project.leadImage} alt={project.leadAlt} className="absolute inset-0 h-full w-full object-cover object-top" />
+          </>
+        }
+      />
 
       <CaseSection kicker="The challenge" title="Unstructured generation produces inconsistent work.">
         <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
@@ -30,46 +40,39 @@ export default function CsgProPage() {
         </div>
       </CaseSection>
 
-      <CaseSection kicker="The system" title="Seven layers. One coherent world." tone="stone">
-        <ol className="grid gap-px md:grid-cols-2" style={{ background: 'rgba(33,33,33,0.12)' }}>
-          {CSG_LAYERS.map((layer) => (
-            <li key={layer.n} className="bg-[color:var(--stone)] p-6 md:p-8">
-              <p className="label">{layer.n}</p>
-              <h3 className="mt-3 text-xl font-medium">{layer.name}</h3>
-              <p className="mt-2 text-[color:var(--text-muted)]">{layer.line}</p>
-            </li>
-          ))}
-        </ol>
-        <div className="mt-12 overflow-hidden bg-[color:var(--charcoal)]">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={CSG_PANELS[4].src}
-            alt={CSG_PANELS[4].alt}
-            className="w-full h-auto"
-          />
+      <CaseSection kicker="The system" title="Seven layers. One coherent world." tone="dark">
+        <LayerSchematic />
+        <div className="mt-10">
+          <UiFrame src={CSG_PANELS[4].src} alt={CSG_PANELS[4].alt} caption={CSG_PANELS[4].caption} />
         </div>
-        <p className="mt-3 text-sm text-[color:var(--text-muted)]">{CSG_PANELS[4].caption}</p>
       </CaseSection>
 
       <CaseSection kicker="Interface" title="The product, shown as it is used.">
-        <div className="space-y-14">
-          {CSG_PANELS.slice(0, 4).map((panel) => (
-            <figure key={panel.src}>
-              <div className="overflow-hidden bg-[color:var(--charcoal)]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={panel.src} alt={panel.alt} className="w-full h-auto" />
-              </div>
-              <figcaption className="mt-3 text-sm text-[color:var(--text-muted)]">{panel.caption}</figcaption>
-            </figure>
-          ))}
+        <div className="space-y-12">
+          <UiFrame src={CSG_PANELS[0].src} alt={CSG_PANELS[0].alt} caption={CSG_PANELS[0].caption} />
+          <div className="grid gap-8 lg:grid-cols-2">
+            <UiFrame
+              src={CSG_PANELS[1].src}
+              alt={CSG_PANELS[1].alt}
+              caption={CSG_PANELS[1].caption}
+              crop={CSG_PANELS[1].crop}
+            />
+            <UiFrame
+              src={CSG_PANELS[2].src}
+              alt={CSG_PANELS[2].alt}
+              caption={CSG_PANELS[2].caption}
+              crop={CSG_PANELS[2].crop}
+            />
+          </div>
+          <UiFrame src={CSG_PANELS[3].src} alt={CSG_PANELS[3].alt} caption={CSG_PANELS[3].caption} />
         </div>
       </CaseSection>
 
-      <CaseSection kicker="Formats" title="From a single shot to a reusable world." tone="stone">
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <CaseSection kicker="Formats" title="From a single shot to a reusable world." tone="panel">
+        <ul className="grid gap-px bg-[color:var(--hairline-light)] sm:grid-cols-2 lg:grid-cols-3">
           {CSG_FORMATS.map((format) => (
-            <li key={format.code} className="border border-[color:var(--border-hairline)] p-5">
-              <p className="font-medium">{format.code}</p>
+            <li key={format.code} className="bg-[color:var(--panel)] p-5">
+              <p className="font-[family-name:var(--font-mono)] text-[0.82rem] text-[color:var(--signal-dark)]">{format.code}</p>
               <p className="mt-2 text-[color:var(--text-muted)]">{format.line}</p>
             </li>
           ))}

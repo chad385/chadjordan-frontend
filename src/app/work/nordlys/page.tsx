@@ -7,6 +7,28 @@ import { NORDLYS_FILM, NORDLYS_STILLS, getProject } from '@/lib/work';
 
 const project = getProject('nordlys')!;
 
+function Still({
+  src,
+  alt,
+  caption,
+  portrait = true,
+}: {
+  src: string;
+  alt: string;
+  caption?: string;
+  portrait?: boolean;
+}) {
+  return (
+    <figure>
+      <div className={`overflow-hidden bg-[color:var(--charcoal)] ${portrait ? 'aspect-[9/16]' : ''}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} alt={alt} className={portrait ? 'h-full w-full object-cover' : 'w-full h-auto'} />
+      </div>
+      {caption ? <figcaption className="label mt-2">{caption}</figcaption> : null}
+    </figure>
+  );
+}
+
 export const metadata: Metadata = {
   title: 'NORDLYS',
   description: 'Independent commercial spec campaign. The parka built for the end of the map.',
@@ -14,20 +36,28 @@ export const metadata: Metadata = {
 };
 
 export default function NordlysPage() {
-  const landscape = NORDLYS_STILLS.find((still) => still.role === 'landscape')!;
-  const portraits = NORDLYS_STILLS.filter((still) => still.role !== 'landscape');
+  const bySrc = Object.fromEntries(NORDLYS_STILLS.map((still) => [still.src, still]));
+  const landscape = bySrc['/media/nordlys/nordlys-03-hero-landscape-fog.webp'];
 
   return (
     <main>
-      <CaseIntro project={project}>
+      <CaseIntro
+        project={project}
+        visual={
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={project.leadImage} alt={project.leadAlt} className="absolute inset-0 h-full w-full object-cover object-[center_18%]" />
+          </>
+        }
+      >
         <p className="mt-6 pill">Independent spec campaign</p>
-        <p className="mt-6 max-w-[40ch] text-[1.35rem] leading-snug font-medium">
+        <p className="display mt-6 max-w-[14ch] text-[clamp(2rem,4vw,3.2rem)]">
           The parka built for the end of the map.
         </p>
       </CaseIntro>
 
-      <CaseSection kicker="The film" title="A vertical commercial, presented in its true 9:16 frame.">
-        <div className="film-stage px-6 py-10 md:py-14">
+      <CaseSection kicker="The film" title="A vertical commercial, presented in its true 9:16 frame." tone="dark">
+        <div className="border border-[color:var(--hairline-dark)] px-5 py-10 md:py-14">
           <FilmStage
             film={NORDLYS_FILM}
             onDark
@@ -36,7 +66,7 @@ export default function NordlysPage() {
         </div>
       </CaseSection>
 
-      <CaseSection kicker="Direction" title="Still imagery and motion, held in one world." tone="stone">
+      <CaseSection kicker="Direction" title="Still imagery and motion, held in one world.">
         <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           <p>
             NORDLYS is an independent spec campaign. It is not commissioned brand work. The proposition is technical
@@ -49,37 +79,77 @@ export default function NordlysPage() {
         </div>
       </CaseSection>
 
-      <section className="px-6 py-16 md:py-20">
-        <div className="max-w-[1200px] mx-auto">
+      <section className="border-b border-[color:var(--hairline-light)] px-5 py-14 md:py-16">
+        <div className="mx-auto max-w-[1440px]">
           <p className="label">Selected stills</p>
-          <h2 className="mt-3 text-[clamp(1.5rem,3vw,2.2rem)] font-medium tracking-tight">
-            Sixteen curated frames.
-          </h2>
-          <figure className="mt-10">
-            <div className="overflow-hidden bg-[color:var(--charcoal)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={landscape.src} alt={landscape.alt} className="w-full h-auto" />
-            </div>
-            <figcaption className="mt-3 text-sm text-[color:var(--text-muted)]">{landscape.caption}</figcaption>
-          </figure>
-          <div className="mt-8 grid gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-            {portraits.map((still) => (
-              <figure key={still.src}>
-                <div className="overflow-hidden bg-[color:var(--charcoal)] aspect-[9/16]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={still.src} alt={still.alt} className="h-full w-full object-cover" />
-                </div>
-                <figcaption className="mt-2 text-sm text-[color:var(--text-muted)]">
-                  {still.caption}
-                  {still.role === 'motion' ? ' · kinetic texture' : ''}
-                </figcaption>
-              </figure>
-            ))}
+          <h2 className="display mt-3 text-[clamp(2.2rem,5vw,4rem)]">Sixteen curated frames.</h2>
+
+          <div className="mt-10">
+            <Still src={landscape.src} alt={landscape.alt} caption={landscape.caption} portrait={false} />
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-2">
+            {['/media/nordlys/nordlys-01-hero-ridge.webp', '/media/nordlys/nordlys-02-hero-ridge-profile.webp'].map((src) => {
+              const still = bySrc[src];
+              return <Still key={src} src={still.src} alt={still.alt} caption={still.caption} />;
+            })}
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {[
+              '/media/nordlys/nordlys-04-sequence-ridge-peak.webp',
+              '/media/nordlys/nordlys-05-sequence-plateau-walk.webp',
+              '/media/nordlys/nordlys-06-sequence-rear-stand.webp',
+            ].map((src) => {
+              const still = bySrc[src];
+              return <Still key={src} src={still.src} alt={still.alt} caption={still.caption} />;
+            })}
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {[
+              '/media/nordlys/nordlys-07-sequence-rear-walk.webp',
+              '/media/nordlys/nordlys-08-sequence-rear-product.webp',
+              '/media/nordlys/nordlys-12-triptych-clean.webp',
+            ].map((src) => {
+              const still = bySrc[src];
+              return <Still key={src} src={still.src} alt={still.alt} caption={still.caption} />;
+            })}
+          </div>
+
+          <div className="mt-6 grid gap-5 md:grid-cols-3">
+            {[
+              '/media/nordlys/nordlys-09-detail-shell-folds.webp',
+              '/media/nordlys/nordlys-10-detail-seam-snap.webp',
+              '/media/nordlys/nordlys-11-detail-hood-low-angle.webp',
+            ].map((src) => {
+              const still = bySrc[src];
+              return <Still key={src} src={still.src} alt={still.alt} caption={still.caption} />;
+            })}
+          </div>
+
+          <div className="mt-6 grid gap-5 grid-cols-2 lg:grid-cols-4">
+            {[
+              '/media/nordlys/nordlys-13-motion-triptych.webp',
+              '/media/nordlys/nordlys-14-motion-ridge.webp',
+              '/media/nordlys/nordlys-15-motion-plateau-walk.webp',
+              '/media/nordlys/nordlys-16-motion-stride.webp',
+            ].map((src) => {
+              const still = bySrc[src];
+              return (
+                <Still
+                  key={src}
+                  src={still.src}
+                  alt={still.alt}
+                  caption={`${still.caption} · kinetic texture`}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <CaseSection kicker="Relevance" title="Commercial art direction, clearly labeled as spec." tone="stone">
+      <CaseSection kicker="Relevance" title="Commercial art direction, clearly labeled as spec." tone="panel">
         <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           The project shows product storytelling, visual consistency, and cinematic execution under a defined campaign
           line. It is independent work, made to demonstrate method rather than to imply a client commission.

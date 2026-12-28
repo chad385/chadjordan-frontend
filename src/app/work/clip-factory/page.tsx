@@ -3,7 +3,9 @@ import Link from 'next/link';
 import CaseIntro from '@/components/work/CaseIntro';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
+import PipelineBar from '@/components/work/PipelineBar';
 import FilmStage from '@/components/media/FilmStage';
+import UiFrame from '@/components/media/UiFrame';
 import { CLIP_FACTORY_STAGES, MOSAIC_FILM, OBSERVER_FILM, getProject } from '@/lib/work';
 
 const project = getProject('clip-factory')!;
@@ -17,8 +19,16 @@ export const metadata: Metadata = {
 export default function ClipFactoryPage() {
   return (
     <main>
-      <CaseIntro project={project}>
-        <p className="mt-8 max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+      <CaseIntro
+        project={project}
+        visual={
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={project.leadImage} alt={project.leadAlt} className="absolute inset-0 h-full w-full object-cover" />
+          </>
+        }
+      >
+        <p className="mt-8 max-w-[52ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)]">
           Durindal, MOSAIC, and The Observer v8 are the pilot run of this workflow. They are evidence of the system,
           not a one-off client artifact presented in isolation.
         </p>
@@ -36,48 +46,48 @@ export default function ClipFactoryPage() {
         </div>
       </CaseSection>
 
-      <CaseSection kicker="Pilot cut" title="The Observer v8" tone="stone">
+      <CaseSection kicker="Pilot cut" title="The Observer v8" tone="dark">
         <FilmStage
           film={OBSERVER_FILM}
+          onDark
           caption="The Observer v8 — 29-second pilot cut assembled in Clip Factory for Durindal and MOSAIC."
         />
       </CaseSection>
 
-      <section className="px-6 py-16 md:py-20">
-        <div className="max-w-[1200px] mx-auto">
+      <section className="border-b border-[color:var(--hairline-light)] px-5 py-14 md:py-16">
+        <div className="mx-auto min-w-0 max-w-[1440px]">
           <p className="label">Seven-stage methodology</p>
-          <h2 className="mt-3 text-[clamp(1.5rem,3vw,2.2rem)] font-medium tracking-tight">
-            From library to assembled film.
-          </h2>
-          <ol className="mt-12 space-y-16">
+          <h2 className="display mt-3 text-[clamp(2.2rem,5vw,4rem)]">From library to assembled film.</h2>
+          <div className="mt-8">
+            <PipelineBar />
+          </div>
+          <ol className="mt-12">
             {CLIP_FACTORY_STAGES.map((stage) => (
-              <li key={stage.n} className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+              <li
+                key={stage.n}
+                className="grid min-w-0 gap-8 border-t border-[color:var(--hairline-light)] py-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-start"
+              >
                 <div>
-                  <p className="label">{stage.n}</p>
-                  <h3 className="mt-3 text-2xl font-medium">{stage.title}</h3>
-                  <p className="mt-4 text-[1.02rem] leading-relaxed text-[color:var(--text-muted)]">{stage.body}</p>
+                  <p className="index-num text-[4.2rem]">{stage.n}</p>
+                  <h3 className="display mt-3 text-[2.4rem]">{stage.title}</h3>
+                  <p className="mt-4 max-w-[42ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)]">{stage.body}</p>
                 </div>
-                <figure>
-                  <div className="overflow-hidden bg-[color:var(--charcoal)]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={stage.image.src} alt={stage.image.alt} className="w-full h-auto" />
-                  </div>
-                  <figcaption className="mt-3 text-sm text-[color:var(--text-muted)]">{stage.image.caption}</figcaption>
-                </figure>
+                <UiFrame src={stage.image.src} alt={stage.image.alt} caption={stage.image.caption} />
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <CaseSection kicker="Related film" title="MOSAIC, from the same pilot world." tone="stone">
+      <CaseSection kicker="Related film" title="MOSAIC, from the same pilot world." tone="dark">
         <FilmStage
           film={MOSAIC_FILM}
+          onDark
           caption="MOSAIC — 32-second film for Durindal. Presented here as part of the Clip Factory pilot, and in full on the Durindal case study."
         />
         <p className="mt-6">
-          <Link href="/work/durindal#spot" className="site-link">
-            Open MOSAIC on the Durindal case study
+          <Link href="/work/durindal#spot" className="site-link-on-dark">
+            Open MOSAIC on the Durindal case study ↗
           </Link>
         </p>
       </CaseSection>

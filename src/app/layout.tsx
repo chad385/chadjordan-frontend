@@ -1,8 +1,7 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Barlow_Condensed, IBM_Plex_Mono, Inter } from 'next/font/google';
 import NavBar from '@/components/layout/NavBar';
 import Footer from '@/components/layout/Footer';
-import PageViewTracker from '@/components/analytics/PageViewTracker';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { getTokens, buildRootCssVariables } from '@/lib/theme/tokens';
 import { absoluteUrl, configuredSiteUrl } from '@/lib/site-url';
@@ -13,6 +12,20 @@ const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-inter',
+});
+
+const display = Barlow_Condensed({
+  subsets: ['latin'],
+  weight: ['700', '800'],
+  display: 'swap',
+  variable: '--font-display',
+});
+
+const mono = IBM_Plex_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500'],
+  display: 'swap',
+  variable: '--font-mono',
 });
 
 const SITE = configuredSiteUrl();
@@ -45,7 +58,7 @@ export default function RootLayout({
   const tokens = getTokens();
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${inter.variable} ${display.variable} ${mono.variable}`}>
       <head>
         <style
           id="theme-tokens"
@@ -73,7 +86,6 @@ export default function RootLayout({
         <NavBar />
         <div id="content">{children}</div>
         <Footer />
-        <PageViewTracker />
       </body>
     </html>
   );

@@ -11,6 +11,7 @@ export type ProjectImage = {
   caption?: string;
   width?: number;
   height?: number;
+  crop?: 'full' | 'controls' | 'howto';
 };
 
 export type FilmAsset = {
@@ -24,13 +25,18 @@ export type FilmAsset = {
 export type Project = {
   slug: ProjectSlug;
   href: `/work/${ProjectSlug}`;
+  index: '01' | '02' | '03' | '04';
   title: string;
   kicker: string;
   classification: string;
   summary: string;
   role: string;
+  scope: string;
   cardImage: string;
   cardAlt: string;
+  leadImage: string;
+  leadAlt: string;
+  cardFit?: 'cover' | 'contain';
   featured?: boolean;
 };
 
@@ -38,51 +44,71 @@ export const PROJECTS: Project[] = [
   {
     slug: 'csg-pro',
     href: '/work/csg-pro',
+    index: '01',
     title: 'CSG PRO',
     kicker: 'Flagship',
     classification: 'Creative systems and applied AI',
     summary:
       'A structured system for intentional AI-enabled creative development. Seven layers hold a set of images together as one coherent world.',
     role: 'Creator, product designer, and creative director',
+    scope: 'Product, methodology, interface',
     cardImage: '/media/csg-pro/csg-01-brief-input.webp',
     cardAlt: 'CSG PRO interface: choose a scene, sequence, or thumbnail, then describe the idea',
+    leadImage: '/media/csg-pro/csg-01-brief-input.webp',
+    leadAlt: 'CSG PRO brief input on a dark interface',
+    cardFit: 'contain',
     featured: true,
   },
   {
     slug: 'clip-factory',
     href: '/work/clip-factory',
+    index: '02',
     title: 'Clip Factory',
     kicker: 'Supporting',
     classification: 'A controlled workflow for AI film production',
     summary:
       'A seven-stage production method that takes a still library through assessment, shot planning, approval, generation, review, and assembly.',
     role: 'System designer and director of the pilot run',
+    scope: 'Workflow, direction, assembly',
     cardImage: '/media/films/observer-poster.webp',
     cardAlt: 'The Observer v8, the Clip Factory pilot cut for Durindal and MOSAIC',
+    leadImage: '/media/films/observer-poster.webp',
+    leadAlt: 'The Observer v8: aerial light over the Capitol',
+    cardFit: 'cover',
   },
   {
     slug: 'durindal',
     href: '/work/durindal',
+    index: '03',
     title: 'Durindal',
     kicker: 'Supporting',
     classification: 'Integrated brand experience and strategic communication',
     summary:
       'Brand, website, and the MOSAIC film treated as one communication system for a complex business proposition.',
     role: 'Writer, strategist, and creative director',
-    cardImage: '/media/durindal/durindal-desktop-1440x900.webp',
-    cardAlt: 'Durindal website homepage on desktop',
+    scope: 'Brand, site, film',
+    cardImage: '/work/durindal/dur_hero.png',
+    cardAlt: 'Durindal brand still: a gloved hand closing a black dossier',
+    leadImage: '/work/durindal/dur_hero.png',
+    leadAlt: 'Durindal brand hero: a gloved hand and a black dossier in low light',
+    cardFit: 'cover',
   },
   {
     slug: 'nordlys',
     href: '/work/nordlys',
+    index: '04',
     title: 'NORDLYS',
     kicker: 'Supporting',
     classification: 'Independent commercial spec campaign',
     summary:
       'The parka built for the end of the map. A vertical commercial film and still campaign, clearly identified as independent spec work.',
     role: 'Art director and filmmaker',
+    scope: 'Campaign, film, stills',
     cardImage: '/media/nordlys/nordlys-01-hero-ridge.webp',
     cardAlt: 'NORDLYS campaign still: a figure on a snow-cut ridge above open water',
+    leadImage: '/media/nordlys/nordlys-01-hero-ridge.webp',
+    leadAlt: 'NORDLYS hero: a solitary figure on a knife-edge ridge',
+    cardFit: 'cover',
   },
 ];
 
@@ -125,11 +151,13 @@ export const CSG_PANELS: ProjectImage[] = [
     src: '/media/csg-pro/csg-02-advanced-controls.webp',
     alt: 'CSG PRO advanced controls for film stock, lens kit, lighting style, and style presets',
     caption: 'Advanced controls. Film stock, lens kit, lighting, and saved style presets keep the set consistent.',
+    crop: 'controls',
   },
   {
     src: '/media/csg-pro/csg-03-how-it-works.webp',
     alt: 'CSG PRO how-to panel: write the brief, then generate the image',
     caption: 'How the system is used. Write the brief, then generate. The brief remains the hard part.',
+    crop: 'howto',
   },
   {
     src: '/media/csg-pro/csg-04-storyboard-structure.webp',

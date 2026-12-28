@@ -9,19 +9,23 @@ export default function CaseSection({
   kicker?: string;
   title: string;
   children: ReactNode;
-  tone?: 'page' | 'stone';
+  tone?: 'page' | 'panel' | 'dark' | 'stone';
 }) {
+  const dark = tone === 'dark';
+  const panel = tone === 'panel' || tone === 'stone';
+
   return (
     <section
-      className="px-6 py-16 md:py-20 hairline"
-      style={tone === 'stone' ? { background: 'var(--stone)' } : undefined}
+      className={`border-b border-[color:var(--hairline-light)] px-5 py-14 md:py-16 ${
+        dark ? 'band-dark border-[color:var(--hairline-dark)]' : panel ? 'band-panel' : ''
+      }`}
     >
-      <div className="max-w-[1200px] mx-auto">
+      <div className="mx-auto min-w-0 max-w-[1440px]">
         {kicker ? <p className="label">{kicker}</p> : null}
-        <h2 className="mt-3 text-[clamp(1.5rem,3vw,2.2rem)] font-medium tracking-tight max-w-[24ch]">
+        <h2 className={`display mt-3 max-w-[18ch] text-[clamp(2.2rem,5vw,4rem)] ${dark ? 'text-[color:var(--offwhite)]' : ''}`}>
           {title}
         </h2>
-        <div className="mt-8">{children}</div>
+        <div className="mt-8 min-w-0">{children}</div>
       </div>
     </section>
   );

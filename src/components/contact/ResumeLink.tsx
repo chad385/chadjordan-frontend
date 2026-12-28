@@ -7,7 +7,7 @@ type ResumeLinkProps = {
 export default function ResumeLink({ className }: ResumeLinkProps) {
   return (
     <a className={className} href={RESUME_PDF_HREF} target="_blank" rel="noreferrer">
-      Résumé
+      Résumé ↗
     </a>
   );
 }
