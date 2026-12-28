@@ -194,6 +194,30 @@ a {
   color: var(--signal);
 }
 
+.home-hero-kicker {
+  color: rgba(244, 243, 238, 0.8);
+}
+
+.home-breaker-cell .index-num,
+.home-breaker-cell .label,
+.home-breaker-cell .home-breaker-open {
+  color: #0b0b0c;
+}
+
+.home-breaker-cell:hover {
+  background: #0b0b0c;
+  color: #f4f3ee;
+}
+
+.home-breaker-cell:hover .index-num,
+.home-breaker-cell:hover .home-breaker-open {
+  color: var(--signal);
+}
+
+.home-breaker-cell:hover .label {
+  color: var(--offwhite);
+}
+
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.visible { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
