@@ -35,8 +35,6 @@ Sitemap: ${SITE_URL}/sitemap.xml
 
 # LLMs
 # See also: ${SITE_URL}/llms.txt
-# Retired studio routes (/audit, /services, /blog, and older /work/* brand pages)
-# redirect and are omitted from the sitemap and llms.txt.
 `;
 
   return new Response(body, {
