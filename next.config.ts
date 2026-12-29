@@ -3,14 +3,21 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 initOpenNextCloudflareForDev();
 
-const retiredToWork = [
+const retiredToHome = [
+  "/audit",
+  "/audit/:path*",
+  "/services",
+  "/services/:path*",
   "/blog",
   "/blog/:path*",
-  "/services",
   "/work/nasa",
+  "/work/nasa/:path*",
   "/work/gshock",
+  "/work/gshock/:path*",
   "/work/panerai",
+  "/work/panerai/:path*",
   "/work/porsche",
+  "/work/porsche/:path*",
 ];
 
 const nextConfig: NextConfig = {
@@ -19,14 +26,11 @@ const nextConfig: NextConfig = {
     loaderFile: "./src/lib/image-loader.ts",
   },
   async redirects() {
-    return [
-      ...retiredToWork.map((source) => ({
-        source,
-        destination: "/work",
-        statusCode: 301 as const,
-      })),
-      { source: "/audit", destination: "/contact", statusCode: 301 as const },
-    ];
+    return retiredToHome.map((source) => ({
+      source,
+      destination: "/",
+      permanent: true,
+    }));
   },
 };
 
