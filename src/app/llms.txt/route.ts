@@ -1,6 +1,6 @@
 import { configuredSiteUrl } from "@/lib/site-url";
 import { PROJECTS } from "@/lib/work";
-import { CONTACT_EMAIL, HOME_HEADLINE, HOME_SUPPORTING, LINKEDIN_URL, SITE_NAME } from "@/lib/site";
+import { CONTACT_EMAIL, HOME_EXPERIENCE, HOME_HEADLINE, HOME_SUPPORTING, LINKEDIN_URL, SITE_NAME } from "@/lib/site";
 
 export function GET() {
   const site = configuredSiteUrl();
@@ -9,9 +9,9 @@ export function GET() {
     "",
     `> ${HOME_HEADLINE}`,
     "",
-    HOME_SUPPORTING,
+    HOME_EXPERIENCE,
     "",
-    "Chad Jordan is a creative professional working across creative direction, applied AI, and repeatable systems.",
+    HOME_SUPPORTING,
     "",
     "## Pages",
     "",
@@ -22,7 +22,10 @@ export function GET() {
     "",
     "## Work",
     "",
-    ...PROJECTS.map((project) => `- [${project.title}](${site}${project.href}): ${project.classification}. ${project.summary}`),
+    ...PROJECTS.map(
+      (project) =>
+        `- [${project.title}](${site}${project.href}): ${project.classification}. Role: ${project.role}. ${project.summary}`,
+    ),
     "",
     "## Contact",
     "",

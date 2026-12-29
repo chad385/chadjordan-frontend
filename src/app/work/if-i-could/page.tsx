@@ -4,6 +4,8 @@ import CaseIntro from '@/components/work/CaseIntro';
 import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
+import WhatThisShows from '@/components/work/WhatThisShows';
+import CaseClose from '@/components/work/CaseClose';
 import NativeStill from '@/components/media/NativeStill';
 import UiFrame from '@/components/media/UiFrame';
 import { IF_I_COULD_PROCESS, IF_I_COULD_STILLS, getProject } from '@/lib/work';
@@ -13,7 +15,7 @@ const project = getProject('if-i-could')!;
 export const metadata: Metadata = {
   title: 'IF I COULD',
   description:
-    'An independent, unbranded migraine-awareness concept told from the observer’s perspective. Migraine. Seen from the other side.',
+    'Independent, unbranded migraine-awareness concept. Healthcare storytelling from the observer’s perspective. Migraine. Seen from the other side.',
   alternates: { canonical: '/work/if-i-could' },
 };
 
@@ -44,11 +46,13 @@ export default function IfICouldPage() {
         </p>
       </CaseIntro>
 
+      <WhatThisShows project={project} />
+
       <CaseSection kicker="The insight" title="Pain is experienced alone. Its weight is not.">
         <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           When someone you love is hurting, the hardest part is knowing you cannot carry it for them or make it
-          disappear. Created as an independent concept—not commissioned client work—the piece stays entirely on the
-          observer’s side of the room.
+          disappear. Created as an independent concept, labeled as uncommissioned work, the piece stays entirely on
+          the observer’s side of the room. My role was writer, art director, and creative director.
         </p>
       </CaseSection>
 
@@ -120,8 +124,16 @@ export default function IfICouldPage() {
         </div>
       </CaseSection>
 
+      <CaseSection kicker="Relevance" title="Healthcare storytelling that stays on the observer’s side." tone="panel">
+        <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+          Eight frames. No clinical imagery. No simulation of the condition. The judgment call was to keep the person
+          living with migraine in their dignity and agency, and to tell the story from the other side of the room.
+        </p>
+      </CaseSection>
+
       <CasePager slug="if-i-could" />
       <RelatedWork slug="if-i-could" />
+      <CaseClose note="Independent healthcare-awareness concept, labeled as uncommissioned. Writer, art director, and creative director. The film is not shown on this page." />
     </main>
   );
 }

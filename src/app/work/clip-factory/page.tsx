@@ -4,6 +4,8 @@ import CaseIntro from '@/components/work/CaseIntro';
 import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
+import WhatThisShows from '@/components/work/WhatThisShows';
+import CaseClose from '@/components/work/CaseClose';
 import PipelineBar from '@/components/work/PipelineBar';
 import FilmStage from '@/components/media/FilmStage';
 import UiFrame from '@/components/media/UiFrame';
@@ -13,7 +15,8 @@ const project = getProject('clip-factory')!;
 
 export const metadata: Metadata = {
   title: 'Clip Factory',
-  description: project.summary,
+  description:
+    'Clip Factory: an independent AI film workflow. System designer and director of the pilot run. A controlled path from still library to assembled cut.',
   alternates: { canonical: '/work/clip-factory' },
 };
 
@@ -29,11 +32,14 @@ export default function ClipFactoryPage() {
           </>
         }
       >
-        <p className="mt-8 max-w-[52ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)]">
-          Durindal, MOSAIC, and The Observer v8 are the pilot run of this workflow. They are evidence of the system,
-          not a one-off client artifact presented in isolation.
+        <p className="mt-6 pill">Independent workflow</p>
+        <p className="mt-6 max-w-[52ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)]">
+          Clip Factory is an independent production system. Durindal, MOSAIC, and The Observer v8 are the pilot run
+          used to prove the workflow.
         </p>
       </CaseIntro>
+
+      <WhatThisShows project={project} />
 
       <CaseSection kicker="The challenge" title="AI film production needs a controlled path from still to cut.">
         <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
@@ -42,7 +48,9 @@ export default function ClipFactoryPage() {
             assembled without losing the brand world that made the stills useful.
           </p>
           <p>
-            Clip Factory is that path. Each stage has a job. Nothing is generated until a shot plan is approved.
+            Clip Factory is that path. Each stage has a job. The Durindal pilot opened with 52 stills. Nothing was
+            generated until a shot plan was approved and the live cost was confirmed. My role was system designer and
+            director of the pilot run.
           </p>
         </div>
       </CaseSection>
@@ -109,18 +117,18 @@ export default function ClipFactoryPage() {
       <CaseSection kicker="Outcome" title="A repeatable production method, proven on one complete pilot.">
         <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           <p>
-            The pilot shows that AI-enabled film can be directed: library, assessment, plan, approval, take, review,
-            assembly. The Observer v8 is the cut that came out of that sequence.
+            Library, assessment, plan, approval, take, review, assembly. The Observer v8 is the 29-second cut that came
+            out of that sequence. MOSAIC is the 32-second film from the same pilot world.
           </p>
           <p>
-            Clip Factory is presented as a workflow. Durindal remains the brand and communication case; this page is
-            the production system behind the moving image.
+            This page is the production system. Durindal remains the client brand and communication case.
           </p>
         </div>
       </CaseSection>
 
       <CasePager slug="clip-factory" />
       <RelatedWork slug="clip-factory" />
+      <CaseClose note="A creative team can run this path: 52 stills in, a shot plan and cost approval before any take, The Observer v8 out. Control stays with the director." />
     </main>
   );
 }

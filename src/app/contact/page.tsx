@@ -4,7 +4,8 @@ import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
   title: 'Contact',
-  description: 'Email, LinkedIn, and résumé for Chad Jordan.',
+  description:
+    'Email, LinkedIn, and résumé for Chad Jordan, creative director. For professional conversations about creative leadership, applied AI, and healthcare craft.',
   alternates: { canonical: '/contact' },
 };
 
@@ -20,8 +21,9 @@ export default function ContactPage() {
               <br />
               is enough<span className="text-[color:var(--signal-light)]">.</span>
             </h1>
-            <p className="mt-6 max-w-[42ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.74)]">
-              For professional conversations, use email or LinkedIn. The résumé is available as a PDF.
+            <p className="mt-6 max-w-[46ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.74)]">
+              The work is on this site: CSG PRO, Clip Factory, Durindal, NORDLYS, and If I Could. For a professional
+              conversation, use email or LinkedIn. The résumé is available as a PDF.
             </p>
           </div>
           <div className="px-5 py-10 lg:px-8 lg:py-16">

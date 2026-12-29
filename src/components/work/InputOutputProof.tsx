@@ -73,8 +73,8 @@ export default function InputOutputProof() {
   return (
     <div className="space-y-16">
       <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-        The unfair advantage is the ratio. A short brief goes in. A locked world of finished frames comes out.
-        The photography is the result. The interface is how the system is operated.
+        A short brief goes in. A locked world of finished frames comes out. The images are the result. The
+        interface is how a creative team would operate the system.
       </p>
 
       {CSG_PROOF_BLOCKS.map((block) => (

@@ -4,6 +4,8 @@ import CaseIntro from '@/components/work/CaseIntro';
 import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
+import WhatThisShows from '@/components/work/WhatThisShows';
+import CaseClose from '@/components/work/CaseClose';
 import FilmStage from '@/components/media/FilmStage';
 import NativeStill from '@/components/media/NativeStill';
 import UiFrame from '@/components/media/UiFrame';
@@ -13,7 +15,8 @@ const project = getProject('durindal')!;
 
 export const metadata: Metadata = {
   title: 'Durindal',
-  description: project.summary,
+  description:
+    'Durindal: client brand, site, and film. Writer, strategist, and creative director. A complex proposition carried as one communication system.',
   alternates: { canonical: '/work/durindal' },
 };
 
@@ -45,11 +48,13 @@ export default function DurindalPage() {
         </p>
       </CaseIntro>
 
+      <WhatThisShows project={project} />
+
       <CaseSection kicker="The challenge" title="A complex proposition had to read as a coherent firm.">
         <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           <p>
-            Durindal needed more than a website. The brand, the digital experience, and the film had to communicate
-            one idea: know who you are backing before the wire, not after.
+            Durindal needed the brand, the digital experience, and the film to communicate one idea: know who you are
+            backing before the wire, not after.
           </p>
           <p>
             My role was writer, strategist, and creative director across the Durindal brand and site, and across the
@@ -140,13 +145,14 @@ export default function DurindalPage() {
 
       <CaseSection kicker="Relevance" title="Strategy, site, and film as one experience." tone="panel">
         <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-          Durindal is the integrated brand case. The value is not a single page or a single film. It is the ability to
-          carry a complex proposition across writing, interface, image, and cinema without changing the argument.
+          Durindal is the client brand case. Brand, website, and the 32-second MOSAIC film carry one argument. The live
+          site is at durindal.com. The founders’ words are on this page.
         </p>
       </CaseSection>
 
       <CasePager slug="durindal" />
       <RelatedWork slug="durindal" />
+      <CaseClose note="Client work: writing, strategy, and creative direction across the brand, the site, and MOSAIC. A complex proposition held as one firm." />
     </main>
   );
 }

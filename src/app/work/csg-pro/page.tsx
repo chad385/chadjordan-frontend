@@ -3,6 +3,8 @@ import CaseIntro from '@/components/work/CaseIntro';
 import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
+import WhatThisShows from '@/components/work/WhatThisShows';
+import CaseClose from '@/components/work/CaseClose';
 import LayerSchematic from '@/components/work/LayerSchematic';
 import InputOutputProof from '@/components/work/InputOutputProof';
 import UiFrame from '@/components/media/UiFrame';
@@ -12,7 +14,8 @@ const project = getProject('csg-pro')!;
 
 export const metadata: Metadata = {
   title: 'CSG PRO',
-  description: project.summary,
+  description:
+    'CSG PRO: an applied AI creative system. Creator, product designer, and creative director. Holds a set of images together as one coherent world.',
   alternates: { canonical: '/work/csg-pro' },
 };
 
@@ -36,15 +39,18 @@ export default function CsgProPage() {
         }
       />
 
-      <CaseSection kicker="The challenge" title="Unstructured generation produces inconsistent work.">
+      <WhatThisShows project={project} />
+
+      <CaseSection kicker="The challenge" title="A set of images has to hold together as one campaign.">
         <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           <p>
-            Generative tools can make almost any image. Without a method, they also make it easy to lose the subject,
-            the world, and the reason a frame exists.
+            Generative tools can make almost any image. Without a method, the subject, the world, and the reason a
+            frame exists drift from shot to shot.
           </p>
           <p>
-            CSG PRO is a creative direction system built to keep intention, consistency, and human judgment in the
-            process. It is a product and a methodology.
+            CSG PRO is the system I built to keep intention, consistency, and human judgment in the process. Seven
+            layers. A working interface. Output that stays in one world. My role was creator, product designer, and
+            creative director.
           </p>
         </div>
       </CaseSection>
@@ -53,7 +59,7 @@ export default function CsgProPage() {
         <LayerSchematic />
       </CaseSection>
 
-      <CaseSection kicker="The unfair advantage" title="Minimal input. Massive output.">
+      <CaseSection kicker="Proof" title="Short brief. Consistent frames.">
         <InputOutputProof />
       </CaseSection>
 
@@ -97,22 +103,22 @@ export default function CsgProPage() {
       <CaseSection kicker="Limits and relevance" title="The system structures direction. Judgment still decides.">
         <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           <p>
-            CSG PRO does not replace art direction. It makes the decisions that hold a set together explicit: scene,
-            character, style, shot, camera, and render.
+            CSG PRO makes the decisions that hold a set together explicit: scene, character, style, shot, camera, and
+            render. Art direction still decides what is worth making.
           </p>
           <p>
             Proprietary system instructions stay unpublished. What is shown here is the working interface, the seven-layer
             format, and the professional use of the method.
           </p>
           <p>
-            The same discipline — lock the world, then produce — is what later projects such as NORDLYS, If I Could, and
-            Clip Factory depend on.
+            Lock the world, then produce. NORDLYS, If I Could, and Clip Factory depend on that same discipline.
           </p>
         </div>
       </CaseSection>
 
       <CasePager slug="csg-pro" />
       <RelatedWork slug="csg-pro" />
+      <CaseClose note="Two reference images and five words produced a locked coastal watch sequence. That is the system a creative team can brief, operate, and review: seven layers, a working interface, and frames that stay in one world." />
     </main>
   );
 }
