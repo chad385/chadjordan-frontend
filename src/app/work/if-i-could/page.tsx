@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import CaseIntro from '@/components/work/CaseIntro';
 import CasePager from '@/components/work/CasePager';
@@ -9,15 +8,20 @@ import CaseClose from '@/components/work/CaseClose';
 import NativeStill from '@/components/media/NativeStill';
 import UiFrame from '@/components/media/UiFrame';
 import { IF_I_COULD_PROCESS, IF_I_COULD_STILLS, getProject } from '@/lib/work';
+import { publicPageMetadata } from '@/lib/page-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { creativeWorkJsonLd } from '@/lib/schema/json-ld';
 
 const project = getProject('if-i-could')!;
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: 'IF I COULD',
   description:
     'Independent, unbranded migraine-awareness concept. Healthcare storytelling from the observer’s perspective. Migraine. Seen from the other side.',
-  alternates: { canonical: '/work/if-i-could' },
-};
+  path: '/work/if-i-could',
+  image: project.leadImage,
+  imageAlt: project.leadAlt,
+});
 
 export default function IfICouldPage() {
   const [threshold, hallwayWalk, kitchen, tea, vigil, water, bedside, endCard] = IF_I_COULD_STILLS;
@@ -25,6 +29,7 @@ export default function IfICouldPage() {
 
   return (
     <main>
+      <JsonLd data={creativeWorkJsonLd(project)} />
       <CaseIntro
         project={project}
         visualFit="native"

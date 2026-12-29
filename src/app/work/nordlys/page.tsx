@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import CaseIntro from '@/components/work/CaseIntro';
 import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
@@ -7,6 +6,9 @@ import WhatThisShows from '@/components/work/WhatThisShows';
 import CaseClose from '@/components/work/CaseClose';
 import FilmStage from '@/components/media/FilmStage';
 import { NORDLYS_FILM, NORDLYS_STILLS, getProject } from '@/lib/work';
+import { publicPageMetadata } from '@/lib/page-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { creativeWorkJsonLd } from '@/lib/schema/json-ld';
 
 const project = getProject('nordlys')!;
 
@@ -32,12 +34,14 @@ function Still({
   );
 }
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: 'NORDLYS',
   description:
     'Independent commercial spec campaign. Art direction and filmmaking for technical outerwear, clearly labeled as uncommissioned work.',
-  alternates: { canonical: '/work/nordlys' },
-};
+  path: '/work/nordlys',
+  image: project.leadImage,
+  imageAlt: project.leadAlt,
+});
 
 export default function NordlysPage() {
   const bySrc = Object.fromEntries(NORDLYS_STILLS.map((still) => [still.src, still]));
@@ -45,6 +49,7 @@ export default function NordlysPage() {
 
   return (
     <main>
+      <JsonLd data={creativeWorkJsonLd(project)} />
       <CaseIntro
         project={project}
         visual={

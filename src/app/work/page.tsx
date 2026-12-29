@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import ResumeLink from '@/components/contact/ResumeLink';
 import { PROJECTS } from '@/lib/work';
+import { publicPageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: 'Work',
   description:
     'Five projects in creative direction, applied AI, and creative systems. Each case names the problem, the role, and how the work applies to a creative team.',
-  alternates: { canonical: '/work' },
-};
+  path: '/work',
+});
 
 export default function WorkPage() {
   return (

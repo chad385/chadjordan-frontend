@@ -6,7 +6,7 @@ import { getSiteUrl } from "@/lib/site-url";
 
 export async function GET() {
   const SITE_URL = await getSiteUrl();
-  const body = `# Chad Jordan · Studio
+  const body = `# Chad Jordan Studio
 # ${SITE_URL}
 
 User-agent: *
@@ -35,6 +35,8 @@ Sitemap: ${SITE_URL}/sitemap.xml
 
 # LLMs
 # See also: ${SITE_URL}/llms.txt
+# Retired studio routes (/audit, /services, /blog, and older /work/* brand pages)
+# redirect and are omitted from the sitemap and llms.txt.
 `;
 
   return new Response(body, {

@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { getTokens, buildRootCssVariables } from '@/lib/theme/tokens';
 import { absoluteUrl, configuredSiteUrl } from '@/lib/site-url';
 import { SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
+import { portfolioJsonLd } from '@/lib/schema/json-ld';
 import './globals.css';
 
 const inter = Inter({
@@ -69,20 +70,7 @@ export default function RootLayout({
         <a className="skip-link" href="#content">
           Skip to content
         </a>
-        <JsonLd
-          data={{
-            '@context': 'https://schema.org',
-            '@type': 'WebSite',
-            name: SITE_NAME,
-            url: SITE,
-            description: SITE_DESCRIPTION,
-            publisher: {
-              '@type': 'Person',
-              name: 'Chad Jordan',
-              url: SITE,
-            },
-          }}
-        />
+        <JsonLd data={portfolioJsonLd(SITE)} />
         <NavBar />
         <div id="content">{children}</div>
         <Footer />

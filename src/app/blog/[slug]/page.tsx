@@ -38,7 +38,7 @@ export async function generateMetadata({
     .eq('status', 'published')
     .single();
 
-  if (!data) return { title: 'Article Not Found' };
+  if (!data) return { title: 'Article Not Found', robots: { index: false, follow: false } };
 
   const seo = Array.isArray(data.seo_meta) ? data.seo_meta[0] : data.seo_meta;
   const site = await getSiteUrl();
@@ -54,6 +54,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    robots: { index: false, follow: false },
     alternates: { canonical },
     openGraph: { type: 'article', title, description, url: `${site}${canonical}`, images: [socialImage] },
     twitter: { card: 'summary_large_image', title, description, images: [socialImage] },

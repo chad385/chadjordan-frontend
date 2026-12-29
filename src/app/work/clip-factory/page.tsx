@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import CaseIntro from '@/components/work/CaseIntro';
 import CasePager from '@/components/work/CasePager';
@@ -10,19 +9,25 @@ import PipelineBar from '@/components/work/PipelineBar';
 import FilmStage from '@/components/media/FilmStage';
 import UiFrame from '@/components/media/UiFrame';
 import { CLIP_FACTORY_INTERFACE, CLIP_FACTORY_STAGES, MOSAIC_FILM, OBSERVER_FILM, getProject } from '@/lib/work';
+import { publicPageMetadata } from '@/lib/page-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { creativeWorkJsonLd } from '@/lib/schema/json-ld';
 
 const project = getProject('clip-factory')!;
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: 'Clip Factory',
   description:
     'Clip Factory: an independent AI film workflow. System designer and director of the pilot run. A controlled path from still library to assembled cut.',
-  alternates: { canonical: '/work/clip-factory' },
-};
+  path: '/work/clip-factory',
+  image: project.leadImage,
+  imageAlt: project.leadAlt,
+});
 
 export default function ClipFactoryPage() {
   return (
     <main>
+      <JsonLd data={creativeWorkJsonLd(project)} />
       <CaseIntro
         project={project}
         visual={
