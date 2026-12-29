@@ -7,7 +7,7 @@ import { publicPageMetadata } from '@/lib/page-metadata';
 export const metadata = publicPageMetadata({
   title: 'About',
   description:
-    'Chad Jordan is a creative director with more than two decades of experience spanning consumer brands, retail, music and healthcare advertising, including more than a decade in the healthcare industry.',
+    'Chad Jordan is a creative director and hands-on designer with more than two decades of experience spanning consumer brands, retail, music and healthcare advertising.',
   path: '/about',
 });
 
@@ -27,9 +27,10 @@ const RECORD = [
 
 const FOCUS = [
   ['01', 'Creative direction', 'Durindal: writer, strategist, and creative director across brand, site, and the MOSAIC film.'],
-  ['02', 'Applied AI', 'CSG PRO holds a set of images in one world. Clip Factory takes a still library to an assembled cut.'],
-  ['03', 'Healthcare craft', 'More than a decade of advertising work where briefing, language, and review have to hold up.'],
-  ['04', 'Independent systems', 'NORDLYS and If I Could are independent studies, labeled as such, built to show method in public.'],
+  ['02', 'Design craft', 'Advanced, hands-on traditional design: identity, typography, layout, editorial, and packaging. Monthly Guitar Center magalogs, a 200+ SKU packaging rebrand at VMR Products, and the Peace Love Pickles identity, built by hand in Adobe Creative Suite.'],
+  ['03', 'Applied AI', 'CSG PRO holds a set of images in one world. Clip Factory takes a still library to an assembled cut.'],
+  ['04', 'Healthcare craft', 'More than a decade of advertising work where briefing, language, and review have to hold up.'],
+  ['05', 'Independent systems', 'NORDLYS and If I Could are independent studies, labeled as such, built to show method in public.'],
 ] as const;
 
 export default function AboutPage() {
@@ -44,15 +45,18 @@ export default function AboutPage() {
               <br />
               director.
               <br />
-              Applied AI.
+              Hands-on
               <br />
-              Healthcare
+              designer.
               <br />
-              craft<span className="text-[color:var(--signal)]">.</span>
+              Applied AI<span className="text-[color:var(--signal)]">.</span>
             </h1>
             <div className="mt-10 grid gap-px bg-[color:var(--hairline-light)] sm:grid-cols-2">
-              {FOCUS.map(([n, title, body]) => (
-                <article key={n} className="bg-[color:var(--offwhite)] p-4">
+              {FOCUS.map(([n, title, body], index) => (
+                <article
+                  key={n}
+                  className={`bg-[color:var(--offwhite)] p-4${index === FOCUS.length - 1 ? ' sm:col-span-2' : ''}`}
+                >
                   <p className="label">
                     <span className="text-[color:var(--signal)]">{n}</span> / {title}
                   </p>

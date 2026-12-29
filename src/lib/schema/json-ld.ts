@@ -189,7 +189,7 @@ export function personJsonLd(siteUrl: string = configuredSiteUrl()): JsonLdObjec
     "@id": personId(site),
     name: "Chad Jordan",
     jobTitle: "Creative director",
-    description: `${HOME_EXPERIENCE} Current focus: creative direction, applied AI, and repeatable creative systems.`,
+    description: `${HOME_EXPERIENCE} Current focus: creative direction, design craft, applied AI, and repeatable creative systems.`,
     url: site,
     email: CONTACT_EMAIL,
     image: `${site}/media/about-chad-duotone.webp`,
@@ -202,6 +202,7 @@ export function personJsonLd(siteUrl: string = configuredSiteUrl()): JsonLdObjec
     nationality: ["United States", "Croatia"],
     knowsAbout: [
       "Creative direction",
+      "Design craft",
       "Applied AI",
       "Creative systems",
       "Healthcare advertising",
