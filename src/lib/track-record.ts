@@ -3,8 +3,8 @@
 export const TRACK_RECORD = [
   {
     n: '01',
-    title: 'Webby National Honoree',
-    body: 'Webby National Honoree: Guitar Center Sessions (2012) and Guitar Center Podcast (2013). Art Director at Guitar Center, 2011–2013. Managed a 10-person team on monthly magalogs with 1.4 million combined circulation. Art directed shoot days for Guitar Center Sessions, a nationally broadcast DIRECTV original series.',
+    title: 'Guitar Center',
+    body: 'Webby National Honoree: Guitar Center Sessions (2012) and Guitar Center Podcast (2013). Art Director, 2011–2013. Managed a 10-person team on monthly magalogs with 1.4 million combined circulation. Art directed shoot days for Guitar Center Sessions, a nationally broadcast DIRECTV original series.',
   },
   {
     n: '02',

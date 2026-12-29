@@ -28,7 +28,10 @@ export default function TrackRecord({
   if (!heading) {
     return (
       <div>
-        <p className="label">Track record ///</p>
+        <p className="label">Selected history ///</p>
+        <h2 className="display mt-3 text-[clamp(2rem,4vw,3.2rem)]">
+          Track record<span className="text-[color:var(--signal)]">.</span>
+        </h2>
         {list}
       </div>
     );
@@ -38,8 +41,10 @@ export default function TrackRecord({
     <section className="border-b border-[color:var(--hairline-light)]">
       <div className="mx-auto max-w-[1440px]">
         <div className="border-b border-[color:var(--hairline-light)] px-5 py-6 lg:px-8">
-          <p className="label">Track record ///</p>
-          <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">Proof already on the résumé</h2>
+          <p className="label">Selected history ///</p>
+          <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">
+            Track record<span className="text-[color:var(--signal)]">.</span>
+          </h2>
         </div>
         {list}
       </div>
