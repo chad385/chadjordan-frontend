@@ -6,9 +6,9 @@ import { CsgFeature, MosaicPlaceholder } from '@/components/compound/FeaturedWor
 import { absoluteUrl, configuredSiteUrl, DEFAULT_OG_PATH } from '@/lib/site-url';
 
 const SITE = configuredSiteUrl();
-const TITLE = 'Sample Audit — Chad Jordan · Studio';
+const TITLE = 'Retired page — Chad Jordan Studio';
 const DESCRIPTION =
-  'Brand worlds for firms that do serious, discreet work. The Sample Audit is one page and two stills. The Strategic Session ($1,500, credited) is the paid next step.';
+  'This retired studio page is not part of the current Chad Jordan portfolio.';
 const OG_IMAGE = absoluteUrl(DEFAULT_OG_PATH, SITE);
 
 const OFFERS = [
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: `${SITE}/audit`,
-    images: [{ url: OG_IMAGE, alt: 'Chad Jordan · Studio' }],
+    images: [{ url: OG_IMAGE, alt: 'Chad Jordan Studio' }],
   },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION, images: [OG_IMAGE] },
 };

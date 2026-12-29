@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import CaseIntro from '@/components/work/CaseIntro';
 import CasePager from '@/components/work/CasePager';
@@ -10,21 +9,27 @@ import FilmStage from '@/components/media/FilmStage';
 import NativeStill from '@/components/media/NativeStill';
 import UiFrame from '@/components/media/UiFrame';
 import { DURINDAL_QUOTES, DURINDAL_STILLS, MOSAIC_FILM, getProject } from '@/lib/work';
+import { publicPageMetadata } from '@/lib/page-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { creativeWorkJsonLd } from '@/lib/schema/json-ld';
 
 const project = getProject('durindal')!;
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: 'Durindal',
   description:
     'Durindal: client brand, site, and film. Writer, strategist, and creative director. A complex proposition carried as one communication system.',
-  alternates: { canonical: '/work/durindal' },
-};
+  path: '/work/durindal',
+  image: project.leadImage,
+  imageAlt: project.leadAlt,
+});
 
 export default function DurindalPage() {
   const [hero, briefing, windowStill, dossier, map, carabiner] = DURINDAL_STILLS;
 
   return (
     <main>
+      <JsonLd data={creativeWorkJsonLd(project)} />
       <CaseIntro
         project={project}
         visualFit="native"

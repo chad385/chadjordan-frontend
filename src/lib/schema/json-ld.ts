@@ -1,27 +1,22 @@
 /**
  * JSON-LD Generator
- * Generates structured data from the entities table.
- * Every page gets dynamic JSON-LD — never hardcoded.
- *
- * Schema.org types mapped from entity_type:
- * - organization → Organization
- * - person → Person
- * - service → Service / ProfessionalService
- * - product → Product
- * - article → Article / BlogPosting
- * - case_study → Article (with case study annotations)
- * - concept → DefinedTerm
- * - event → Event
- * - place → Place
- * - thing → Thing
+ * Structured data for the public portfolio prefers Person and CreativeWork.
+ * Service, ProfessionalService, Offer, and pricing markup are omitted.
  */
 
 import type { Tables } from "@/types/database";
 import { configuredSiteUrl } from "@/lib/site-url";
 import { scrubPublicTree } from "@/lib/public-text";
+import {
+  CONTACT_EMAIL,
+  HOME_EXPERIENCE,
+  LINKEDIN_URL,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+} from "@/lib/site";
+import { PROJECTS, type Project } from "@/lib/work";
 
 type Entity = Tables<"entities">;
-type EntityRelationship = Tables<"entity_relationships">;
 
 interface JsonLdObject {
   "@context": "https://schema.org";
@@ -29,24 +24,53 @@ interface JsonLdObject {
   [key: string]: unknown;
 }
 
+const SERVICE_SCHEMA_TYPES = new Set([
+  "ProfessionalService",
+  "Service",
+  "Offer",
+  "OfferCatalog",
+]);
+
+const SERVICE_PROPERTY_KEYS = [
+  "offers",
+  "hasOfferCatalog",
+  "makesOffer",
+  "price",
+  "priceRange",
+  "priceCurrency",
+] as const;
+
+function personId(siteUrl: string): string {
+  return `${siteUrl.replace(/\/+$/, "")}/#person`;
+}
+
+function stripServiceProperties(node: JsonLdObject): JsonLdObject {
+  for (const key of SERVICE_PROPERTY_KEYS) {
+    delete node[key];
+  }
+  return node;
+}
+
 /**
  * Generate JSON-LD for a single entity.
  */
 export function entityToJsonLd(entity: Entity): JsonLdObject {
+  const schemaType = SERVICE_SCHEMA_TYPES.has(entity.schema_type)
+    ? "CreativeWork"
+    : entity.schema_type;
+
   const base: JsonLdObject = {
     "@context": "https://schema.org",
-    "@type": entity.schema_type,
+    "@type": schemaType,
     name: entity.name,
     description: entity.description,
     url: entity.url,
   };
 
-  // Add schema.org @id for entity linking
   if (entity.schema_id) {
     base["@id"] = entity.schema_id;
   }
 
-  // Add image
   if (entity.image_url) {
     base.image = entity.image_width && entity.image_height
       ? {
@@ -58,17 +82,14 @@ export function entityToJsonLd(entity: Entity): JsonLdObject {
       : entity.image_url;
   }
 
-  // Add sameAs links
   if (entity.same_as?.length) {
     base.sameAs = entity.same_as;
   }
 
-  // Merge entity-specific properties from the JSON column
   if (entity.properties && typeof entity.properties === "object") {
     Object.assign(base, entity.properties);
   }
 
-  // Add knowsAbout for person/organization entities
   if (entity.knows_about && typeof entity.knows_about === "object") {
     const knowsAbout = entity.knows_about;
     if (Array.isArray(knowsAbout) && knowsAbout.length > 0) {
@@ -76,11 +97,12 @@ export function entityToJsonLd(entity: Entity): JsonLdObject {
     }
   }
 
-  return scrubPublicTree(base);
+  return scrubPublicTree(stripServiceProperties(base));
 }
 
 /**
  * Generate JSON-LD for an organization with its relationships.
+ * Offer catalogs are omitted; related work is expressed as CreativeWork.
  */
 export function organizationJsonLd(
   org: Entity,
@@ -88,27 +110,18 @@ export function organizationJsonLd(
 ): JsonLdObject {
   const base = entityToJsonLd(org);
 
-  // Add founder
   const founder = relationships.find(
     (r) => r.predicate === "founder_of" || r.predicate === "founded_by"
   );
-  // Note: founder relationship is stored as person -> founder_of -> org
-  // So we need to handle it from the incoming direction too
-
-  // Add services offered
-  const services = relationships
-    .filter((r) => r.predicate === "provides")
-    .map((r) => entityToJsonLd(r.object));
-
-  if (services.length > 0) {
-    base.hasOfferCatalog = {
-      "@type": "OfferCatalog",
-      name: `${org.name} Services`,
-      itemListElement: services,
+  if (founder) {
+    base.founder = {
+      "@type": "Person",
+      name: founder.object.name,
+      url: founder.object.url,
     };
   }
 
-  return base;
+  return stripServiceProperties(base);
 }
 
 /**
@@ -140,10 +153,9 @@ export function articleJsonLd(content: Tables<"content_objects">, seoMeta?: Tabl
     }
   }
 
-  // Publisher — set via NEXT_PUBLIC_SITE_NAME and NEXT_PUBLIC_SITE_URL env vars
   ld.publisher = {
-    "@type": "Organization",
-    name: process.env.NEXT_PUBLIC_SITE_NAME || "Chad Jordan Studio",
+    "@type": "Person",
+    name: "Chad Jordan",
     url: configuredSiteUrl(),
   };
 
@@ -168,22 +180,99 @@ export function breadcrumbJsonLd(
   };
 }
 
+export function personJsonLd(siteUrl: string = configuredSiteUrl()): JsonLdObject {
+  const site = siteUrl.replace(/\/+$/, "");
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": personId(site),
+    name: "Chad Jordan",
+    jobTitle: "Creative director",
+    description: `${HOME_EXPERIENCE} Current focus: creative direction, applied AI, and repeatable creative systems.`,
+    url: site,
+    email: CONTACT_EMAIL,
+    image: `${site}/media/about-chad-duotone.webp`,
+    sameAs: [LINKEDIN_URL],
+    address: {
+      "@type": "PostalAddress",
+      addressRegion: "Philadelphia region",
+      addressCountry: "US",
+    },
+    nationality: ["United States", "Croatia"],
+    knowsAbout: [
+      "Creative direction",
+      "Applied AI",
+      "Creative systems",
+      "Healthcare advertising",
+    ],
+    award: [
+      "Webby National Honoree: Guitar Center Sessions (2012)",
+      "Webby National Honoree: Guitar Center Podcast (2013)",
+    ],
+  };
+}
+
+export function creativeWorkJsonLd(
+  project: Project,
+  siteUrl: string = configuredSiteUrl()
+): JsonLdObject {
+  const site = siteUrl.replace(/\/+$/, "");
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.summary,
+    url: `${site}${project.href}`,
+    image: `${site}${project.leadImage}`,
+    genre: project.classification,
+    creator: {
+      "@type": "Person",
+      "@id": personId(site),
+      name: "Chad Jordan",
+      url: site,
+    },
+    about: project.role,
+  };
+}
+
+export function portfolioJsonLd(siteUrl: string = configuredSiteUrl()): JsonLdObject[] {
+  const site = siteUrl.replace(/\/+$/, "");
+  return [
+    websiteJsonLd(),
+    personJsonLd(site),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: "Selected work",
+      itemListElement: PROJECTS.map((project, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        url: `${site}${project.href}`,
+        item: creativeWorkJsonLd(project, site),
+      })),
+    },
+  ];
+}
+
 /**
  * Generate WebSite JSON-LD (for the homepage).
  */
 export function websiteJsonLd(): JsonLdObject {
-  const siteName = process.env.NEXT_PUBLIC_SITE_NAME || "Chad Jordan Studio";
   const siteUrl = configuredSiteUrl();
 
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: siteName,
+    name: SITE_NAME,
     url: siteUrl,
-    description: "Creative direction, applied AI, and repeatable systems.",
+    description: SITE_DESCRIPTION,
     publisher: {
-      "@type": "Organization",
-      name: siteName,
+      "@type": "Person",
+      "@id": personId(siteUrl),
+      name: "Chad Jordan",
+      url: siteUrl,
     },
   };
 }

@@ -1,15 +1,15 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import ResumeLink from '@/components/contact/ResumeLink';
 import TrackRecord from '@/components/work/TrackRecord';
 import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/site';
+import { publicPageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: 'About',
   description:
     'Chad Jordan is a creative director with more than two decades of experience spanning consumer brands, retail, music and healthcare advertising, including more than a decade in the healthcare industry.',
-  alternates: { canonical: '/about' },
-};
+  path: '/about',
+});
 
 const BIO = [
   'I’m a creative professional with more than two decades of experience spanning consumer brands, retail, music and healthcare advertising, including more than a decade in the healthcare industry.',

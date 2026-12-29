@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CLIP_FACTORY_STAGES, PROJECTS } from '@/lib/work';
 import { HOME_EXPERIENCE, HOME_SUPPORTING, SITE_DESCRIPTION } from '@/lib/site';
+import { publicPageMetadata } from '@/lib/page-metadata';
 import TrackRecord from '@/components/work/TrackRecord';
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: 'Creative director. Applied AI and creative systems.',
   description: SITE_DESCRIPTION,
-  alternates: { canonical: '/' },
-};
+  path: '/',
+});
 
 export default function HomePage() {
   const flagship = PROJECTS[0];

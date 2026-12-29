@@ -1,13 +1,13 @@
-import type { Metadata } from 'next';
 import ResumeLink from '@/components/contact/ResumeLink';
 import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/site';
+import { publicPageMetadata } from '@/lib/page-metadata';
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: 'Contact',
   description:
     'Email, LinkedIn, and résumé for Chad Jordan, creative director. For professional conversations about creative leadership, applied AI, and healthcare craft.',
-  alternates: { canonical: '/contact' },
-};
+  path: '/contact',
+});
 
 export default function ContactPage() {
   return (

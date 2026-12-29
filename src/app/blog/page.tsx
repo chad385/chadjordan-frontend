@@ -15,15 +15,21 @@ const OG_IMAGE = absoluteUrl(DEFAULT_OG_PATH, SITE);
 
 export const metadata: Metadata = {
   title: `${BLOG_TITLE} — ${SITE_NAME}`,
-  description: BLOG_DESCRIPTION,
+  description: 'Retired journal. Current work is on the Chad Jordan portfolio.',
+  robots: { index: false, follow: false },
   alternates: { canonical: '/blog' },
   openGraph: {
     title: `${BLOG_TITLE} — ${SITE_NAME}`,
-    description: BLOG_DESCRIPTION,
+    description: 'Retired journal. Current work is on the Chad Jordan portfolio.',
     url: `${SITE}/blog`,
-    images: [{ url: OG_IMAGE, alt: 'Chad Jordan · Studio' }],
+    images: [{ url: OG_IMAGE, alt: 'Chad Jordan Studio' }],
   },
-  twitter: { card: 'summary_large_image', title: `${BLOG_TITLE} — ${SITE_NAME}`, description: BLOG_DESCRIPTION, images: [OG_IMAGE] },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${BLOG_TITLE} — ${SITE_NAME}`,
+    description: 'Retired journal. Current work is on the Chad Jordan portfolio.',
+    images: [OG_IMAGE],
+  },
 };
 
 function formatDate(dateStr: string) {

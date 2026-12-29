@@ -1,110 +1,89 @@
 /**
  * llms.txt Generator
- * Generates the llms.txt file that tells LLMs how to understand this site.
- * See: https://llmstxt.org/
+ * Plain-language site guide for LLMs. See: https://llmstxt.org/
  *
- * Pulls from entities, content objects, and offers to build a complete picture.
+ * Facts come from the public portfolio: homepage, About, case studies,
+ * and src/lib/track-record.ts. Offers, pricing, and retired studio pages
+ * are omitted on purpose.
  */
 
-import type { Tables } from "@/types/database";
-import { scrubEmployerText } from "@/lib/public-text";
+import { PROJECTS } from "@/lib/work";
+import { TRACK_RECORD } from "@/lib/track-record";
+import {
+  CONTACT_EMAIL,
+  HOME_EXPERIENCE,
+  HOME_HEADLINE,
+  HOME_SUPPORTING,
+  LINKEDIN_URL,
+  RESUME_PDF_HREF,
+  SITE_NAME,
+} from "@/lib/site";
 
-type Entity = Tables<"entities">;
-type ContentObject = Tables<"content_objects">;
-type Offer = Tables<"offers">;
+const ABOUT_BIO =
+  "Chad Jordan is a creative director with more than two decades of experience spanning consumer brands, retail, music and healthcare advertising, including more than a decade in the healthcare industry. His background is rooted in traditional creative development, art direction and visual storytelling, with a current focus on applied AI, creative systems and emerging technology. Alongside agency work, he builds independent creative systems and develops projects that explore new approaches to creative development, production and digital experiences. He is based in the Philadelphia region and holds dual U.S. and Croatian citizenship.";
 
-function siteName(): string {
-  const raw = (process.env.NEXT_PUBLIC_SITE_NAME || "").trim();
-  if (!raw || raw === "[YOUR BRAND]" || raw === "Your Brand Name" || raw === "Digital Home") {
-    return "Chad Jordan Studio";
-  }
-  return raw;
-}
-
-function line(value: string | null | undefined): string {
-  return scrubEmployerText(value || "");
-}
+const CONFIDENTIALITY =
+  "Selected professional healthcare advertising work is not publicly displayed due to confidentiality obligations. Independent projects show creative capabilities, methods, and current areas of exploration. They are not presented as commissioned client work.";
 
 /**
  * Generate the full llms.txt content.
  * `siteUrl` must be the public origin (never localhost).
  */
-export function generateLlmsTxt(
-  entities: Entity[],
-  content: ContentObject[],
-  offers: Offer[],
-  siteUrl: string
-): string {
+export function generateLlmsTxt(siteUrl: string): string {
   const SITE_URL = siteUrl.replace(/\/+$/, "");
-  const SITE_NAME = siteName();
   const lines: string[] = [];
 
   lines.push(`# ${SITE_NAME}`);
   lines.push("");
-  lines.push("> Brand worlds for firms that do serious, discreet work.");
+  lines.push(`> ${HOME_HEADLINE}`);
+  lines.push("");
+  lines.push(HOME_EXPERIENCE);
+  lines.push("");
+  lines.push(HOME_SUPPORTING);
+  lines.push("");
+  lines.push(ABOUT_BIO);
+  lines.push("");
+  lines.push(CONFIDENTIALITY);
   lines.push("");
 
-  lines.push("## About");
+  lines.push("## Pages");
   lines.push("");
-  lines.push(`${SITE_NAME} is the studio of Chad Jordan, a creative director and brand strategist. 2× Webby National Honoree. 20+ years of creative direction. He takes on a small number of commissions at a time. The studio builds brand worlds for firms that do serious, discreet work: investigations, forensics, incident response, and high-stakes advisory. Nothing invented. Only what's true.`);
-  lines.push("");
-  lines.push("Ways to work together: The Sample Audit (how the firm reads to Chad, next to how it reads to a stranger; one page, two stills); The Strategic Session ($1,500, ninety minutes, a one-page brief within 48 hours, credited toward what comes next); The Commission (the full build, by commission); The Standing Engagement (monthly).");
-  lines.push("");
-  lines.push(`Proof: Durindal (Tactical Luxury, full brand system) — ${SITE_URL}/work/durindal`);
-  lines.push("Durindal MOSAIC: a 30-second spot for MOSAIC, Durindal's behavioral briefing software.");
-  lines.push("CSG PRO: an image system that locks a brand's visual DNA once, then produces on-brand assets for close to free. Durindal uses it. https://csgpro.app");
+  lines.push(`- [Home](${SITE_URL}/): Creative direction, applied AI, and repeatable systems. Selected work and track record.`);
+  lines.push(`- [Work](${SITE_URL}/work): Five projects. Each case names the problem, the role, and the evidence.`);
+  for (const project of PROJECTS) {
+    lines.push(`- [${project.title}](${SITE_URL}${project.href}): ${project.classification}.`);
+  }
+  lines.push(`- [About](${SITE_URL}/about): Biography, focus, and public track record.`);
+  lines.push(`- [Contact](${SITE_URL}/contact): Email, LinkedIn, and résumé.`);
+  lines.push(`- [Résumé (PDF)](${SITE_URL}${RESUME_PDF_HREF}): Chad Jordan résumé.`);
   lines.push("");
 
-  const people = entities.filter((e) => e.entity_type === "person");
-  const orgs = entities.filter((e) => e.entity_type === "organization");
-
-  if (orgs.length > 0 || people.length > 0) {
-    lines.push("## Key People & Organizations");
+  lines.push("## Work");
+  lines.push("");
+  for (const project of PROJECTS) {
+    lines.push(`### ${project.index} ${project.title}`);
     lines.push("");
-    for (const entity of [...orgs, ...people]) {
-      const description = line(entity.description);
-      const name = line(entity.name);
-      if (!name) continue;
-      if (description) lines.push(`- **${name}** (${entity.entity_type}): ${description}`);
-      else lines.push(`- **${name}** (${entity.entity_type})`);
-      if (entity.url) lines.push(`  URL: ${entity.url}`);
-    }
+    lines.push(`- URL: ${SITE_URL}${project.href}`);
+    lines.push(`- Classification: ${project.classification}`);
+    lines.push(`- Role: ${project.role}`);
+    lines.push(`- Scope: ${project.scope}`);
+    lines.push(`- Summary: ${project.summary}`);
     lines.push("");
   }
 
-  if (offers.length > 0) {
-    lines.push("## Services & Offers");
-    lines.push("");
-    for (const offer of offers) {
-      const summary = line(offer.tagline || offer.description || "");
-      const name = line(offer.name);
-      if (!name) continue;
-      lines.push(summary ? `- **${name}**: ${summary}` : `- **${name}**`);
-      if (offer.price_display) lines.push(`  Price: ${line(offer.price_display)}`);
-      if (offer.who_its_for) lines.push(`  For: ${line(offer.who_its_for)}`);
-      if (offer.cta_url) lines.push(`  URL: ${offer.cta_url.startsWith("/") ? SITE_URL + offer.cta_url : offer.cta_url}`);
-    }
-    lines.push("");
+  lines.push("## Track record");
+  lines.push("");
+  for (const item of TRACK_RECORD) {
+    lines.push(`- **${item.title}**: ${item.body}`);
   }
-
-  const published = content.filter((c) => c.status === "published");
-  if (published.length > 0) {
-    lines.push("## Content");
-    lines.push("");
-    for (const item of published) {
-      const url = `${SITE_URL}/blog/${item.slug}`;
-      const summary = line(item.excerpt || item.subtitle || "");
-      const title = line(item.title);
-      if (!title) continue;
-      lines.push(summary ? `- [${title}](${url}): ${summary}` : `- [${title}](${url})`);
-    }
-    lines.push("");
-  }
+  lines.push("");
 
   lines.push("## Contact");
   lines.push("");
+  lines.push(`- Email: ${CONTACT_EMAIL}`);
+  lines.push(`- LinkedIn: ${LINKEDIN_URL}`);
+  lines.push(`- Résumé: ${SITE_URL}${RESUME_PDF_HREF}`);
   lines.push(`- Website: ${SITE_URL}`);
-  lines.push("- Inquiries are confidential. NDA on request. Nothing is published without written OK.");
   lines.push("");
 
   return lines.join("\n");

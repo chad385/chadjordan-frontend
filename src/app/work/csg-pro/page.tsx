@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import CaseIntro from '@/components/work/CaseIntro';
 import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
@@ -9,19 +8,25 @@ import LayerSchematic from '@/components/work/LayerSchematic';
 import InputOutputProof from '@/components/work/InputOutputProof';
 import UiFrame from '@/components/media/UiFrame';
 import { CSG_FORMATS, CSG_PANELS, getProject } from '@/lib/work';
+import { publicPageMetadata } from '@/lib/page-metadata';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { creativeWorkJsonLd } from '@/lib/schema/json-ld';
 
 const project = getProject('csg-pro')!;
 
-export const metadata: Metadata = {
+export const metadata = publicPageMetadata({
   title: 'CSG PRO',
   description:
     'CSG PRO: an applied AI creative system. Creator, product designer, and creative director. Holds a set of images together as one coherent world.',
-  alternates: { canonical: '/work/csg-pro' },
-};
+  path: '/work/csg-pro',
+  image: project.leadImage,
+  imageAlt: project.leadAlt,
+});
 
 export default function CsgProPage() {
   return (
     <main>
+      <JsonLd data={creativeWorkJsonLd(project)} />
       <CaseIntro
         project={project}
         visualFit="native"
