@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CLIP_FACTORY_STAGES, PROJECTS } from '@/lib/work';
 import { HOME_EXPERIENCE, HOME_SUPPORTING, SITE_DESCRIPTION } from '@/lib/site';
+import TrackRecord from '@/components/work/TrackRecord';
 
 export const metadata: Metadata = {
   title: 'Creative director. Applied AI and creative systems.',
@@ -79,6 +80,8 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      <TrackRecord />
 
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto max-w-[1440px]">

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import ResumeLink from '@/components/contact/ResumeLink';
+import TrackRecord from '@/components/work/TrackRecord';
 import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -58,6 +59,9 @@ export default function AboutPage() {
                   <p className="mt-3 text-[0.95rem] leading-relaxed text-[color:var(--text-muted)]">{body}</p>
                 </article>
               ))}
+            </div>
+            <div className="mt-10">
+              <TrackRecord heading={false} />
             </div>
             <div className="mt-10 max-w-[62ch] space-y-5 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
               {BIO.map((paragraph) => (
