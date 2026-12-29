@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, LINKEDIN_URL } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Chad Jordan is a creative professional with more than two decades of experience spanning consumer brands, retail, music and healthcare advertising, including more than a decade in the healthcare industry.',
+    'Chad Jordan is a creative director with more than two decades of experience spanning consumer brands, retail, music and healthcare advertising, including more than a decade in the healthcare industry.',
   alternates: { canonical: '/about' },
 };
 
@@ -24,6 +24,13 @@ const RECORD = [
   ['03', 'Markets', 'American and European Union'],
 ] as const;
 
+const FOCUS = [
+  ['01', 'Creative direction', 'Durindal: writer, strategist, and creative director across brand, site, and the MOSAIC film.'],
+  ['02', 'Applied AI', 'CSG PRO holds a set of images in one world. Clip Factory takes a still library to an assembled cut.'],
+  ['03', 'Healthcare craft', 'More than a decade of advertising work where briefing, language, and review have to hold up.'],
+  ['04', 'Independent systems', 'NORDLYS and If I Could are independent studies, labeled as such, built to show method in public.'],
+] as const;
+
 export default function AboutPage() {
   return (
     <main>
@@ -32,14 +39,26 @@ export default function AboutPage() {
           <div className="border-b border-[color:var(--hairline-light)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
             <p className="label">About ///</p>
             <h1 className="display mt-4 max-w-[12ch] text-[clamp(2.8rem,6vw,5.2rem)]">
-              Two decades
+              Creative
               <br />
-              of craft.
+              director.
               <br />
-              Built for
+              Applied AI.
               <br />
-              what&apos;s next<span className="text-[color:var(--signal)]">.</span>
+              Healthcare
+              <br />
+              craft<span className="text-[color:var(--signal)]">.</span>
             </h1>
+            <div className="mt-10 grid gap-px bg-[color:var(--hairline-light)] sm:grid-cols-2">
+              {FOCUS.map(([n, title, body]) => (
+                <article key={n} className="bg-[color:var(--offwhite)] p-4">
+                  <p className="label">
+                    <span className="text-[color:var(--signal)]">{n}</span> / {title}
+                  </p>
+                  <p className="mt-3 text-[0.95rem] leading-relaxed text-[color:var(--text-muted)]">{body}</p>
+                </article>
+              ))}
+            </div>
             <div className="mt-10 max-w-[62ch] space-y-5 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
               {BIO.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -105,9 +124,9 @@ export default function AboutPage() {
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto grid max-w-[1440px] md:grid-cols-3">
           {[
-            ['01', 'Healthcare advertising and regulated environments', 'The healthcare work is the professional foundation: briefing, craft, review, and communication that has to hold up in complex regulated environments. That discipline carries into the independent systems work.'],
-            ['02', 'AI Pioneers', 'I participate in an internal AI Pioneers program exploring professional AI integration. The public work on this site — CSG PRO, Clip Factory, Durindal, NORDLYS, and If I Could — is where that exploration is made visible.'],
-            ['03', 'Confidentiality', 'Selected professional healthcare advertising work is not publicly displayed due to confidentiality obligations. Independent projects are presented to demonstrate creative capabilities, methodologies and areas of ongoing exploration.'],
+            ['01', 'Healthcare advertising and regulated environments', 'More than a decade of healthcare advertising is the professional foundation: briefing, craft, review, and communication that has to hold up when the language must stay precise. If I Could uses that same restraint.'],
+            ['02', 'AI Pioneers', 'I participate in an internal AI Pioneers program exploring professional AI integration. CSG PRO and Clip Factory are the systems. NORDLYS and If I Could are the campaigns those systems had to hold. Durindal is the client brand case.'],
+            ['03', 'Confidentiality', 'Selected professional healthcare advertising work is not publicly displayed due to confidentiality obligations. Independent projects show creative capabilities, methods, and current areas of exploration. They are not presented as commissioned client work.'],
           ].map(([n, title, body]) => (
             <article key={n} className="border-b border-[color:var(--hairline-light)] px-5 py-8 md:border-b-0 md:border-r md:last:border-r-0 lg:px-8">
               <p className="index-num text-[2.4rem]">{n}</p>
@@ -115,6 +134,32 @@ export default function AboutPage() {
               <p className="mt-4 text-[0.98rem] leading-relaxed text-[color:var(--text-muted)]">{body}</p>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="border-b border-[color:var(--hairline-light)]">
+        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[1.2fr_0.8fr]">
+          <div className="border-b border-[color:var(--hairline-light)] px-5 py-10 lg:border-b-0 lg:border-r lg:px-8 lg:py-12">
+            <p className="label">The public record ///</p>
+            <p className="mt-4 max-w-[54ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
+              The healthcare archive stays confidential. What is public is the method: a locked image world, a directed
+              film path, a client brand carried through site and film, and two independent campaigns that show the
+              judgment underneath.
+            </p>
+          </div>
+          <div className="flex flex-col justify-end px-5 py-8 lg:px-8 lg:py-12">
+            <p className="label">Contact ///</p>
+            <ul className="mt-4 space-y-3 font-[family-name:var(--font-mono)] text-[0.78rem] uppercase tracking-[0.08em]">
+              <li>
+                <Link className="site-link" href="/contact">
+                  Contact ↗
+                </Link>
+              </li>
+              <li>
+                <ResumeLink className="site-link" />
+              </li>
+            </ul>
+          </div>
         </div>
       </section>
     </main>

@@ -1,16 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CLIP_FACTORY_STAGES, PROJECTS } from '@/lib/work';
-import { HOME_SUPPORTING, SITE_DESCRIPTION } from '@/lib/site';
+import { HOME_EXPERIENCE, HOME_SUPPORTING, SITE_DESCRIPTION } from '@/lib/site';
 
 export const metadata: Metadata = {
-  title: 'Creative direction, applied AI, and repeatable systems.',
+  title: 'Creative director. Applied AI and creative systems.',
   description: SITE_DESCRIPTION,
   alternates: { canonical: '/' },
 };
-
-const HOME_EXPERIENCE =
-  'Two decades of creative experience. More than a decade in healthcare advertising. Building systems for what comes next.';
 
 export default function HomePage() {
   const flagship = PROJECTS[0];
@@ -46,7 +43,7 @@ export default function HomePage() {
           <p className="mt-5 max-w-[46ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.92)]">
             {HOME_EXPERIENCE}
           </p>
-          <p className="mt-3 max-w-[38ch] text-[1.02rem] leading-relaxed text-[color:rgba(244,243,238,0.78)]">
+          <p className="mt-3 max-w-[46ch] text-[1.02rem] leading-relaxed text-[color:rgba(244,243,238,0.78)]">
             {HOME_SUPPORTING}
           </p>
           <div className="mt-7">
@@ -94,7 +91,7 @@ export default function HomePage() {
                 Produce<span className="text-[color:var(--signal)]">.</span>
               </h2>
             </div>
-            <p className="label hidden sm:block">{'/// two systems, one practice'}</p>
+            <p className="label hidden sm:block">{'/// systems a team can run'}</p>
           </div>
 
           <div className="grid border-b border-[color:var(--hairline-light)] lg:grid-cols-2">
@@ -103,10 +100,13 @@ export default function HomePage() {
                 <p className="label">01 / CSG PRO</p>
                 <h3 className="display mt-3 text-[clamp(2.6rem,5vw,4.4rem)]">CSG PRO</h3>
                 <p className="mt-4 font-[family-name:var(--font-heading)] text-[1.35rem] font-bold uppercase leading-none tracking-[-0.02em] text-[color:var(--signal-dark)]">
-                  How creative work is developed.
+                  Two references. Five words. One locked world.
                 </p>
                 <p className="mt-5 max-w-[42ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)] lg:min-h-[6.75rem]">
-                  {flagship.summary} The work is a methodology and a product.
+                  {flagship.summary}
+                </p>
+                <p className="mt-3 font-[family-name:var(--font-mono)] text-[0.72rem] uppercase tracking-[0.12em] text-[color:var(--signal-dark)]">
+                  {flagship.role}
                 </p>
                 <div className="mt-8 grid grid-cols-7 gap-px bg-[color:var(--hairline-light)]">
                   {['01', '02', '03', '04', '05', '06', '07'].map((n) => (
@@ -141,10 +141,13 @@ export default function HomePage() {
                 <p className="label">02 / Clip Factory</p>
                 <h3 className="display mt-3 text-[clamp(2.6rem,5vw,4.4rem)]">Clip Factory</h3>
                 <p className="mt-4 font-[family-name:var(--font-heading)] text-[1.35rem] font-bold uppercase leading-none tracking-[-0.02em] text-[color:var(--signal-dark)]">
-                  How creative work is produced.
+                  52 stills. Seven stages. One directed cut.
                 </p>
                 <p className="mt-5 max-w-[42ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)] lg:min-h-[6.75rem]">
                   {clip.summary}
+                </p>
+                <p className="mt-3 font-[family-name:var(--font-mono)] text-[0.72rem] uppercase tracking-[0.12em] text-[color:var(--signal-dark)]">
+                  {clip.role}
                 </p>
                 <div className="mt-8 grid grid-cols-7 gap-px bg-[color:var(--hairline-light)]">
                   {CLIP_FACTORY_STAGES.map((stage) => (
@@ -184,7 +187,7 @@ export default function HomePage() {
               <p className="label">Selected work</p>
               <h2 className="display mt-2 text-[clamp(2.4rem,5vw,4rem)]">03 — 05</h2>
             </div>
-            <p className="label hidden sm:block">{'/// atmosphere from the work'}</p>
+            <p className="label hidden sm:block">{'/// client work and independent studies'}</p>
           </div>
           <div className="grid lg:grid-cols-3">
             <Link href={durindal.href} className="group relative min-h-[320px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
@@ -192,7 +195,7 @@ export default function HomePage() {
               <img src={durindal.cardImage} alt={durindal.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
                 <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">03 / Durindal</p>
-                <h3 className="display mt-2 text-[2.2rem]">Brand system</h3>
+                <h3 className="display mt-2 text-[2.2rem]">Client brand, site, film</h3>
               </div>
             </Link>
             <Link href={nordlys.href} className="group relative min-h-[320px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
@@ -200,7 +203,7 @@ export default function HomePage() {
               <img src={nordlys.cardImage} alt={nordlys.cardAlt} className="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
                 <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">04 / NORDLYS</p>
-                <h3 className="display mt-2 text-[2.2rem]">Spec campaign</h3>
+                <h3 className="display mt-2 text-[2.2rem]">Independent spec</h3>
               </div>
             </Link>
             <Link href={ifICould.href} className="group relative min-h-[320px]">
@@ -208,7 +211,7 @@ export default function HomePage() {
               <img src={ifICould.cardImage} alt={ifICould.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
                 <p className="font-[family-name:var(--font-mono)] text-[0.68rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">05 / IF I COULD</p>
-                <h3 className="display mt-2 text-[2.2rem]">Awareness concept</h3>
+                <h3 className="display mt-2 text-[2.2rem]">Independent healthcare concept</h3>
               </div>
             </Link>
           </div>
@@ -229,12 +232,12 @@ export default function HomePage() {
           </div>
           <ol>
             {[
-              ['01', '10+ years in regulated healthcare', 'Briefing, craft, and review that have to hold up when communication must be precise.'],
-              ['02', 'AI Pioneers program', 'Internal exploration of professional AI integration, made visible through independent systems.'],
+              ['01', '10+ years in regulated healthcare', 'Briefing, craft, and review that have to hold up when the language has to stay precise. That discipline is why If I Could stays off clinical imagery and keeps the person living with migraine intact.'],
+              ['02', 'AI Pioneers program', 'Internal exploration of professional AI integration. CSG PRO and Clip Factory are the systems. NORDLYS and If I Could are the campaigns those systems had to hold.'],
               [
                 '03',
-                'Creative systems development',
-                'CSG PRO, Clip Factory, Durindal, NORDLYS, and If I Could are the public demonstration of method: how creative work is developed, produced, and held together as a system.',
+                'What a team gets',
+                'A director who can lock an AI image world, run a film path from library to cut, carry a client proposition through brand, site, and film, and tell a healthcare story without spectacle.',
               ],
             ].map(([n, title, body]) => (
               <li key={n} className="border-b border-[color:var(--hairline-dark)] px-5 py-6 last:border-b-0 lg:px-8">
@@ -247,9 +250,18 @@ export default function HomePage() {
           </ol>
         </div>
         <div className="border-t border-[color:var(--hairline-dark)] px-5 py-5 lg:px-8">
-          <Link href="/about" className="site-link-on-dark font-[family-name:var(--font-mono)] text-[0.74rem] uppercase tracking-[0.12em]">
-            Read the About page ↗
-          </Link>
+          <p className="max-w-[62ch] text-[1.02rem] leading-relaxed text-[color:rgba(244,243,238,0.78)]">
+            CSG PRO locks the world. Clip Factory directs the cut. Durindal carries a client argument through brand,
+            site, and film. The cases are the record.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-5">
+            <Link href="/about" className="site-link-on-dark font-[family-name:var(--font-mono)] text-[0.74rem] uppercase tracking-[0.12em]">
+              Read the About page ↗
+            </Link>
+            <Link href="/contact" className="site-link-on-dark font-[family-name:var(--font-mono)] text-[0.74rem] uppercase tracking-[0.12em]">
+              Contact ↗
+            </Link>
+          </div>
         </div>
       </section>
     </main>

@@ -32,6 +32,7 @@ export type Project = {
   summary: string;
   role: string;
   scope: string;
+  appliesTo: readonly string[];
   cardImage: string;
   cardAlt: string;
   leadImage: string;
@@ -47,11 +48,17 @@ export const PROJECTS: Project[] = [
     index: '01',
     title: 'CSG PRO',
     kicker: 'Flagship',
-    classification: 'Creative systems and applied AI',
+    classification: 'Applied AI creative system',
     summary:
-      'A structured system for intentional AI-enabled creative development. Seven layers hold a set of images together as one coherent world.',
+      'A seven-layer system that holds subject, world, and shot intention together. Two reference images and five words produced a locked coastal watch sequence: same person, light, wardrobe, and product in every frame.',
     role: 'Creator, product designer, and creative director',
     scope: 'Product, methodology, interface',
+    appliesTo: [
+      'A seven-layer image system a creative team can brief and operate',
+      'Locked subject, light, wardrobe, and product across a full lifestyle sequence',
+      'Art-direction decisions made explicit before any image is generated',
+      'Independent product and methodology, shown with the working interface and the output',
+    ],
     cardImage: '/media/csg-pro/pan-hero.webp',
     cardAlt: 'Watch lifestyle sequence output: coastal overlook with locked subject, light, and wardrobe',
     leadImage: '/media/csg-pro/csg-01-brief-input.webp',
@@ -65,11 +72,17 @@ export const PROJECTS: Project[] = [
     index: '02',
     title: 'Clip Factory',
     kicker: 'Supporting',
-    classification: 'A controlled workflow for AI film production',
+    classification: 'Independent AI film workflow',
     summary:
-      'A seven-stage production method that takes a still library through assessment, shot planning, approval, generation, review, and assembly.',
+      'A seven-stage path from still library to assembled cut. The Durindal pilot opened with 52 frames. Nothing was generated until a shot plan was approved. The Observer v8 is the 29-second cut.',
     role: 'System designer and director of the pilot run',
     scope: 'Workflow, direction, assembly',
+    appliesTo: [
+      'A seven-stage film path a creative team can actually run',
+      'Motion directed from a 52-still library without losing the brand world',
+      'Approval, live cost, and review kept with the director',
+      'Independent workflow; Durindal, MOSAIC, and The Observer v8 are the pilot run',
+    ],
     cardImage: '/media/films/observer-poster.webp',
     cardAlt: 'The Observer v8, the Clip Factory pilot cut for Durindal and MOSAIC',
     leadImage: '/media/films/observer-poster.webp',
@@ -82,11 +95,16 @@ export const PROJECTS: Project[] = [
     index: '03',
     title: 'Durindal',
     kicker: 'Supporting',
-    classification: 'Integrated brand experience and strategic communication',
+    classification: 'Client brand, site, and film',
     summary:
-      'Brand, website, and the MOSAIC film treated as one communication system for a complex business proposition.',
+      'Client work. Brand, website, and the 32-second MOSAIC film carry one argument: know who you are backing before the wire, not after. Writer, strategist, and creative director across all three.',
     role: 'Writer, strategist, and creative director',
     scope: 'Brand, site, film',
+    appliesTo: [
+      'A brand taken from strategy through website and finished film',
+      'One proposition held across writing, interface, image, and the MOSAIC film',
+      'Client work, with the live site at durindal.com and the founders’ own words on the case',
+    ],
     cardImage: '/media/durindal/dur-hero.webp',
     cardAlt: 'Durindal brand still: a gloved hand closing a black dossier',
     leadImage: '/media/durindal/dur-hero.webp',
@@ -101,9 +119,15 @@ export const PROJECTS: Project[] = [
     kicker: 'Supporting',
     classification: 'Independent commercial spec campaign',
     summary:
-      'The parka built for the end of the map. A vertical commercial film and still campaign, clearly identified as independent spec work.',
+      'Independent spec campaign for technical outerwear. Sixteen stills and a 32-second vertical film held in one world, under one line: the parka built for the end of the map.',
     role: 'Art director and filmmaker',
     scope: 'Campaign, film, stills',
+    appliesTo: [
+      'Commercial art direction across product, stills, and a 32-second vertical film',
+      'Sixteen frames held in one world, including four kinetic frames shared with the cut',
+      'Product storytelling under a defined campaign line',
+      'Independent spec work, clearly labeled as uncommissioned',
+    ],
     cardImage: '/media/nordlys/nordlys-03-hero-landscape-fog.webp',
     cardAlt: 'NORDLYS landscape hero: a figure walking into fog across a dark plateau',
     leadImage: '/media/nordlys/nordlys-01-hero-ridge.webp',
@@ -118,9 +142,15 @@ export const PROJECTS: Project[] = [
     kicker: 'Supporting',
     classification: 'Independent healthcare-awareness concept',
     summary:
-      'An unbranded migraine campaign told entirely from the perspective of someone who loves a person living with it.',
+      'Independent, unbranded migraine-awareness concept. Eight frames stay on the observer’s side of the room. No clinical imagery. The person living with migraine keeps their dignity and agency.',
     role: 'Writer, art director, and creative director',
     scope: 'Concept, stills, systems',
+    appliesTo: [
+      'Healthcare storytelling with restraint: ordinary rooms, doorways, and quiet gestures of care',
+      'Unbranded awareness work told from the observer’s perspective',
+      'Dignity and agency kept intact, with no visual simulation of migraine',
+      'Independent concept, built through CSG PRO and Clip Factory; the film is not shown here',
+    ],
     cardImage: '/media/if-i-could/if-i-could-01-threshold.webp',
     cardAlt: 'IF I COULD still: a partner paused at a bedroom doorway, watching from the threshold',
     leadImage: '/media/if-i-could/if-i-could-01-threshold.webp',
