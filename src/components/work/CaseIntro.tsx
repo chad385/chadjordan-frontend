@@ -23,7 +23,7 @@ export default function CaseIntro({
           <p className="index-num mt-8 text-[clamp(4.5rem,12vw,8.5rem)]">{project.index}</p>
           <p className="label mt-4">{project.index} / {project.classification}</p>
           <h1 className="display mt-4 text-[clamp(3.2rem,8vw,6.6rem)]">{project.title}</h1>
-          <p className="mt-6 max-w-[46ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
+          <p className="mt-6 max-w-[62ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
             {project.summary}
           </p>
           <dl className="mt-10 grid gap-px bg-[color:var(--hairline-light)] sm:grid-cols-3">
@@ -32,7 +32,7 @@ export default function CaseIntro({
               <dd className="mt-2 text-sm leading-snug">{project.role}</dd>
             </div>
             <div className="bg-[color:var(--offwhite)] p-4">
-              <dt className="label">Category</dt>
+              <dt className="label">Type of project</dt>
               <dd className="mt-2 text-sm leading-snug">{project.classification}</dd>
             </div>
             <div className="bg-[color:var(--offwhite)] p-4">

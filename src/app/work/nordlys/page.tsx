@@ -1,4 +1,5 @@
 import CaseIntro from '@/components/work/CaseIntro';
+import CaseApproach from '@/components/work/CaseApproach';
 import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
@@ -37,7 +38,7 @@ function Still({
 export const metadata = publicPageMetadata({
   title: 'NORDLYS',
   description:
-    'Independent commercial spec campaign. Art direction and filmmaking for technical outerwear, clearly labeled as uncommissioned work.',
+    'NORDLYS is an independent, uncommissioned spec campaign for an imaginary outdoor brand, with still images and a vertical film by Chad Jordan.',
   path: '/work/nordlys',
   image: project.leadImage,
   imageAlt: project.leadAlt,
@@ -65,28 +66,28 @@ export default function NordlysPage() {
         </p>
       </CaseIntro>
 
-      <WhatThisShows project={project} />
+      <CaseApproach project={project} />
 
-      <CaseSection kicker="The film" title="A vertical commercial, presented in its true 9:16 frame." tone="dark">
+      <CaseSection kicker="The film" title="Thirty-two seconds in the cold" tone="dark">
         <div className="border border-[color:var(--hairline-dark)] px-5 py-10 md:py-14">
           <FilmStage
             film={NORDLYS_FILM}
             onDark
-            caption="NORDLYS — 32-second vertical film. User-controlled playback. The portrait frame is preserved."
+            caption="NORDLYS, a 32-second film made in the vertical format people use on their phones."
           />
         </div>
       </CaseSection>
 
-      <CaseSection kicker="Direction" title="Still imagery and motion, held in one world.">
-        <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+      <CaseSection kicker="Art direction" title="Making the viewer feel the weather">
+        <div className="max-w-[66ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           <p>
-            NORDLYS is an independent spec campaign, labeled as uncommissioned work. The proposition is technical
-            outerwear in severe, Arctic-inspired conditions: restrained palette, fabric detail, isolation, weather.
-            My role was art director and filmmaker.
+            No client commissioned this campaign; I made it independently to explore how far I could take a product
+            story with AI. I art-directed the images and made the film, keeping the colors muted and the landscape
+            empty so that attention stays on the person and the parka.
           </p>
           <p>
-            The stills were developed as a consistent world, then carried into a 32-second vertical film. Four frames
-            keep the film’s deliberate motion blur, so the still sequence and the moving image share a rhythm.
+            I made the still images first and then developed them into the vertical film. Farther down this page, four
+            images keep the deliberate motion blur from the film.
           </p>
         </div>
       </CaseSection>
@@ -94,7 +95,9 @@ export default function NordlysPage() {
       <section className="border-b border-[color:var(--hairline-light)] px-5 py-14 md:py-16">
         <div className="mx-auto max-w-[1440px]">
           <p className="label">Selected stills</p>
-          <h2 className="display mt-3 text-[clamp(2.2rem,5vw,4rem)]">Sixteen curated frames.</h2>
+          <h2 className="display mt-3 max-w-[24ch] text-[clamp(2.2rem,5vw,4rem)] [text-wrap:balance]">
+            Sixteen views of the same frozen place
+          </h2>
 
           <div className="mt-10">
             <Still src={landscape.src} alt={landscape.alt} caption={landscape.caption} portrait={false} />
@@ -153,7 +156,7 @@ export default function NordlysPage() {
                   key={src}
                   src={still.src}
                   alt={still.alt}
-                  caption={`${still.caption} · kinetic texture`}
+                  caption={`${still.caption} · motion blur`}
                 />
               );
             })}
@@ -161,16 +164,17 @@ export default function NordlysPage() {
         </div>
       </section>
 
-      <CaseSection kicker="Relevance" title="Commercial art direction, clearly labeled as spec." tone="panel">
-        <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-          Sixteen stills and a 32-second vertical film, held in one world under one campaign line. Independent spec
-          work, made to demonstrate method.
+      <CaseSection kicker="About this project" title="An imaginary brand, made like a real campaign" tone="panel">
+        <p className="max-w-[66ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+          I treated NORDLYS the way I would treat a commercial shoot, starting with a campaign line and then making
+          sure the landscapes, the product details and the film all supported it. NORDLYS itself is not a real brand.
         </p>
       </CaseSection>
 
+      <WhatThisShows project={project} />
       <CasePager slug="nordlys" />
       <RelatedWork slug="nordlys" />
-      <CaseClose note="Independent spec, labeled as such. Art direction and filmmaking across product, stills, and a vertical cut: the parka built for the end of the map, held in one world from hero frame to film." />
+      <CaseClose note="For a product campaign, I can bring the same approach to a real product: find a simple line, create a setting that makes people want to be there, and carry that setting through still images, close-up product shots and film." />
     </main>
   );
 }

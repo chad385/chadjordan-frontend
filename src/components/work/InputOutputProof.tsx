@@ -6,7 +6,7 @@ function SpecBar({ input, output }: { input: string; output: string }) {
     <div className="grid gap-px border border-[color:var(--hairline-light)] bg-[color:var(--hairline-light)] md:grid-cols-2">
       <div className="bg-[color:var(--offwhite)] p-4 md:p-5">
         <p className="font-[family-name:var(--font-mono)] text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--signal-dark)]">
-          Input:
+          Where I started:
         </p>
         <p className="mt-2 font-[family-name:var(--font-mono)] text-[0.82rem] leading-relaxed tracking-[0.02em]">
           {input}
@@ -14,7 +14,7 @@ function SpecBar({ input, output }: { input: string; output: string }) {
       </div>
       <div className="bg-[color:var(--ink)] p-4 text-[color:var(--offwhite)] md:p-5">
         <p className="font-[family-name:var(--font-mono)] text-[0.68rem] uppercase tracking-[0.14em] text-[color:var(--signal-light)]">
-          Output:
+          What I made:
         </p>
         <p className="mt-2 font-[family-name:var(--font-mono)] text-[0.82rem] leading-relaxed tracking-[0.02em] text-[color:rgba(244,243,238,0.88)]">
           {output}
@@ -73,8 +73,7 @@ export default function InputOutputProof() {
   return (
     <div className="space-y-16">
       <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-        A short brief goes in. A locked world of finished frames comes out. The images are the result. The
-        interface is how a creative team would operate the system.
+        For each project below, I&apos;ve included what I started with and some of the images that came out of it.
       </p>
 
       {CSG_PROOF_BLOCKS.map((block) => (

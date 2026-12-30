@@ -8,7 +8,7 @@ export default function RelatedWork({ slug }: { slug: ProjectSlug }) {
     <section className="border-b border-[color:var(--hairline-light)]">
       <div className="mx-auto max-w-[1440px]">
         <div className="border-b border-[color:var(--hairline-light)] px-5 py-6">
-          <p className="label">Related work ///</p>
+          <p className="label">More projects</p>
         </div>
         <ul className="grid md:grid-cols-2 xl:grid-cols-4">
           {related.map((project) => (

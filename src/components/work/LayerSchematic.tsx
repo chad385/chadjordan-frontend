@@ -5,10 +5,10 @@ export default function LayerSchematic() {
     <div className="border border-[color:var(--hairline-dark)]">
       <div className="flex flex-col gap-3 border-b border-[color:var(--hairline-dark)] px-4 py-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="label">System architecture</p>
-          <p className="display mt-2 text-[2.4rem] text-[color:var(--offwhite)]">Seven layers</p>
+          <p className="label">Planning the pictures</p>
+          <p className="display mt-2 text-[2.4rem] text-[color:var(--offwhite)]">Seven decisions</p>
         </div>
-        <p className="label">01 — 07 /// locked world</p>
+        <p className="label">One consistent campaign</p>
       </div>
 
       <div className="grid grid-cols-7 border-b border-[color:var(--hairline-dark)]">

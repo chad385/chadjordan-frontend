@@ -22,7 +22,7 @@ export default function CaseSection({
     >
       <div className="mx-auto min-w-0 max-w-[1440px]">
         {kicker ? <p className="label">{kicker}</p> : null}
-        <h2 className={`display mt-3 max-w-[18ch] text-[clamp(2.2rem,5vw,4rem)] ${dark ? 'text-[color:var(--offwhite)]' : ''}`}>
+        <h2 className={`display mt-3 max-w-[24ch] text-[clamp(2.2rem,5vw,4rem)] [text-wrap:balance] ${dark ? 'text-[color:var(--offwhite)]' : ''}`}>
           {title}
         </h2>
         <div className="mt-8 min-w-0">{children}</div>

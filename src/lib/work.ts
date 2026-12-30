@@ -30,6 +30,7 @@ export type Project = {
   kicker: string;
   classification: string;
   summary: string;
+  approach: string;
   role: string;
   scope: string;
   appliesTo: readonly string[];
@@ -48,19 +49,21 @@ export const PROJECTS: Project[] = [
     index: '01',
     title: 'CSG PRO',
     kicker: 'Flagship',
-    classification: 'Applied AI creative system',
+    classification: 'Independent AI image tool',
     summary:
-      'A seven-layer system that holds subject, world, and shot intention together. Two reference images and five words produced a locked coastal watch sequence: same person, light, wardrobe, and product in every frame.',
+      'CSG PRO is a tool I built that turns a short brief into a set of AI-generated images in which the people, setting and product stay the same, as if everything came from one photo shoot. For one independent example, I started with two reference images and five words and made a series of pictures by the sea, with the same person wearing the same clothes and the same watch in every shot.',
+    approach:
+      "I built CSG PRO around the way I plan any photo shoot: decide where we are, who's in the picture and what each shot needs to show before anyone starts making images. The hardest part of using AI for a campaign is consistency, because one picture can be lovely and the next can change the person's face, clothes or surroundings. I separated those art-direction decisions into seven parts that carry from one image to the next, which let me build the watch series below from just two reference images and five words.",
     role: 'Creator, product designer, and creative director',
-    scope: 'Product, methodology, interface',
+    scope: 'Product design, creative process and interface',
     appliesTo: [
-      'A seven-layer image system a creative team can brief and operate',
-      'Locked subject, light, wardrobe, and product across a full lifestyle sequence',
-      'Art-direction decisions made explicit before any image is generated',
-      'Independent product and methodology, shown with the working interface and the output',
+      'A creative team can write a brief and use CSG PRO together, with everyone working from the same decisions.',
+      'The person, lighting, clothing and product stay consistent across an entire series.',
+      'The team makes its art-direction decisions before generating any images.',
+      'This is an independent product; the case study shows the actual interface alongside the images.',
     ],
     cardImage: '/media/csg-pro/pan-hero.webp',
-    cardAlt: 'Watch lifestyle sequence output: coastal overlook with locked subject, light, and wardrobe',
+    cardAlt: 'A man wearing a watch at a coastal overlook, from a series of matching lifestyle images',
     leadImage: '/media/csg-pro/csg-01-brief-input.webp',
     leadAlt: 'CSG PRO brief input on a dark interface',
     cardFit: 'cover',
@@ -72,19 +75,21 @@ export const PROJECTS: Project[] = [
     index: '02',
     title: 'Clip Factory',
     kicker: 'Supporting',
-    classification: 'Independent AI film workflow',
+    classification: 'Independent AI film tool',
     summary:
-      'A seven-stage path from still library to assembled cut. The Durindal pilot opened with 52 frames. Nothing was generated until a shot plan was approved. The Observer v8 is the 29-second cut.',
-    role: 'System designer and director of the pilot run',
-    scope: 'Workflow, direction, assembly',
+      'Clip Factory is a tool I built that turns still images into short films with AI, following the same steps as a regular film shoot, from planning and approving each shot to reviewing and editing the footage. I built it for my own work and first used it to make films for Durindal.',
+    approach:
+      "I built Clip Factory for my own work. A folder of good still pictures doesn't automatically become a film, so I gave the process the same planning and approvals I'd use on a traditional shoot. For the first project I had 52 images from Durindal, and the challenge was deciding which ones would work in motion while still looking like the same brand. So I planned every shot and checked its cost before generating anything, and afterward I kept alternate clips available in case a shot didn't work. The film shown here, The Observer, is version 8, and I've since used the same process for If I Could.",
+    role: 'Designed the tool; directed its first film',
+    scope: 'Production process, directing and editing',
     appliesTo: [
-      'A seven-stage film path a creative team can actually run',
-      'Motion directed from a 52-still library without losing the brand world',
-      'Approval, live cost, and review kept with the director',
-      'Independent workflow; Durindal, MOSAIC, and The Observer v8 are the pilot run',
+      'A creative team can follow the same steps to turn a collection of still images into a film.',
+      'For the first project, I started with 52 existing images and kept the film consistent with them.',
+      'The director approves each shot and its cost before anything is generated.',
+      'Clip Factory is my own independent tool; the first films made with it were for my client Durindal.',
     ],
     cardImage: '/media/films/observer-poster.webp',
-    cardAlt: 'The Observer v8, the Clip Factory pilot cut for Durindal and MOSAIC',
+    cardAlt: 'A frame from The Observer, the first film made with Clip Factory, for Durindal',
     leadImage: '/media/films/observer-poster.webp',
     leadAlt: 'The Observer v8: aerial light over the Capitol',
     cardFit: 'cover',
@@ -95,15 +100,17 @@ export const PROJECTS: Project[] = [
     index: '03',
     title: 'Durindal',
     kicker: 'Supporting',
-    classification: 'Client brand, site, and film',
+    classification: 'Client branding, website and film',
     summary:
-      'Client work. Brand, website, and the 32-second MOSAIC film carry one argument: know who you are backing before the wire, not after. Writer, strategist, and creative director across all three.',
+      "Durindal is an intelligence and investigations firm that helps clients understand the people and businesses they're considering backing. I handled the strategy, writing and creative direction for its brand, website and a 32-second film around one message: know who you're trusting before you send the money.",
+    approach:
+      "Durindal's two founders came to me in 2024 asking for a website. They were a new company whose clients would rely on their judgment before committing very large amounts of money, and the way they presented themselves made them look new, so the project grew into a complete brand with its own identity, images and website. I chose dark interiors, rain and glass for the images to give the firm a discreet, established feeling, and I carried that look into the film for MOSAIC. When I revised that film, I replaced a few shots where the AI had produced unconvincing details, and one replacement, rain running down a pane of glass, suited the film better than the shot it replaced.",
     role: 'Writer, strategist, and creative director',
-    scope: 'Brand, site, film',
+    scope: 'Brand, website and film',
     appliesTo: [
-      'A brand taken from strategy through website and finished film',
-      'One proposition held across writing, interface, image, and the MOSAIC film',
-      'Client work, with the live site at durindal.com and the founders’ own words on the case',
+      "I took one client's brand from the initial strategy all the way to a website and a finished film.",
+      'The writing, website, photographs and MOSAIC film all communicate the same idea.',
+      'You can visit the live website at durindal.com and read what the founders said about the work.',
     ],
     cardImage: '/media/durindal/dur-hero.webp',
     cardAlt: 'Durindal brand still: a gloved hand closing a black dossier',
@@ -119,14 +126,16 @@ export const PROJECTS: Project[] = [
     kicker: 'Supporting',
     classification: 'Independent commercial spec campaign',
     summary:
-      'Independent spec campaign for technical outerwear. Sixteen stills and a 32-second vertical film held in one world, under one line: the parka built for the end of the map.',
+      'I invented NORDLYS, an imaginary brand of parkas for extreme weather, and made a campaign for it on my own. The campaign includes sixteen images and a 32-second vertical film, all built around the line “The parka built for the end of the map.”',
+    approach:
+      "I started NORDLYS with the line “The parka built for the end of the map.” and imagined the kind of place where you'd need that parka: black rock, thick fog and blowing snow, with almost no color anywhere. Using CSG PRO, I kept the same solitary figure and the same black parka across wide landscapes and close-ups of seams, snaps and fabric, so the viewer could feel the weather and still see the product. In the film I mixed quiet, still shots with blurred shots full of movement, and I ended it by letting the figure disappear into a whiteout that becomes the title card. When I first chose images for this page, the selection was all sharp, still pictures, and I realized it was missing that contrast, so I added four of the blurred frames from the film.",
     role: 'Art director and filmmaker',
-    scope: 'Campaign, film, stills',
+    scope: 'Campaign concept, film and still images',
     appliesTo: [
-      'Commercial art direction across product, stills, and a 32-second vertical film',
-      'Sixteen frames held in one world, including four kinetic frames shared with the cut',
-      'Product storytelling under a defined campaign line',
-      'Independent spec work, clearly labeled as uncommissioned',
+      'I art-directed the product images, the campaign photographs and the 32-second vertical film.',
+      'All sixteen images share the same person, parka and cold landscape, and four of them use the motion blur from the film.',
+      'Every image supports the same campaign line.',
+      'This is independent spec work that no client commissioned.',
     ],
     cardImage: '/media/nordlys/nordlys-03-hero-landscape-fog.webp',
     cardAlt: 'NORDLYS landscape hero: a figure walking into fog across a dark plateau',
@@ -142,14 +151,16 @@ export const PROJECTS: Project[] = [
     kicker: 'Supporting',
     classification: 'Independent healthcare-awareness concept',
     summary:
-      'Independent, unbranded migraine-awareness concept. Eight frames stay on the observer’s side of the room. No clinical imagery. The person living with migraine keeps their dignity and agency.',
+      "I created If I Could on my own as a migraine-awareness campaign that isn't tied to any brand. It follows a partner caring for someone having a migraine, through small moments around their home.",
+    approach:
+      "I wanted to write about migraine, and I decided to tell the story from the point of view of the person who loves someone living with it. The challenge was to show how much it hurts without exaggerating the person's suffering or claiming to show a feeling that their partner can't actually see. So I followed the partner through the house as he waited by doorways, made tea and brought over a glass of water. There were two possible directions for the film, one set entirely inside the house and another that opened on a cold, dark sea; an early cut began with the sea, and in the next cut I moved the opening back into the kitchen. I'm still working on the film, so for now this page shows the still images.",
     role: 'Writer, art director, and creative director',
-    scope: 'Concept, stills, systems',
+    scope: 'Concept, writing and images',
     appliesTo: [
-      'Healthcare storytelling with restraint: ordinary rooms, doorways, and quiet gestures of care',
-      'Unbranded awareness work told from the observer’s perspective',
-      'Dignity and agency kept intact, with no visual simulation of migraine',
-      'Independent concept, built through CSG PRO and Clip Factory; the film is not shown here',
+      'The story is told through ordinary rooms and small acts of care, like making tea or bringing a glass of water.',
+      'The campaign has no brand attached and is told from the point of view of someone who loves the person with migraine.',
+      'I avoided trying to show what a migraine looks like, and I treated the person living with migraine with dignity.',
+      "I used CSG PRO and Clip Factory for this independent project. The film isn't shown on this page.",
     ],
     cardImage: '/media/if-i-could/if-i-could-01-threshold.webp',
     cardAlt: 'IF I COULD still: a partner paused at a bedroom doorway, watching from the threshold',
@@ -179,51 +190,51 @@ export function adjacentProjects(slug: ProjectSlug): { previous?: Project; next?
 }
 
 export const CSG_LAYERS = [
-  { n: '01', name: 'Scene Foundation', line: 'You never start from a blank page again.' },
-  { n: '02', name: 'Character Anchor', line: 'Your subject stays the same person in every frame.' },
-  { n: '03', name: 'Style Preset', line: 'Your campaign has a world. Not just a look.' },
-  { n: '04', name: 'Shot Structure', line: 'You know exactly what each frame is doing before you generate it.' },
-  { n: '05', name: 'Cinematic Prompt', line: 'Copy. Paste. Generate. Done.' },
-  { n: '06', name: 'Camera & Composition', line: 'Your images look directed. Not generated.' },
-  { n: '07', name: 'Render Parameters', line: 'Every image in the set looks like it came from the same shoot.' },
+  { n: '01', name: 'Scene Foundation', line: 'I describe the setting so every image starts in the same place.' },
+  { n: '02', name: 'Character Anchor', line: 'I define the person so they look like themselves throughout the series.' },
+  { n: '03', name: 'Style Preset', line: 'I choose the photographic style and mood that the campaign will share.' },
+  { n: '04', name: 'Shot Structure', line: 'I decide what each individual shot is meant to show.' },
+  { n: '05', name: 'Cinematic Prompt', line: 'CSG PRO turns those decisions into written instructions for an AI image generator.' },
+  { n: '06', name: 'Camera & Composition', line: 'I choose the lens, camera angle and framing for each shot.' },
+  { n: '07', name: 'Render Parameters', line: 'I set the final image details so the series looks like it came from the same shoot.' },
 ] as const;
 
 export const CSG_FORMATS = [
-  { code: '/scene', line: 'One fully realized shot.' },
-  { code: '/sequence', line: 'A 6 to 8 shot visual narrative.' },
-  { code: '/campaign', line: 'A full product launch campaign.' },
-  { code: '/thumbnail', line: 'High-converting visual hooks.' },
-  { code: '/campaign_system', line: 'A reusable brand asset system.' },
-  { code: '/world_builder', line: 'A complete visual world your brand lives inside.' },
+  { code: '/scene', line: 'A single finished image.' },
+  { code: '/sequence', line: 'A sequence of six to eight images that tells a story.' },
+  { code: '/campaign', line: 'A complete set of images for launching a product.' },
+  { code: '/thumbnail', line: "A thumbnail designed to catch someone's attention." },
+  { code: '/campaign_system', line: 'A collection of brand images a team can keep using.' },
+  { code: '/world_builder', line: 'A full visual setting that a brand can use across projects.' },
 ] as const;
 
 export const CSG_PANELS: ProjectImage[] = [
   {
     src: '/media/csg-pro/csg-01-brief-input.webp',
     alt: 'CSG PRO brief input: choose a single image, a campaign or sequence, or a thumbnail, then describe the idea',
-    caption: 'Brief input. The work starts with a format and a creative intention, not a blank generator.',
+    caption: "Writing the brief. I choose what kind of project I'm making and describe the idea.",
   },
   {
     src: '/media/csg-pro/csg-02-advanced-controls.webp',
     alt: 'CSG PRO advanced controls for film stock, lens kit, lighting style, and style presets',
-    caption: 'Advanced controls. Film stock, lens kit, lighting, and saved style presets keep the set consistent.',
+    caption: "Extra controls. I can choose film stock, lenses and lighting, or reuse settings I've saved.",
     crop: 'controls',
   },
   {
     src: '/media/csg-pro/csg-03-how-it-works.webp',
     alt: 'CSG PRO how-to panel: write the brief, then generate the image',
-    caption: 'How the system is used. Write the brief, then generate. The brief remains the hard part.',
+    caption: 'Using the tool. I write the brief first and generate the image afterward, so most of my thinking happens before any picture exists.',
     crop: 'howto',
   },
   {
     src: '/media/csg-pro/csg-04-storyboard-structure.webp',
     alt: 'CSG PRO storyboard structure showing an eight-shot sequence with director and studio variants',
-    caption: 'Storyboard structure. Each shot has a job in the sequence before any image is made.',
+    caption: 'Planning a storyboard. I decide what each shot contributes before making any images.',
   },
   {
     src: '/media/csg-pro/csg-05-seven-layers.webp',
     alt: 'CSG PRO sales-page section: Seven layers. One coherent world.',
-    caption: 'The seven-layer format as presented on the product itself.',
+    caption: 'How the CSG PRO website explains its seven planning decisions.',
   },
 ];
 
@@ -231,71 +242,71 @@ export const CLIP_FACTORY_STAGES = [
   {
     n: '01',
     title: 'Library',
-    body: 'Start from a still library, not from a blank generation. The Durindal pilot opened with 52 frames already in the world of the brand.',
+    body: "I begin with still images that already exist. For Durindal, I had 52 images that shared the brand's look.",
     image: {
       src: '/media/clip-factory/cf-01-library-52.webp',
       alt: 'Clip Factory library view of 52 Durindal stills',
-      caption: 'Stage 1 — Library. 52 stills, scanned and held as source material.',
+      caption: 'Step 1 — Library. The 52 Durindal images I started with.',
     },
   },
   {
     n: '02',
     title: 'Frame assessment',
-    body: 'Read the library as a film, not as a gallery. Select the frames that can carry motion, and set aside experiments that would break the world.',
+    body: "I look through the images and choose the ones that would work well in motion. Anything that doesn't fit the brand gets set aside.",
     image: {
       src: '/media/clip-factory/cf-02-frame-assessment.webp',
       alt: 'Clip Factory creative assessment of the Durindal still library',
-      caption: 'Stage 2 — Assessment. Creative selection before any shot is planned.',
+      caption: 'Step 2 — Choosing which images to use.',
     },
   },
   {
     n: '03',
     title: 'Shot plan',
-    body: 'Each selected frame gets a shot plan: intent, camera, crop, and cleanup. The plan is reviewed before anything is generated.',
+    body: 'For each chosen image, I write down what the shot should convey, how the camera should move and how it should be cropped. I review that plan before generating anything.',
     image: {
       src: '/media/clip-factory/cf-03-shot-plan-structure.webp',
       alt: 'Clip Factory shot plan structure before generation',
-      caption: 'Stage 3 — Shot plan. Prepared for motion, reviewed before generation.',
+      caption: 'Step 3 — The shot plan, reviewed before any video is made.',
     },
   },
   {
     n: '04',
     title: 'Cost and approval',
-    body: 'A take is not sent until the plan is approved and the live generation cost is confirmed. Control sits with the director, not with the model.',
+    body: 'Each attempt shows its current cost. Nothing is generated until I approve both the plan and the cost.',
     image: {
       src: '/media/clip-factory/cf-04-take-cost-approval.webp',
       alt: 'Clip Factory per-take cost and approval controls before a take exists',
-      caption: 'Stage 4 — Approval. Cost is fetched and confirmed before a take is sent.',
+      caption: 'Step 4 — Checking the cost and approving the shot.',
     },
   },
   {
     n: '05',
     title: 'Generated takes',
-    body: 'Approved plans return as short takes. Each take is counted, timed, and held against the plan that produced it.',
+    body: "The approved shots come back as short video clips. I can see each clip's length and cost and compare it with the original plan.",
     image: {
       src: '/media/clip-factory/cf-05-generated-takes.webp',
       alt: 'Clip Factory returned take after approval, with player and counted cost',
-      caption: 'Stage 5 — Generated take. The returned clip, marked succeeded and counted.',
+      caption: 'Step 5 — A finished clip with its cost recorded.',
     },
   },
   {
     n: '06',
     title: 'Clip review',
-    body: 'Ready clips are reviewed as a set. Alternates stay available. Risky shots can be held back without collapsing the sequence.',
+    body: "I watch the clips together and keep alternate versions on hand. If a shot isn't good enough, I can leave it out and still continue with the rest of the film.",
     image: {
       src: '/media/clip-factory/cf-06-clip-review.webp',
       alt: 'Clip Factory review board with six ready clips and alternates',
-      caption: 'Stage 6 — Review. Six ready clips, with alternates and held-back frames.',
+      caption: 'Step 6 — Reviewing six ready clips, along with alternates and shots I held back.',
     },
   },
   {
     n: '07',
     title: 'Film assembly',
-    body: 'Approved clips are assembled into a cut. Timing, order, and titles remain editable. The Observer v8 is the assembled pilot.',
+    body: 'I put the approved clips together into a film, where I can still change the timing, order and titles. The Observer is the film that came out of this first project.',
     image: {
       src: '/media/clip-factory/cf-07-film-assembly-v8.webp',
       alt: 'Clip Factory film assembly timeline for The Observer v8',
-      caption: 'Stage 7 — Assembly. The Observer v8 cut, ready to export.',
+      caption: 'Step 7 — The edited version of The Observer, ready to export.',
     },
   },
 ] as const;
@@ -341,7 +352,7 @@ export const DURINDAL_STILLS: ProjectImage[] = [
   {
     src: '/media/durindal/dur-hero.webp',
     alt: 'Durindal brand hero: a gloved hand closing a black dossier in low light',
-    caption: 'Brand hero — GRID 42T / REV 1.2',
+    caption: 'A black dossier, the main image for the brand',
     width: 1200,
     height: 896,
   },
@@ -369,14 +380,14 @@ export const DURINDAL_STILLS: ProjectImage[] = [
   {
     src: '/media/durindal/dur-map.webp',
     alt: 'Durindal tactical operational map as brand collateral',
-    caption: 'Operational map',
+    caption: 'Field map',
     width: 1200,
     height: 896,
   },
   {
     src: '/media/durindal/dur-carabiner.webp',
     alt: 'Durindal identity translated into a machined carabiner',
-    caption: 'Identity as object',
+    caption: 'The brand on a metal carabiner',
     width: 928,
     height: 1152,
   },
@@ -400,7 +411,7 @@ export const CSG_PROOF_BLOCKS: ProofBlock[] = [
     classification: 'Independent system study',
     input: 'Two reference images and five words.',
     output:
-      'Full coastal lifestyle campaign — locked subject, light, wardrobe, and macro product fidelity across every frame.',
+      'A coastal campaign for a watch. The same person, light and clothes appear in every image, and the close-ups show the same watch.',
     frames: [
       {
         src: '/media/csg-pro/pan-hero.webp',
@@ -443,9 +454,9 @@ export const CSG_PROOF_BLOCKS: ProofBlock[] = [
     n: '02',
     title: 'NORDLYS Brand World',
     classification: 'Independent concept study',
-    input: 'One seven-layer world brief.',
+    input: 'One brief covering the seven decisions above.',
     output:
-      'Complete outdoor brand world — editorial landscapes, consistent talent, and product atmosphere built from scratch.',
+      'Images for an imaginary outdoor brand, including wide landscapes, the same person throughout and close-ups of the parka.',
     frames: [
       {
         src: '/media/nordlys/nordlys-02-hero-ridge-profile.webp',
@@ -480,10 +491,10 @@ export const CSG_PROOF_BLOCKS: ProofBlock[] = [
   {
     n: '03',
     title: 'Durindal Brand System',
-    classification: 'Client world build',
-    input: 'Founder vision + seven-layer optical grammar.',
+    classification: 'Client work',
+    input: "The founders' idea for their company, turned into the same seven decisions.",
     output:
-      'Cohesive tactical-luxury brand world across environments, physical dossiers, and campaign film.',
+      'Dark, discreet images of offices and documents, with the same look carried into the campaign film.',
     frames: [
       {
         src: '/media/durindal/dur-briefing.webp',
@@ -573,28 +584,28 @@ export const IF_I_COULD_PROCESS: Array<ProjectImage & { width: number; height: n
   {
     src: '/media/if-i-could/if-i-could-csg-moodboard.webp',
     alt: 'CSG PRO concept and Visual DNA moodboard for IF I COULD',
-    caption: 'CSG PRO — concept and Visual DNA moodboard',
+    caption: 'CSG PRO — the concept and mood board',
     width: 1710,
     height: 1400,
   },
   {
     src: '/media/if-i-could/if-i-could-csg-storyboard.webp',
     alt: 'CSG PRO nine-shot storyboard for IF I COULD',
-    caption: 'CSG PRO — nine-shot storyboard',
+    caption: 'CSG PRO — a storyboard of nine shots',
     width: 1710,
     height: 1188,
   },
   {
     src: '/media/clip-factory/cf-ui-library.webp',
     alt: 'Clip Factory library grid of IF I COULD stills',
-    caption: 'Clip Factory — Library',
+    caption: 'Clip Factory — the collection of still images',
     width: 1710,
     height: 1656,
   },
   {
     src: '/media/clip-factory/cf-ui-directions.webp',
     alt: 'Clip Factory Two directions editorial rationale for IF I COULD',
-    caption: 'Clip Factory — Two directions',
+    caption: 'Clip Factory — two possible directions for the film',
     width: 1710,
     height: 1281,
   },
@@ -604,14 +615,14 @@ export const CLIP_FACTORY_INTERFACE: Array<ProjectImage & { width: number; heigh
   {
     src: '/media/clip-factory/cf-ui-library.webp',
     alt: 'Clip Factory Library grid showing a still library held as source material',
-    caption: 'Library. The working interface, holding the stills as source material.',
+    caption: 'The library of still images for If I Could.',
     width: 1710,
     height: 1656,
   },
   {
     src: '/media/clip-factory/cf-ui-directions.webp',
     alt: 'Clip Factory Two directions view with editorial rationale before a direction is built',
-    caption: 'Two directions. Editorial rationale before a direction is built.',
+    caption: 'Two possible ways to tell the If I Could story, with the reasons for each.',
     width: 1710,
     height: 1281,
   },
@@ -630,7 +641,7 @@ export const NORDLYS_STILLS: Array<ProjectImage & { role: 'hero' | 'sequence' | 
   { src: '/media/nordlys/nordlys-10-detail-seam-snap.webp', alt: 'NORDLYS detail: seam and snap hardware', caption: 'Detail — seam and snap', role: 'detail' },
   { src: '/media/nordlys/nordlys-11-detail-hood-low-angle.webp', alt: 'NORDLYS detail: hood from a low angle', caption: 'Detail — hood, low angle', role: 'detail' },
   { src: '/media/nordlys/nordlys-12-triptych-clean.webp', alt: 'NORDLYS clean triptych of campaign frames', caption: 'Triptych — clean', role: 'sequence' },
-  { src: '/media/nordlys/nordlys-13-motion-triptych.webp', alt: 'NORDLYS motion triptych: deliberate blur echoing the film’s kinetic frames', caption: 'Motion — triptych', role: 'motion' },
+  { src: '/media/nordlys/nordlys-13-motion-triptych.webp', alt: 'NORDLYS motion triptych: deliberate blur echoing the film’s kinetic frames', caption: 'Motion blur — three frames', role: 'motion' },
   { src: '/media/nordlys/nordlys-14-motion-ridge.webp', alt: 'NORDLYS motion frame on the ridge, deliberately blurred', caption: 'Motion — ridge', role: 'motion' },
   { src: '/media/nordlys/nordlys-15-motion-plateau-walk.webp', alt: 'NORDLYS motion frame of the plateau walk, deliberately blurred', caption: 'Motion — plateau walk', role: 'motion' },
   { src: '/media/nordlys/nordlys-16-motion-stride.webp', alt: 'NORDLYS motion frame of a stride, deliberately blurred', caption: 'Motion — stride', role: 'motion' },

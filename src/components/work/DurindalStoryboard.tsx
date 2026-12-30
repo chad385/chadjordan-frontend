@@ -12,12 +12,12 @@ export default function DurindalStoryboard() {
     >
       <div className="mx-auto min-w-0 max-w-[1440px]">
         <p className="label">Manifesto</p>
-        <h2 className="display mt-3 max-w-[16ch] text-[clamp(2.2rem,5vw,4rem)] text-[color:var(--offwhite)]">
-          The Manifesto, boarded.
+        <h2 className="display mt-3 max-w-[24ch] text-[clamp(2.2rem,5vw,4rem)] text-[color:var(--offwhite)] [text-wrap:balance]">
+          The Manifesto, shot by shot
         </h2>
-        <p className="mt-6 max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:rgba(244,243,238,0.74)]">
-          A 90-second, text-led film that makes the argument for MOSAIC, shown here as the board. I wrote and
-          creative-directed it.
+        <p className="mt-6 max-w-[66ch] text-[1.05rem] leading-relaxed text-[color:rgba(244,243,238,0.78)]">
+          I wrote and directed a second, 90-second film that makes the case for MOSAIC through words on screen. These
+          19 frames show how I planned it, with the on-screen text, picture and sound for each shot.
         </p>
 
         <div className="mt-10 grid gap-px bg-[color:var(--hairline-dark)] md:grid-cols-2 lg:grid-cols-3">
@@ -65,7 +65,7 @@ export default function DurindalStoryboard() {
         <div className="mt-12 border border-[color:var(--hairline-dark)] px-5 py-8 md:px-8 md:py-10">
           <p className="label">Script</p>
           <h3 className="display mt-3 max-w-[18ch] text-[clamp(1.8rem,3.4vw,2.8rem)] text-[color:var(--offwhite)]">
-            The supers, in order.
+            The full script
           </h3>
           <div className="mt-8 max-w-[46ch] space-y-5">
             {DURINDAL_BOARD_SHOTS.map((shot) => (
