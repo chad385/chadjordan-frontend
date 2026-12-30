@@ -26,8 +26,8 @@ export default function HomePage() {
           alt="NORDLYS landscape: a figure walking into fog across a dark plateau"
           className="home-hero-image"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,12,0.78)_0%,rgba(11,11,12,0.42)_46%,rgba(11,11,12,0.12)_78%,rgba(11,11,12,0.08)_100%)] lg:bg-[linear-gradient(90deg,rgba(11,11,12,0.9)_0%,rgba(11,11,12,0.68)_32%,rgba(11,11,12,0.22)_56%,rgba(11,11,12,0.06)_76%,rgba(11,11,12,0.02)_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.42)_0%,rgba(11,11,12,0.18)_28%,rgba(11,11,12,0.55)_68%,rgba(11,11,12,0.9)_100%)] lg:bg-[linear-gradient(180deg,rgba(11,11,12,0.28)_0%,rgba(11,11,12,0.12)_36%,rgba(11,11,12,0.78)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,11,12,0.82)_0%,rgba(11,11,12,0.55)_42%,rgba(11,11,12,0.18)_72%,rgba(11,11,12,0.08)_100%)] lg:bg-[linear-gradient(90deg,rgba(11,11,12,0.92)_0%,rgba(11,11,12,0.74)_34%,rgba(11,11,12,0.28)_58%,rgba(11,11,12,0.08)_78%,rgba(11,11,12,0.04)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(11,11,12,0.28)_0%,rgba(11,11,12,0.08)_32%,rgba(11,11,12,0.22)_62%,rgba(11,11,12,0.72)_100%)] lg:bg-[linear-gradient(180deg,rgba(11,11,12,0.28)_0%,rgba(11,11,12,0.1)_36%,rgba(11,11,12,0.62)_100%)]" />
         <div className="relative mx-auto flex min-h-[78svh] max-w-[1440px] flex-col justify-end px-5 py-12 text-[color:var(--offwhite)] lg:min-h-[86svh] lg:px-8 lg:py-16">
           <p className="label home-hero-kicker">Chad Jordan — Creative director and designer</p>
           <h1 className="display mt-5 max-w-none text-[clamp(2.6rem,11vw,4.2rem)] lg:text-[clamp(4.5rem,7.6vw,7.2rem)]">
@@ -48,7 +48,7 @@ export default function HomePage() {
               See my work ↗
             </Link>
           </div>
-          <p className="mt-5 font-[family-name:var(--font-mono)] text-[0.72rem] uppercase tracking-[0.14em] text-[color:rgba(244,243,238,0.72)]">
+          <p className="mt-5 max-w-[22ch] font-[family-name:var(--font-mono)] text-[0.72rem] uppercase tracking-[0.14em] text-[color:rgba(244,243,238,0.72)] lg:max-w-none">
             From NORDLYS, my independent spec campaign
           </p>
         </div>

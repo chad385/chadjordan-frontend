@@ -238,29 +238,28 @@ a {
 
 .home-hero-image {
   position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  object-position: 50% 48%;
+  left: 78%;
+  top: 68%;
+  height: 150%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
 }
 
 .home-hero-copy {
-  max-width: 46ch;
+  max-width: 16.5ch;
 }
 
 @media (min-width: 1024px) {
   .home-hero-image {
-    inset: auto;
-    right: 0;
-    top: 0;
-    height: 100%;
-    width: 135%;
+    left: 72%;
+    top: 44%;
+    height: 168%;
+    width: auto;
     max-width: none;
-    object-fit: cover;
-    object-position: 60% 38%;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%);
-    mask-image: linear-gradient(90deg, transparent 0, #000 18%);
+    object-fit: contain;
+    transform: translate(-50%, -50%);
   }
 
   .home-hero-copy {
