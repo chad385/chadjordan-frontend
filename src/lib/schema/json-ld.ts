@@ -192,7 +192,6 @@ export function personJsonLd(siteUrl: string = configuredSiteUrl()): JsonLdObjec
     description: `${HOME_EXPERIENCE} Current focus: creative direction, design craft, applied AI, and repeatable creative systems.`,
     url: site,
     email: CONTACT_EMAIL,
-    image: `${site}/media/about-chad-duotone.webp`,
     sameAs: [LINKEDIN_URL],
     address: {
       "@type": "PostalAddress",
