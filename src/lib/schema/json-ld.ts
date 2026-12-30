@@ -9,7 +9,6 @@ import { configuredSiteUrl } from "@/lib/site-url";
 import { scrubPublicTree } from "@/lib/public-text";
 import {
   CONTACT_EMAIL,
-  HOME_EXPERIENCE,
   LINKEDIN_URL,
   SITE_DESCRIPTION,
   SITE_NAME,
@@ -189,15 +188,11 @@ export function personJsonLd(siteUrl: string = configuredSiteUrl()): JsonLdObjec
     "@id": personId(site),
     name: "Chad Jordan",
     jobTitle: "Creative director",
-    description: `${HOME_EXPERIENCE} Current focus: creative direction, design craft, applied AI, and repeatable creative systems.`,
+    description:
+      "Chad Jordan is a creative director and hands-on designer with more than twenty years of experience across consumer brands, retail, music and healthcare advertising, and he builds and directs work with applied AI.",
     url: site,
     email: CONTACT_EMAIL,
     sameAs: [LINKEDIN_URL],
-    address: {
-      "@type": "PostalAddress",
-      addressRegion: "Philadelphia region",
-      addressCountry: "US",
-    },
     nationality: ["United States", "Croatia"],
     knowsAbout: [
       "Creative direction",

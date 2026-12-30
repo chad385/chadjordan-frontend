@@ -6,10 +6,11 @@ export default function WhatThisShows({ project }: { project: Project }) {
       <div className="mx-auto max-w-[1440px]">
         <div className="flex flex-col gap-3 border-b border-[color:var(--hairline-light)] px-5 py-6 sm:flex-row sm:items-end sm:justify-between lg:px-8">
           <div>
-            <p className="label">What this shows /// Applies to</p>
-            <h2 className="display mt-3 text-[clamp(2rem,4vw,3.2rem)]">On a creative team</h2>
+            <p className="label">Putting it to use</p>
+            <h2 className="display mt-3 max-w-[24ch] text-[clamp(2rem,4vw,3.2rem)] [text-wrap:balance]">
+              How this could help a creative team
+            </h2>
           </div>
-          <p className="label max-w-[36ch] sm:text-right">{project.role}</p>
         </div>
         <ol className={`grid ${project.appliesTo.length === 3 ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
           {project.appliesTo.map((line, index) => (

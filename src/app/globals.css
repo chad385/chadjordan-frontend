@@ -28,6 +28,7 @@
   --color-steel-highlight: #657582;
   --color-steel-light: #8fa1b3;
   --color-steel-breaker: #4e5b68;
+  --color-accent: #c8f031;
   --font-sans: var(--font-sans);
   --font-heading: var(--font-heading);
   --font-mono: var(--font-mono);
@@ -47,6 +48,7 @@
   --steel-highlight: #657582;
   --steel-light: #8fa1b3;
   --steel-breaker: #4e5b68;
+  --accent: #c8f031;
   --steel-sheen: linear-gradient(90deg, #46525e 0%, #5d6975 35%, #657582 55%, #596673 78%, #46525e 100%);
   --hairline-light: rgba(11, 11, 12, 0.14);
   --hairline-dark: rgba(244, 243, 238, 0.14);
@@ -78,8 +80,14 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+.band-dark :focus-visible,
+.home-hero :focus-visible,
+.case-approach :focus-visible {
+  outline-color: var(--accent);
 }
 
 .skip-link {
@@ -108,7 +116,7 @@ a {
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--text-muted);
 }
@@ -124,8 +132,12 @@ a {
   text-underline-offset: 0.18em;
 }
 
-.site-link:hover {
+.site-link:hover,
+.site-link:focus-visible {
   color: var(--ink);
+  background-image: linear-gradient(transparent 62%, var(--accent) 62%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .site-link-on-dark {
@@ -134,8 +146,26 @@ a {
   text-underline-offset: 0.18em;
 }
 
-.site-link-on-dark:hover {
+.site-link-on-dark:hover,
+.site-link-on-dark:focus-visible {
+  color: var(--accent);
+}
+
+.mark-accent {
+  color: var(--ink);
+  background-image: linear-gradient(transparent 58%, var(--accent) 58%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0 0.06em;
+}
+
+.case-approach {
+  background: var(--ink);
   color: var(--offwhite);
+}
+
+.case-approach .label {
+  color: var(--accent);
 }
 
 .btn {
@@ -220,6 +250,37 @@ a {
 
 .home-hero-kicker {
   color: rgba(244, 243, 238, 0.8);
+}
+
+.home-hero-image {
+  position: absolute;
+  left: 78%;
+  top: 68%;
+  height: 150%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.home-hero-copy {
+  max-width: 16.5ch;
+}
+
+@media (min-width: 1024px) {
+  .home-hero-image {
+    left: 72%;
+    top: 44%;
+    height: 168%;
+    width: auto;
+    max-width: none;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+
+  .home-hero-copy {
+    max-width: 42ch;
+  }
 }
 
 .home-breaker {

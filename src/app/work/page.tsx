@@ -6,7 +6,7 @@ import { publicPageMetadata } from '@/lib/page-metadata';
 export const metadata = publicPageMetadata({
   title: 'Work',
   description:
-    'Five projects in creative direction, applied AI, and creative systems. Each case names the problem, the role, and how the work applies to a creative team.',
+    'Five projects by Chad Jordan, including two AI tools he built, a client branding project and two independent campaigns, with the story behind each one.',
   path: '/work',
 });
 
@@ -15,18 +15,19 @@ export default function WorkPage() {
     <main>
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto max-w-[1440px] px-5 py-12 lg:px-8 lg:py-16">
-          <p className="label">Work /// 01–05</p>
-          <h1 className="display mt-4 max-w-[14ch] text-[clamp(3.2rem,8vw,6.6rem)]">
-            What each
+          <p className="label">Five selected projects</p>
+          <h1 className="display mt-4 max-w-[16ch] text-[clamp(3.2rem,8vw,6.6rem)] [text-wrap:balance]">
+            The projects
             <br />
-            project
+            and the stories
             <br />
-            shows<span className="text-[color:var(--signal)]">.</span>
+            behind them<span className="text-[color:var(--signal)]">.</span>
           </h1>
-          <p className="mt-6 max-w-[54ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
-            Each case names the problem, the role, and the evidence. CSG PRO locks a world from a short brief. Clip
-            Factory takes 52 stills to a directed cut. Durindal is client brand, site, and film. NORDLYS and If I Could
-            are independent.
+          <p className="mt-6 max-w-[66ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
+            I made some of these projects for myself and one for a client. First are two AI tools I built: CSG PRO,
+            which creates consistent sets of images, and Clip Factory, which turns those images into films. After that
+            comes my work for Durindal, followed by two independent campaigns, one for an imaginary outdoor brand and
+            one about living alongside someone with migraine.
           </p>
         </div>
       </section>
@@ -45,7 +46,7 @@ export default function WorkPage() {
               <div>
                 <p className="label">{project.classification}</p>
                 <h2 className="display mt-3 text-[clamp(2.4rem,5vw,4.2rem)]">{project.title}</h2>
-                <p className="mt-4 max-w-[46ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)]">
+                <p className="mt-4 max-w-[62ch] text-[1.02rem] leading-relaxed text-[color:var(--text-muted)]">
                   {project.summary}
                 </p>
                 <p className="mt-4 font-[family-name:var(--font-mono)] text-[0.72rem] uppercase tracking-[0.12em] text-[color:var(--signal-dark)]">
@@ -71,14 +72,14 @@ export default function WorkPage() {
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto grid max-w-[1440px] lg:grid-cols-[1.2fr_0.8fr]">
           <div className="border-b border-[color:var(--hairline-light)] px-5 py-10 lg:border-b-0 lg:border-r lg:px-8 lg:py-12">
-            <p className="label">The record ///</p>
-            <p className="mt-4 max-w-[54ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
-              Two systems, one client brand, two independent studies. The work shows a director who can lock a world,
-              run a production path, and tell a healthcare story with restraint.
+            <p className="label">Keep reading</p>
+            <p className="mt-4 max-w-[62ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
+              These five projects are recent work. My About page covers the earlier part of my career, including the
+              years I spent designing packaging, magazines and advertising campaigns by hand.
             </p>
           </div>
           <div className="flex flex-col justify-end px-5 py-8 lg:px-8 lg:py-12">
-            <p className="label">Contact ///</p>
+            <p className="label">Get in touch</p>
             <ul className="mt-4 space-y-3 font-[family-name:var(--font-mono)] text-[0.78rem] uppercase tracking-[0.08em]">
               <li>
                 <Link className="site-link" href="/contact">

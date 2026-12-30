@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import CaseIntro from '@/components/work/CaseIntro';
+import CaseApproach from '@/components/work/CaseApproach';
 import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
@@ -17,7 +18,7 @@ const project = getProject('if-i-could')!;
 export const metadata = publicPageMetadata({
   title: 'IF I COULD',
   description:
-    'Independent, unbranded migraine-awareness concept. Healthcare storytelling from the observer’s perspective. Migraine. Seen from the other side.',
+    'If I Could is an independent, unbranded migraine-awareness concept told through the partner of someone living with migraine.',
   path: '/work/if-i-could',
   image: project.leadImage,
   imageAlt: project.leadAlt,
@@ -51,31 +52,32 @@ export default function IfICouldPage() {
         </p>
       </CaseIntro>
 
-      <WhatThisShows project={project} />
+      <CaseApproach project={project} />
 
-      <CaseSection kicker="The insight" title="Pain is experienced alone. Its weight is not.">
-        <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-          When someone you love is hurting, the hardest part is knowing you cannot carry it for them or make it
-          disappear. Created as an independent concept, labeled as uncommissioned work, the piece stays entirely on
-          the observer’s side of the room. My role was writer, art director, and creative director.
+      <CaseSection kicker="Where the idea came from" title="Pain is experienced alone. Its weight is not.">
+        <p className="max-w-[66ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+          When someone you love is in pain, one of the hardest things is knowing you can&apos;t feel it for them and
+          can&apos;t make it go away. I made this independent project, without a client, to help people understand that
+          experience, both for the person with migraine and for those who care for them.
         </p>
       </CaseSection>
 
-      <CaseSection kicker="The line" title="If I could take it away, I would." tone="dark">
-        <p className="max-w-[54ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.78)]">
-          Ordinary rooms, doorways, physical distance, and quiet gestures of care—no visual simulations of migraine, no
-          clinical imagery, and no melodrama. The person living with migraine keeps their dignity and agency.
+      <CaseSection kicker="The campaign line" title="If I could take it away, I would." tone="dark">
+        <p className="max-w-[62ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.78)]">
+          Everything happens in a normal home, in natural light. I chose not to show hospitals or dramatic scenes, and
+          I wanted the person with migraine to be treated with dignity throughout.
         </p>
       </CaseSection>
 
       <section className="border-b border-[color:var(--hairline-light)] px-5 py-14 md:py-16">
         <div className="mx-auto max-w-[1440px]">
-          <p className="label">Visual sequence</p>
-          <h2 className="display mt-3 max-w-[18ch] text-[clamp(2.2rem,5vw,4rem)]">
-            Eight frames from the observer’s side.
+          <p className="label">The images</p>
+          <h2 className="display mt-3 max-w-[24ch] text-[clamp(2.2rem,5vw,4rem)] [text-wrap:balance]">
+            A quiet day of caring for someone
           </h2>
-          <p className="mt-6 max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-            Native 16:9 stills leading to the charcoal end card. The 30–45-second observational film is in production.
+          <p className="mt-6 max-w-[66ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+            The seven photographs follow the partner through the house and lead to the closing line. The film is still
+            in progress.
           </p>
 
           <div className="mt-10 grid gap-5">
@@ -97,10 +99,10 @@ export default function IfICouldPage() {
         </div>
       </section>
 
-      <CaseSection kicker="System proof" title="From CSG PRO into Clip Factory.">
-        <p className="mb-10 max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-          CSG PRO held the concept, Visual DNA moodboard, and nine-shot storyboard. Clip Factory took the resulting still
-          library through direction and assembly.
+      <CaseSection kicker="Behind the scenes" title="From mood board to finished pictures">
+        <p className="mb-10 max-w-[66ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+          I used CSG PRO, my tool for creating consistent sets of images, to put together the mood board and a
+          nine-shot storyboard. Then I brought the images into Clip Factory, my film tool, to plan and edit the film.
         </p>
 
         <div className="grid gap-8">
@@ -129,16 +131,18 @@ export default function IfICouldPage() {
         </div>
       </CaseSection>
 
-      <CaseSection kicker="Relevance" title="Healthcare storytelling that stays on the observer’s side." tone="panel">
-        <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-          Eight frames. No clinical imagery. No simulation of the condition. The judgment call was to keep the person
-          living with migraine in their dignity and agency, and to tell the story from the other side of the room.
+      <CaseSection kicker="What I'd bring to healthcare work" title="Showing care without turning pain into a spectacle" tone="panel">
+        <p className="max-w-[66ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+          I&apos;ve spent more than ten years in healthcare advertising, and I think the most respectful way to tell a
+          story like this is often to show what anyone would recognize: a partner standing in a doorway, unsure whether
+          to come in. That&apos;s the kind of moment I look for when I work on health stories.
         </p>
       </CaseSection>
 
+      <WhatThisShows project={project} />
       <CasePager slug="if-i-could" />
       <RelatedWork slug="if-i-could" />
-      <CaseClose note="Independent healthcare-awareness concept, labeled as uncommissioned. Writer, art director, and creative director. The film is not shown on this page." />
+      <CaseClose note="If I were working with your team on a healthcare story, I'd start by asking whose experience we're showing and what that person would want us to respect. The tools can help us make the pictures, but that question comes first." />
     </main>
   );
 }

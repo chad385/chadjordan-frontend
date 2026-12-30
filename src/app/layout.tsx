@@ -30,7 +30,7 @@ const mono = IBM_Plex_Mono({
 });
 
 const SITE = configuredSiteUrl();
-const TITLE = `${SITE_NAME} — Creative director. Applied AI and creative systems.`;
+const TITLE = `${SITE_NAME} — Creative director. Applied AI. Classic craft.`;
 const OG_IMAGE = absoluteUrl('/media/nordlys/nordlys-03-hero-landscape-fog.webp', SITE);
 
 export const metadata: Metadata = {

@@ -1,4 +1,5 @@
 import CaseIntro from '@/components/work/CaseIntro';
+import CaseApproach from '@/components/work/CaseApproach';
 import CasePager from '@/components/work/CasePager';
 import CaseSection from '@/components/work/CaseSection';
 import RelatedWork from '@/components/work/RelatedWork';
@@ -17,7 +18,7 @@ const project = getProject('csg-pro')!;
 export const metadata = publicPageMetadata({
   title: 'CSG PRO',
   description:
-    'CSG PRO: an applied AI creative system. Creator, product designer, and creative director. Holds a set of images together as one coherent world.',
+    'CSG PRO is an independent tool by Chad Jordan that turns a short brief into a set of AI-generated images that look like they came from the same photo shoot.',
   path: '/work/csg-pro',
   image: project.leadImage,
   imageAlt: project.leadAlt,
@@ -44,31 +45,31 @@ export default function CsgProPage() {
         }
       />
 
-      <WhatThisShows project={project} />
+      <CaseApproach project={project} />
 
-      <CaseSection kicker="The challenge" title="A set of images has to hold together as one campaign.">
-        <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+      <CaseSection kicker="The challenge" title="Every picture should look like it came from the same shoot">
+        <div className="max-w-[66ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           <p>
-            Generative tools can make almost any image. Without a method, the subject, the world, and the reason a
-            frame exists drift from shot to shot.
+            AI can make a remarkable single image, but a campaign usually needs many images that belong together. If
+            you generate them one at a time, the person, the setting and even the point of the picture can change
+            along the way.
           </p>
           <p>
-            CSG PRO is the system I built to keep intention, consistency, and human judgment in the process. Seven
-            layers. A working interface. Output that stays in one world. My role was creator, product designer, and
-            creative director.
+            I created CSG PRO so that the art director&apos;s plan carries through the whole set. I designed the
+            product and its interface, and I directed the images shown here.
           </p>
         </div>
       </CaseSection>
 
-      <CaseSection kicker="The system" title="Seven layers. One coherent world." tone="dark">
+      <CaseSection kicker="The seven decisions" title="Seven decisions before the first picture" tone="dark">
         <LayerSchematic />
       </CaseSection>
 
-      <CaseSection kicker="Proof" title="Short brief. Consistent frames.">
+      <CaseSection kicker="Three examples" title="Small starting points, full campaigns">
         <InputOutputProof />
       </CaseSection>
 
-      <CaseSection kicker="Formats" title="From a single shot to a reusable world." tone="panel">
+      <CaseSection kicker="What you can make" title="From one picture to a whole product launch" tone="panel">
         <ul className="grid gap-px bg-[color:var(--hairline-light)] sm:grid-cols-2 lg:grid-cols-3">
           {CSG_FORMATS.map((format) => (
             <li key={format.code} className="bg-[color:var(--panel)] p-5">
@@ -79,10 +80,10 @@ export default function CsgProPage() {
         </ul>
       </CaseSection>
 
-      <CaseSection kicker="Inside the interface" title="The product, shown as it is used.">
-        <p className="mb-8 max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-          The screens below are the working product. They support the output above: a brief, a locked world, and a
-          sequence that stays consistent.
+      <CaseSection kicker="Inside the interface" title="A look inside the tool">
+        <p className="mb-8 max-w-[66ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+          These screens are from the working version of CSG PRO. They show where I write the brief, plan the sequence
+          and adjust the photographic style.
         </p>
         <div className="grid gap-8 lg:grid-cols-2">
           <UiFrame src={CSG_PANELS[0].src} alt={CSG_PANELS[0].alt} caption={CSG_PANELS[0].caption} />
@@ -105,25 +106,27 @@ export default function CsgProPage() {
         </div>
       </CaseSection>
 
-      <CaseSection kicker="Limits and relevance" title="The system structures direction. Judgment still decides.">
-        <div className="max-w-[62ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
+      <CaseSection kicker="Where people still decide" title="The tool follows the plan, and I make the final call">
+        <div className="max-w-[66ch] space-y-4 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
           <p>
-            CSG PRO makes the decisions that hold a set together explicit: scene, character, style, shot, camera, and
-            render. Art direction still decides what is worth making.
+            CSG PRO records the decisions about the scene, the person, the style and the camera. Choosing which ideas
+            are worth pursuing, and which images are good enough to use, is still up to the art director.
           </p>
           <p>
-            Proprietary system instructions stay unpublished. What is shown here is the working interface, the seven-layer
-            format, and the professional use of the method.
+            I keep the internal instructions behind CSG PRO private. Here I&apos;m showing the interface and the kinds
+            of work it helps me make.
           </p>
           <p>
-            Lock the world, then produce. NORDLYS, If I Could, and Clip Factory depend on that same discipline.
+            I used the same approach for NORDLYS and If I Could: settle the look of the campaign first, then make the
+            individual images and films.
           </p>
         </div>
       </CaseSection>
 
+      <WhatThisShows project={project} />
       <CasePager slug="csg-pro" />
       <RelatedWork slug="csg-pro" />
-      <CaseClose note="Two reference images and five words produced a locked coastal watch sequence. That is the system a creative team can brief, operate, and review: seven layers, a working interface, and frames that stay in one world." />
+      <CaseClose note="If your team is starting to use AI for images, this is how I'd help you begin. We'd agree on what the campaign should look like, put those decisions somewhere everyone can see them, and then use that shared brief to make and review the work." />
     </main>
   );
 }
