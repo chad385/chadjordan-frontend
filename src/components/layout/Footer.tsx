@@ -17,7 +17,7 @@ export default function Footer() {
             <div className="border-b border-[color:var(--hairline-dark)] px-5 py-12 lg:border-b-0 lg:border-r lg:px-8 lg:py-16">
               <p className="label">Contact</p>
               <h2 className="display mt-4 text-[clamp(3.2rem,8vw,6.4rem)]">
-                Let&apos;s talk<span className="text-[color:var(--lantern)]">.</span>
+                Let&apos;s talk<span className="text-[color:var(--accent)]">.</span>
               </h2>
               <p className="mt-5 max-w-[46ch] text-[1.05rem] leading-relaxed text-[color:rgba(244,243,238,0.78)]">
                 You can reach me by email or on LinkedIn.

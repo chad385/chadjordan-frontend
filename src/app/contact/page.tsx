@@ -18,7 +18,7 @@ export default function ContactPage() {
             <h1 className="display mt-4 text-[clamp(3.2rem,8vw,6.6rem)]">
               I&apos;d love to
               <br />
-              hear from you<span className="text-[color:var(--lantern)]">.</span>
+              hear from you<span className="text-[color:var(--accent)]">.</span>
             </h1>
             <p className="mt-6 max-w-[62ch] text-[1.08rem] leading-relaxed text-[color:rgba(244,243,238,0.78)]">
               If something on this site caught your eye, or you&apos;d like to talk about design, creative direction or

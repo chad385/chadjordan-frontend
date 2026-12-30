@@ -33,7 +33,7 @@ export default function HomePage() {
           <h1 className="display mt-5 max-w-none text-[clamp(2.6rem,11vw,4.2rem)] lg:text-[clamp(4.5rem,7.6vw,7.2rem)]">
             <span className="block lg:whitespace-nowrap">Creative direction.</span>
             <span className="block lg:whitespace-nowrap">Applied AI.</span>
-            <span className="block text-[color:var(--lantern)] lg:whitespace-nowrap">
+            <span className="block text-[color:var(--accent)] lg:whitespace-nowrap">
               Classic craft<span>.</span>
             </span>
           </h1>
@@ -77,11 +77,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-[color:var(--hairline-light)] bg-[color:var(--lantern-surface)]">
+      <section className="border-b border-[color:var(--hairline-light)] bg-[color:var(--offwhite)]">
         <div className="mx-auto max-w-[1440px] px-5 py-12 lg:px-8 lg:py-16">
-          <p className="label text-[color:var(--lantern-dark)]">Hello</p>
+          <p className="label"><span className="mark-accent">Hello</span></p>
           <h2 className="display mt-3 max-w-[18ch] text-[clamp(2.2rem,5vw,4rem)] [text-wrap:balance]">
-            Carpets, grocery ads, guitars and sandwiches.
+            Carpets, grocery ads, guitars and sandwiches<span className="mark-accent">.</span>
           </h2>
           <p className="mt-6 max-w-[62ch] text-[1.08rem] leading-relaxed text-[color:var(--ink)]">
             I&apos;m Chad, and over the past twenty-plus years my work has taken me from advertising agencies to
@@ -108,7 +108,7 @@ export default function HomePage() {
               <h2 className="display mt-2 max-w-[16ch] text-[clamp(2.4rem,5vw,4rem)] [text-wrap:balance]">
                 I built my own
                 <br />
-                creative tools<span className="text-[color:var(--lantern-dark)]">.</span>
+                creative tools<span className="mark-accent">.</span>
               </h2>
             </div>
             <p className="label hidden sm:block">For still images and for film</p>
@@ -258,7 +258,7 @@ export default function HomePage() {
               <br />
               newfangled
               <br />
-              tools<span className="text-[color:var(--lantern)]">.</span>
+              tools<span className="text-[color:var(--accent)]">.</span>
             </h2>
           </div>
           <ol>
