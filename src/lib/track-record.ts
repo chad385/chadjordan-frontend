@@ -9,7 +9,7 @@ export const TRACK_RECORD = [
   {
     n: '02',
     title: 'Peace Love Pickles',
-    body: 'I co-founded this sandwich business, formerly called Elsie’s, and was its brand creative director from 2018 to 2023. The brand work helped bring a feature on Good Morning America and the most-viewed food video in Thrillist history, with 26 million views.',
+    body: 'My wife and I co-founded this sandwich business, formerly called Elsie’s, and I was its brand creative director from 2018 to 2023. The brand work helped bring a feature on Good Morning America and the most-viewed food video in Thrillist history, with 26 million views.',
   },
   {
     n: '03',
