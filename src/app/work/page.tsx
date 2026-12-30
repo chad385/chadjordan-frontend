@@ -21,7 +21,7 @@ export default function WorkPage() {
             <br />
             and the stories
             <br />
-            behind them<span className="mark-accent">.</span>
+            behind them<span className="text-[color:var(--signal)]">.</span>
           </h1>
           <p className="mt-6 max-w-[66ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
             I made some of these projects for myself and one for a client. First are two AI tools I built: CSG PRO,

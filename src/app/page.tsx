@@ -81,7 +81,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1440px] px-5 py-12 lg:px-8 lg:py-16">
           <p className="label"><span className="mark-accent">Hello</span></p>
           <h2 className="display mt-3 max-w-[18ch] text-[clamp(2.2rem,5vw,4rem)] [text-wrap:balance]">
-            Carpets, grocery ads, guitars and sandwiches<span className="mark-accent">.</span>
+            Carpets, grocery ads, guitars and sandwiches<span className="text-[color:var(--signal)]">.</span>
           </h2>
           <p className="mt-6 max-w-[62ch] text-[1.08rem] leading-relaxed text-[color:var(--ink)]">
             I&apos;m Chad, and over the past twenty-plus years my work has taken me from advertising agencies to
@@ -108,7 +108,7 @@ export default function HomePage() {
               <h2 className="display mt-2 max-w-[16ch] text-[clamp(2.4rem,5vw,4rem)] [text-wrap:balance]">
                 I built my own
                 <br />
-                creative tools<span className="mark-accent">.</span>
+                creative tools<span className="text-[color:var(--signal)]">.</span>
               </h2>
             </div>
             <p className="label hidden sm:block">For still images and for film</p>

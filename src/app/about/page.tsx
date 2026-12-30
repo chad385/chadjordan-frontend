@@ -48,7 +48,7 @@ export default function AboutPage() {
               <br />
               designer.
               <br />
-              Applied AI<span className="mark-accent">.</span>
+              Applied AI<span className="text-[color:var(--signal)]">.</span>
             </h1>
             <div className="mt-10 max-w-[62ch] space-y-5 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
               {BIO.map((paragraph) => (

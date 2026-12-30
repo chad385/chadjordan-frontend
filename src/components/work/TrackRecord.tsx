@@ -30,7 +30,7 @@ export default function TrackRecord({
       <div>
         <p className="label">Some of the places I&apos;ve worked</p>
         <h2 className="display mt-3 text-[clamp(2rem,4vw,3.2rem)]">
-          Track record<span className="mark-accent">.</span>
+          Track record<span className="text-[color:var(--signal)]">.</span>
         </h2>
         {list}
       </div>
@@ -43,7 +43,7 @@ export default function TrackRecord({
         <div className="border-b border-[color:var(--hairline-light)] px-5 py-6 lg:px-8">
           <p className="label">Some of the places I&apos;ve worked</p>
           <h2 className="display mt-3 text-[clamp(2.2rem,5vw,3.6rem)]">
-            Track record<span className="mark-accent">.</span>
+            Track record<span className="text-[color:var(--signal)]">.</span>
           </h2>
         </div>
         {list}
