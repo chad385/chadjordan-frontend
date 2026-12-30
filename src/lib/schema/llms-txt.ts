@@ -20,7 +20,7 @@ import {
 } from "@/lib/site";
 
 const ABOUT_BIO =
-  "Chad Jordan is a creative director and hands-on designer with more than twenty years of experience. He has worked in branding, advertising, retail and music, in Washington, DC, Fort Lauderdale, New York, Phoenix, California, Miami and Chicago, and has spent more than a decade in healthcare advertising. He designs identity, typography, editorial layouts and packaging by hand in Adobe Creative Suite. He co-founded Peace Love Pickles, a sandwich business in New Jersey, and built CSG PRO, a tool for creating consistent sets of AI images, and Clip Factory, a tool for turning still images into films. He holds dual U.S. and Croatian citizenship.";
+  "Chad Jordan is a creative director and hands-on designer with more than twenty years of experience. He has worked in branding, advertising, retail and music, in Washington, DC, Fort Lauderdale, New York, Phoenix, California, Miami and Chicago, and has spent more than a decade in healthcare advertising. He designs identity, typography, editorial layouts and packaging by hand in Adobe Creative Suite. He and his wife co-founded Peace Love Pickles, a sandwich business in New Jersey, and built CSG PRO, a tool for creating consistent sets of AI images, and Clip Factory, a tool for turning still images into films. He holds dual U.S. and Croatian citizenship.";
 
 const CONFIDENTIALITY =
   "Much of Chad Jordan's healthcare advertising work is confidential and cannot be shown publicly. His independent projects show how he works today and were not commissioned by clients.";

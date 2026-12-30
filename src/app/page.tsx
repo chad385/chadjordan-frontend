@@ -86,7 +86,7 @@ export default function HomePage() {
           <p className="mt-6 max-w-[62ch] text-[1.08rem] leading-relaxed text-[color:var(--ink)]">
             I&apos;m Chad, and over the past twenty-plus years my work has taken me from advertising agencies to
             in-house teams and a business of my own. I&apos;ve made images and ads for handmade carpets in New York, a
-            grocery chain in Phoenix, a music store in California and a sandwich shop I co-founded in New Jersey, and
+            grocery chain in Phoenix, a music store in California and a sandwich shop I co-founded with my wife in New Jersey, and
             I&apos;ve spent more than a decade in healthcare advertising. I still love doing the traditional design
             myself, and these days I also build AI tools that help me and other creative people work with the same care.
           </p>
