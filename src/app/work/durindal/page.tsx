@@ -8,6 +8,7 @@ import CaseClose from '@/components/work/CaseClose';
 import FilmStage from '@/components/media/FilmStage';
 import NativeStill from '@/components/media/NativeStill';
 import UiFrame from '@/components/media/UiFrame';
+import DurindalStoryboard from '@/components/work/DurindalStoryboard';
 import { DURINDAL_QUOTES, DURINDAL_STILLS, MOSAIC_FILM, getProject } from '@/lib/work';
 import { publicPageMetadata } from '@/lib/page-metadata';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -62,8 +63,8 @@ export default function DurindalPage() {
             backing before the wire, not after.
           </p>
           <p>
-            My role was writer, strategist, and creative director across the Durindal brand and site, and across the
-            32-second MOSAIC film.
+            My role was writer, strategist, and creative director across the Durindal brand and site, the 32-second
+            MOSAIC film, and the 90-second MOSAIC manifesto, shown below as a storyboard.
           </p>
         </div>
       </CaseSection>
@@ -87,10 +88,12 @@ export default function DurindalPage() {
             <Link href="/work/clip-factory" className="site-link-on-dark">
               Clip Factory
             </Link>
-            .
+            . The 90-second manifesto is boarded below.
           </p>
         </div>
       </section>
+
+      <DurindalStoryboard />
 
       <CaseSection kicker="Website" title="Desktop and mobile, as the live site presents itself.">
         <div className="grid min-w-0 gap-8 lg:grid-cols-[1.4fr_0.6fr] lg:items-start">
@@ -150,14 +153,14 @@ export default function DurindalPage() {
 
       <CaseSection kicker="Relevance" title="Strategy, site, and film as one experience." tone="panel">
         <p className="max-w-[62ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-          Durindal is the client brand case. Brand, website, and the 32-second MOSAIC film carry one argument. The live
-          site is at durindal.com. The founders’ words are on this page.
+          Durindal is the client brand case. Brand, website, the 32-second MOSAIC film, and the manifesto board carry
+          one argument. The live site is at durindal.com. The founders’ words are on this page.
         </p>
       </CaseSection>
 
       <CasePager slug="durindal" />
       <RelatedWork slug="durindal" />
-      <CaseClose note="Client work: writing, strategy, and creative direction across the brand, the site, and MOSAIC. A complex proposition held as one firm." />
+      <CaseClose note="Client work: writing, strategy, and creative direction across the brand, the site, MOSAIC, and the manifesto board. A complex proposition held as one firm." />
     </main>
   );
 }
