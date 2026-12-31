@@ -18,8 +18,9 @@ import { creativeWorkJsonLd } from '@/lib/schema/json-ld';
 const project = getProject('savile-row-trash-can')!;
 
 const SCOPE = [
-  'Concept and art direction',
-  'Color, material and finish',
+  'Choosing the car',
+  'Adapting the palette and panel layout',
+  'The expedition take',
   'Naming',
   'AI-assisted visualization',
   'Motion',
@@ -28,7 +29,7 @@ const SCOPE = [
 export const metadata = publicPageMetadata({
   title: 'The Savile Row Trash Can',
   description:
-    'A self-initiated design experiment: an Alabama-built Mercedes ML350, tailored like a Savile Row suit.',
+    'A tribute to Paul Smith: an Alabama-built Mercedes ML350, tailored like a Savile Row suit.',
   path: '/work/savile-row-trash-can',
   image: project.leadImage,
   imageAlt: project.leadAlt,
@@ -45,7 +46,7 @@ export default function SavileRowTrashCanPage() {
             ← Work
           </Link>
           <p className="index-num mt-8 text-[clamp(4.5rem,12vw,8.5rem)]">{project.index}</p>
-          <p className="label mt-4">Independent creative experiment</p>
+          <p className="label mt-4">Independent creative experiment · A tribute to Paul Smith</p>
           <h1 className="display mt-4 max-w-[14ch] text-[clamp(3.2rem,8vw,6.6rem)] [text-wrap:balance]">
             The Savile Row Trash Can
           </h1>
@@ -83,8 +84,10 @@ export default function SavileRowTrashCanPage() {
           <div className="max-w-[42ch] space-y-5 text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
             <p>
               The Mercedes-Benz W163 was built in Alabama, which is how it came to be called the Alabama Trash Can.
-              Paul Smith once gave a Land Rover Defender a coat of many colors. This asks what would happen if the
-              ML350 got the same treatment.
+            </p>
+            <p>
+              The idea isn&apos;t mine. Paul Smith once gave a Land Rover Defender a coat of many colors, a panel at a
+              time. This is a tribute: the same treatment, applied to the least likely car I could think of.
             </p>
             <p>The car hasn&apos;t been built. I haven&apos;t even seen the donor car in person. That hasn&apos;t stopped me.</p>
           </div>
@@ -129,7 +132,8 @@ export default function SavileRowTrashCanPage() {
         </div>
 
         <p className="mt-10 max-w-[48ch] text-[1.05rem] leading-relaxed text-[color:var(--text-muted)]">
-          Panel by panel, like cloth: navy, steel blue, sage, dusty rose, and one yellow pinstripe.
+          Following Paul Smith&apos;s lead, panel by panel, like cloth: navy, steel blue, sage, dusty rose, and one
+          yellow pinstripe.
         </p>
       </CaseSection>
 
@@ -182,8 +186,9 @@ export default function SavileRowTrashCanPage() {
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto max-w-[1440px] px-5 py-8 lg:px-8">
           <p className="max-w-[72ch] font-[family-name:var(--font-mono)] text-[0.72rem] leading-relaxed tracking-[0.04em] text-[color:var(--text-muted)]">
-            Self-initiated creative experiment by Chad Jordan. AI-assisted visualization. Inspired by Paul Smith. An
-            unofficial design concept, not affiliated with or commissioned by Paul Smith or Mercedes-Benz.
+            A tribute to Paul Smith&apos;s color-blocked Land Rover Defender, by Chad Jordan. AI-assisted visualization.
+            An unofficial design concept, not affiliated with or commissioned by Paul Smith, Land Rover or
+            Mercedes-Benz.
           </p>
         </div>
       </section>

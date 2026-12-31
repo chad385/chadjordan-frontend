@@ -6,7 +6,7 @@ import { publicPageMetadata } from '@/lib/page-metadata';
 export const metadata = publicPageMetadata({
   title: 'Work',
   description:
-    'Six projects by Chad Jordan, including two AI tools he built, a client branding project, two independent campaigns, and a self-initiated design experiment, with the story behind each one.',
+    'Six projects by Chad Jordan, including two AI tools he built, a client branding project, two independent campaigns, and a tribute to Paul Smith, with the story behind each one.',
   path: '/work',
 });
 
@@ -27,7 +27,7 @@ export default function WorkPage() {
             I made some of these projects for myself and one for a client. First are two AI tools I built: CSG PRO,
             which creates consistent sets of images, and Clip Factory, which turns those images into films. After that
             comes my work for Durindal, followed by two independent campaigns, one for an imaginary outdoor brand and
-            one about living alongside someone with migraine, and a self-initiated experiment that treats an old
+            one about living alongside someone with migraine, and a tribute to Paul Smith that treats an old
             Mercedes like a Savile Row suit.
           </p>
         </div>

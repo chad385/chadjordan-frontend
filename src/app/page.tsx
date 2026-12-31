@@ -253,7 +253,7 @@ export default function HomePage() {
                 <p className="font-[family-name:var(--font-mono)] text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">06 / The Savile Row Trash Can</p>
                 <h3 className="display mt-2 text-[clamp(1.7rem,2.4vw,2.2rem)]">Born in Alabama. Tailored in London.</h3>
                 <p className="mt-3 max-w-[36ch] text-[0.95rem] leading-relaxed text-[color:rgba(244,243,238,0.82)]">
-                  A self-initiated experiment: an Alabama-built ML350, tailored like a Savile Row suit.
+                  A tribute to Paul Smith: an Alabama-built ML350, tailored like a Savile Row suit.
                 </p>
               </div>
             </Link>

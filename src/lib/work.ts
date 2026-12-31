@@ -174,17 +174,18 @@ export const PROJECTS: Project[] = [
     index: '06',
     title: 'The Savile Row Trash Can',
     kicker: 'Supporting',
-    classification: 'Independent creative experiment',
+    classification: 'Independent creative experiment · A tribute to Paul Smith',
     summary:
-      'A self-initiated design experiment: an Alabama-built Mercedes ML350, tailored like a Savile Row suit. The car has not been built. All imagery is AI-assisted visualization.',
+      'A tribute to Paul Smith: an Alabama-built Mercedes ML350, tailored like a Savile Row suit. The car has not been built. All imagery is AI-assisted visualization.',
     approach:
-      'It started as an offhand observation: the ML350 was built in Alabama, and Paul Smith once gave a Land Rover a coat of many colors. I worked out the palette and the panel layout the way a tailor would, then used AI image and motion tools to see the car in a studio, on a street, and in the wild.',
-    role: 'Concept, art direction, and visualization',
-    scope: 'Concept and art direction; color, material and finish; naming; AI-assisted visualization; motion',
+      "Paul Smith's color-blocked Land Rover Defender is the idea. I chose the car: an Alabama-built ML350, the least likely candidate I could think of. I adapted his palette and panel layout to the W163's lines, took the suit into an expedition version, and used AI image and motion tools to see it in a studio, on a street, and in the wild.",
+    role: 'Art direction, adaptation, and visualization',
+    scope:
+      'Choosing the car; adapting the palette and panel layout; the expedition take; naming; AI-assisted visualization; motion',
     appliesTo: [
-      'This is a self-initiated experiment. The car has not been built.',
-      'The work covers concept, naming, color, panel layout, and AI-assisted visualization.',
-      'It is an unofficial design concept, not affiliated with Paul Smith or Mercedes-Benz.',
+      "This is a tribute to Paul Smith's color-blocked Land Rover Defender. The car has not been built.",
+      'The work covers choosing the car, adapting the palette and panel layout to the W163, the expedition take, naming, and AI-assisted visualization.',
+      'It is an unofficial design concept, not affiliated with Paul Smith, Land Rover or Mercedes-Benz.',
     ],
     cardImage: '/media/savile-row/hero-studio.webp',
     cardAlt: 'Color-blocked Mercedes ML350 in a studio, front three-quarter view',
