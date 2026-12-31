@@ -6,7 +6,7 @@ import { publicPageMetadata } from '@/lib/page-metadata';
 export const metadata = publicPageMetadata({
   title: 'Work',
   description:
-    'Five projects by Chad Jordan, including two AI tools he built, a client branding project and two independent campaigns, with the story behind each one.',
+    'Six projects by Chad Jordan, including two AI tools he built, a client branding project, two independent campaigns, and a tribute to Paul Smith, with the story behind each one.',
   path: '/work',
 });
 
@@ -15,7 +15,7 @@ export default function WorkPage() {
     <main>
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto max-w-[1440px] px-5 py-12 lg:px-8 lg:py-16">
-          <p className="label">Five selected projects</p>
+          <p className="label">Six selected projects</p>
           <h1 className="display mt-4 max-w-[16ch] text-[clamp(3.2rem,8vw,6.6rem)] [text-wrap:balance]">
             The projects
             <br />
@@ -27,7 +27,8 @@ export default function WorkPage() {
             I made some of these projects for myself and one for a client. First are two AI tools I built: CSG PRO,
             which creates consistent sets of images, and Clip Factory, which turns those images into films. After that
             comes my work for Durindal, followed by two independent campaigns, one for an imaginary outdoor brand and
-            one about living alongside someone with migraine.
+            one about living alongside someone with migraine, and a tribute to Paul Smith that treats an old
+            Mercedes like a Savile Row suit.
           </p>
         </div>
       </section>
@@ -74,7 +75,7 @@ export default function WorkPage() {
           <div className="border-b border-[color:var(--hairline-light)] px-5 py-10 lg:border-b-0 lg:border-r lg:px-8 lg:py-12">
             <p className="label">Keep reading</p>
             <p className="mt-4 max-w-[62ch] text-[1.08rem] leading-relaxed text-[color:var(--text-muted)]">
-              These five projects are recent work. My About page covers the earlier part of my career, including the
+              These six projects are recent work. My About page covers the earlier part of my career, including the
               years I spent designing packaging, magazines and advertising campaigns by hand.
             </p>
           </div>

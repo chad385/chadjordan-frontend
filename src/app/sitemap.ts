@@ -5,7 +5,7 @@ import { RESUME_PDF_HREF } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = configuredSiteUrl();
-  const lastModified = new Date("2026-12-29");
+  const lastModified = new Date("2026-12-31");
 
   const pages: MetadataRoute.Sitemap = [
     { url: site, lastModified, changeFrequency: "monthly", priority: 1 },

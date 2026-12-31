@@ -1,6 +1,13 @@
+import type { ReactNode } from 'react';
 import type { Project } from '@/lib/work';
 
-export default function CaseApproach({ project }: { project: Project }) {
+export default function CaseApproach({
+  project,
+  children,
+}: {
+  project: Project;
+  children?: ReactNode;
+}) {
   return (
     <section className="case-approach border-b border-[color:var(--hairline-dark)]">
       <div className="mx-auto max-w-[1440px] px-5 py-12 lg:px-8 lg:py-16">
@@ -9,7 +16,7 @@ export default function CaseApproach({ project }: { project: Project }) {
           How I approached it
         </h2>
         <p className="mt-8 max-w-[66ch] text-[1.28rem] leading-relaxed text-[color:rgba(244,243,238,0.9)]">
-          {project.approach}
+          {children ?? project.approach}
         </p>
       </div>
     </section>
