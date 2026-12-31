@@ -71,6 +71,8 @@ export default function SavileRowTrashCanPage() {
           label={SAVILE_ROW_FILM.label}
           width={1920}
           height={1080}
+          durationLabel={SAVILE_ROW_FILM.durationLabel}
+          caption="Film · 7 seconds · from the 1950s to the ML350"
         />
       </section>
 
