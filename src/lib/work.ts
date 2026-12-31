@@ -178,7 +178,7 @@ export const PROJECTS: Project[] = [
     summary:
       'A tribute to Paul Smith: an Alabama-built Mercedes ML350, tailored like a Savile Row suit. The car has not been built. All imagery is AI-assisted visualization.',
     approach:
-      "Paul Smith's color-blocked Land Rover Defender is the idea. I chose the car: an Alabama-built ML350, the least likely candidate I could think of. I adapted his palette and panel layout to the W163's lines, took the suit into an expedition version, and used AI image and motion tools to see it in a studio, on a street, and in the wild.",
+      "It all comes from Paul Smith's color-blocked Defender. I chose the car, an Alabama-built ML350, then adapted his palette and panel layout to the W163's lines, took the suit into an expedition version, and used AI image and motion tools to see it in a studio, on a street, and in the wild.",
     role: 'Art direction, adaptation, and visualization',
     scope:
       'Choosing the car; adapting the palette and panel layout; the expedition take; naming; AI-assisted visualization; motion',

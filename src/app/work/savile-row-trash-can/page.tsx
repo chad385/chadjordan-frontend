@@ -183,7 +183,20 @@ export default function SavileRowTrashCanPage() {
         </div>
       </section>
 
-      <CaseApproach project={project} />
+      <CaseApproach project={project}>
+        It all comes from{' '}
+        <a
+          className="site-link-on-dark"
+          href={PAUL_SMITH_DEFENDER_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Paul Smith&apos;s color-blocked Defender
+        </a>
+        . I chose the car, an Alabama-built ML350, then adapted his palette and panel layout to the W163&apos;s
+        lines, took the suit into an expedition version, and used AI image and motion tools to see it in a studio,
+        on a street, and in the wild.
+      </CaseApproach>
 
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto max-w-[1440px] px-5 py-16 lg:px-8 lg:py-24">
