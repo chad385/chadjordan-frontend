@@ -10,11 +10,11 @@ export default function RelatedWork({ slug }: { slug: ProjectSlug }) {
         <div className="border-b border-[color:var(--hairline-light)] px-5 py-6">
           <p className="label">More projects</p>
         </div>
-        <ul className="grid md:grid-cols-2 xl:grid-cols-4">
+        <ul className="grid md:grid-cols-2 xl:grid-cols-5">
           {related.map((project) => (
             <li
               key={project.slug}
-              className="border-b border-[color:var(--hairline-light)] md:border-r md:[&:nth-child(2n)]:border-r-0 xl:border-b-0 xl:[&:nth-child(2n)]:border-r xl:last:border-r-0"
+              className="border-b border-[color:var(--hairline-light)] md:border-r md:[&:nth-child(2n)]:border-r-0 xl:border-b-0 xl:border-r xl:last:border-r-0"
             >
               <Link href={project.href} className="group block">
                 <div className="aspect-[4/5] overflow-hidden bg-[color:var(--ink)]">

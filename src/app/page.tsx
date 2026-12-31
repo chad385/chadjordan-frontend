@@ -16,6 +16,7 @@ export default function HomePage() {
   const durindal = PROJECTS[2];
   const nordlys = PROJECTS[3];
   const ifICould = PROJECTS[4];
+  const savileRow = PROJECTS[5];
 
   return (
     <main>
@@ -55,12 +56,12 @@ export default function HomePage() {
       </section>
 
       <section className="home-breaker border-b border-[color:var(--ink)]">
-        <div className="mx-auto grid max-w-[1440px] sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mx-auto grid max-w-[1440px] sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project) => (
             <Link
               key={project.slug}
               href={project.href}
-              className="home-breaker-cell group border-b px-5 py-6 hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)] sm:border-r sm:[&:nth-child(2n)]:border-r-0 sm:last:col-span-2 sm:last:border-r-0 lg:col-span-1 lg:border-b-0 lg:border-r lg:last:col-span-1 lg:last:border-r-0"
+              className="home-breaker-cell group border-b px-5 py-6 hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)] sm:border-r sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0"
             >
               <p className="index-num text-[2.2rem]">{project.index}</p>
               <p className="mt-4 font-[family-name:var(--font-heading)] text-[1.45rem] font-bold uppercase leading-none lg:text-[1.35rem] xl:text-[1.55rem]">
@@ -204,15 +205,15 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1440px]">
           <div className="flex items-end justify-between border-b border-[color:var(--hairline-light)] px-5 py-6 lg:px-8">
             <div>
-              <p className="label">Selected work — 03 to 05</p>
+              <p className="label">Selected work — 03 to 06</p>
               <h2 className="display mt-2 max-w-[18ch] text-[clamp(2.2rem,5vw,3.6rem)] [text-wrap:balance]">
-                Three campaigns, each with its own story
+                Four campaigns, each with its own story
               </h2>
             </div>
             <p className="label hidden max-w-[36ch] text-right sm:block">Work for a client, and projects I started myself</p>
           </div>
-          <div className="grid lg:grid-cols-3">
-            <Link href={durindal.href} className="group relative min-h-[460px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
+          <div className="grid lg:grid-cols-2">
+            <Link href={durindal.href} className="group relative min-h-[460px] border-b border-[color:var(--hairline-light)] lg:border-r">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={durindal.cardImage} alt={durindal.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
@@ -223,7 +224,7 @@ export default function HomePage() {
                 </p>
               </div>
             </Link>
-            <Link href={nordlys.href} className="group relative min-h-[460px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
+            <Link href={nordlys.href} className="group relative min-h-[460px] border-b border-[color:var(--hairline-light)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={nordlys.cardImage} alt={nordlys.cardAlt} className="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
@@ -234,7 +235,7 @@ export default function HomePage() {
                 </p>
               </div>
             </Link>
-            <Link href={ifICould.href} className="group relative min-h-[460px]">
+            <Link href={ifICould.href} className="group relative min-h-[460px] border-b border-[color:var(--hairline-light)] lg:border-b-0 lg:border-r">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={ifICould.cardImage} alt={ifICould.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
@@ -242,6 +243,17 @@ export default function HomePage() {
                 <h3 className="display mt-2 text-[clamp(1.7rem,2.4vw,2.2rem)]">Migraine, seen by the person who loves them</h3>
                 <p className="mt-3 max-w-[36ch] text-[0.95rem] leading-relaxed text-[color:rgba(244,243,238,0.82)]">
                   An independent migraine-awareness concept told through the partner of someone living with migraine.
+                </p>
+              </div>
+            </Link>
+            <Link href={savileRow.href} className="group relative min-h-[460px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={savileRow.cardImage} alt={savileRow.cardAlt} className="absolute inset-0 h-full w-full object-cover" />
+              <div className="absolute inset-x-0 bottom-0 bg-[color:var(--ink)]/82 px-5 py-5 text-[color:var(--offwhite)]">
+                <p className="font-[family-name:var(--font-mono)] text-[0.72rem] font-medium uppercase tracking-[0.14em] text-[color:var(--signal-light)]">06 / The Savile Row Trash Can</p>
+                <h3 className="display mt-2 text-[clamp(1.7rem,2.4vw,2.2rem)]">Born in Alabama. Tailored in London.</h3>
+                <p className="mt-3 max-w-[36ch] text-[0.95rem] leading-relaxed text-[color:rgba(244,243,238,0.82)]">
+                  A self-initiated experiment: an Alabama-built ML350, tailored like a Savile Row suit.
                 </p>
               </div>
             </Link>

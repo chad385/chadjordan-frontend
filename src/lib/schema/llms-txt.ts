@@ -49,7 +49,7 @@ export function generateLlmsTxt(siteUrl: string): string {
   lines.push("## Pages");
   lines.push("");
   lines.push(`- [Home](${SITE_URL}/): Introduction to Chad Jordan, his creative direction, applied AI work and traditional design. Selected work and track record.`);
-  lines.push(`- [Work](${SITE_URL}/work): Five projects, with Chad's account of how he approached each one.`);
+  lines.push(`- [Work](${SITE_URL}/work): Six projects, with Chad's account of how he approached each one.`);
   for (const project of PROJECTS) {
     lines.push(`- [${project.title}](${SITE_URL}${project.href}): ${project.classification}.`);
   }

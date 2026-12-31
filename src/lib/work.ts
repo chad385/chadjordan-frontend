@@ -3,7 +3,7 @@
  * Add a project here and a matching route under `src/app/work/` — no CMS required.
  */
 
-export type ProjectSlug = 'csg-pro' | 'clip-factory' | 'durindal' | 'nordlys' | 'if-i-could';
+export type ProjectSlug = 'csg-pro' | 'clip-factory' | 'durindal' | 'nordlys' | 'if-i-could' | 'savile-row-trash-can';
 
 export type ProjectImage = {
   src: string;
@@ -25,7 +25,7 @@ export type FilmAsset = {
 export type Project = {
   slug: ProjectSlug;
   href: `/work/${ProjectSlug}`;
-  index: '01' | '02' | '03' | '04' | '05';
+  index: '01' | '02' | '03' | '04' | '05' | '06';
   title: string;
   kicker: string;
   classification: string;
@@ -166,6 +166,30 @@ export const PROJECTS: Project[] = [
     cardAlt: 'IF I COULD still: a partner paused at a bedroom doorway, watching from the threshold',
     leadImage: '/media/if-i-could/if-i-could-01-threshold.webp',
     leadAlt: 'IF I COULD hero: a partner paused at a bedroom doorway, watching from the threshold',
+    cardFit: 'cover',
+  },
+  {
+    slug: 'savile-row-trash-can',
+    href: '/work/savile-row-trash-can',
+    index: '06',
+    title: 'The Savile Row Trash Can',
+    kicker: 'Supporting',
+    classification: 'Independent creative experiment',
+    summary:
+      'A self-initiated design experiment: an Alabama-built Mercedes ML350, tailored like a Savile Row suit. The car has not been built. All imagery is AI-assisted visualization.',
+    approach:
+      'It started as an offhand observation: the ML350 was built in Alabama, and Paul Smith once gave a Land Rover a coat of many colors. I worked out the palette and the panel layout the way a tailor would, then used AI image and motion tools to see the car in a studio, on a street, and in the wild.',
+    role: 'Concept, art direction, and visualization',
+    scope: 'Concept and art direction; color, material and finish; naming; AI-assisted visualization; motion',
+    appliesTo: [
+      'This is a self-initiated experiment. The car has not been built.',
+      'The work covers concept, naming, color, panel layout, and AI-assisted visualization.',
+      'It is an unofficial design concept, not affiliated with Paul Smith or Mercedes-Benz.',
+    ],
+    cardImage: '/media/savile-row/hero-studio.webp',
+    cardAlt: 'Color-blocked Mercedes ML350 in a studio, front three-quarter view',
+    leadImage: '/media/savile-row/hero-studio.webp',
+    leadAlt: 'Color-blocked Mercedes ML350 in a studio, front three-quarter view',
     cardFit: 'cover',
   },
 ];
@@ -334,6 +358,84 @@ export const NORDLYS_FILM: FilmAsset = {
   aspect: 'portrait',
   durationLabel: '32 seconds',
 };
+
+export const SAVILE_ROW_FILM: FilmAsset = {
+  src: '/media/savile-row/evolution-film.mp4',
+  poster: '/media/savile-row/evolution-film-poster.webp',
+  label: 'A Mercedes wagon morphs through the decades into the color-blocked ML350',
+  aspect: 'landscape',
+  durationLabel: '7 seconds',
+};
+
+export const SAVILE_ROW_PALETTE = [
+  '#1A477B',
+  '#54849E',
+  '#394550',
+  '#667F72',
+  '#A46673',
+  '#254956',
+  '#E8B23A',
+  '#141414',
+] as const;
+
+export const SAVILE_ROW_TURNTABLE: Array<ProjectImage & { width: number; height: number }> = [
+  {
+    src: '/media/savile-row/turntable-01.webp',
+    alt: 'Color-blocked ML350, front view',
+    caption: '01 — Front',
+    width: 449,
+    height: 309,
+  },
+  {
+    src: '/media/savile-row/turntable-02.webp',
+    alt: 'Color-blocked ML350, front three-quarter view',
+    caption: '02 — Front three-quarter',
+    width: 449,
+    height: 309,
+  },
+  {
+    src: '/media/savile-row/turntable-03.webp',
+    alt: 'Color-blocked ML350, side profile',
+    caption: '03 — Profile',
+    width: 449,
+    height: 309,
+  },
+  {
+    src: '/media/savile-row/turntable-04.webp',
+    alt: 'Color-blocked ML350, rear three-quarter view',
+    caption: '04 — Rear three-quarter',
+    width: 449,
+    height: 309,
+  },
+  {
+    src: '/media/savile-row/turntable-05.webp',
+    alt: 'Color-blocked ML350, rear view',
+    caption: '05 — Rear',
+    width: 449,
+    height: 309,
+  },
+  {
+    src: '/media/savile-row/turntable-06.webp',
+    alt: 'Color-blocked ML350, opposite rear three-quarter view',
+    caption: '06 — Rear three-quarter',
+    width: 449,
+    height: 309,
+  },
+  {
+    src: '/media/savile-row/turntable-07.webp',
+    alt: 'Color-blocked ML350, opposite side profile',
+    caption: '07 — Profile',
+    width: 449,
+    height: 309,
+  },
+  {
+    src: '/media/savile-row/turntable-08.webp',
+    alt: 'Color-blocked ML350, opposite front three-quarter view',
+    caption: '08 — Front three-quarter',
+    width: 449,
+    height: 309,
+  },
+];
 
 export const DURINDAL_QUOTES = [
   {
