@@ -10,7 +10,6 @@ export default function HeroFilm({
   label,
   width,
   height,
-  durationLabel,
   caption,
 }: {
   src: string;
@@ -18,14 +17,10 @@ export default function HeroFilm({
   label: string;
   width: number;
   height: number;
-  durationLabel?: string;
   caption?: string;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<FilmStatus>('pending');
-  const playLabel = durationLabel
-    ? `Play film · ${durationLabel.replace(/\s*seconds?/i, 's')}`
-    : 'Play film';
 
   useEffect(() => {
     const video = videoRef.current;
@@ -99,42 +94,44 @@ export default function HeroFilm({
   };
 
   const showControl = status === 'ready' || status === 'ended';
-  const controlLabel = status === 'ended' ? 'Replay' : playLabel;
+  const controlLabel = status === 'ended' ? 'Replay' : 'Play film';
   const controlAriaLabel = status === 'ended' ? 'Replay film' : 'Play film';
 
   return (
     <figure className="bg-[color:#e8e4e2]">
-      <div className="relative">
-        <video
-          ref={videoRef}
-          className="block h-auto w-full"
-          muted
-          playsInline
-          preload="auto"
-          poster={poster}
-          width={width}
-          height={height}
-          aria-label={label}
-          onPlay={() => setStatus('playing')}
-          onEnded={(event) => {
-            event.currentTarget.pause();
-            setStatus('ended');
-          }}
-        >
-          <source src={src} type="video/mp4" />
-        </video>
-        {showControl ? (
-          <button
-            type="button"
-            className="label absolute bottom-4 left-4 z-10 min-h-11 border border-[color:var(--ink)] bg-[color:rgba(244,243,238,0.94)] px-3 py-2 text-[color:var(--ink)] hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
-            aria-label={controlAriaLabel}
-            onClick={playFromStart}
-          >
-            {controlLabel}
-          </button>
-        ) : null}
-      </div>
-      {caption ? <figcaption className="label px-5 py-3 lg:px-8">{caption}</figcaption> : null}
+      <video
+        ref={videoRef}
+        className="block h-auto w-full"
+        muted
+        playsInline
+        preload="auto"
+        poster={poster}
+        width={width}
+        height={height}
+        aria-label={label}
+        onPlay={() => setStatus('playing')}
+        onEnded={(event) => {
+          event.currentTarget.pause();
+          setStatus('ended');
+        }}
+      >
+        <source src={src} type="video/mp4" />
+      </video>
+      {caption || showControl ? (
+        <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-2 lg:px-8">
+          {showControl ? (
+            <button
+              type="button"
+              className="label inline-flex min-h-11 min-w-11 items-center border border-[color:var(--ink)] bg-transparent px-3 text-[color:var(--ink)] hover:bg-[color:var(--ink)] hover:text-[color:var(--offwhite)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ink)]"
+              aria-label={controlAriaLabel}
+              onClick={playFromStart}
+            >
+              {controlLabel}
+            </button>
+          ) : null}
+          {caption ? <span className="label">{caption}</span> : null}
+        </figcaption>
+      ) : null}
     </figure>
   );
 }
