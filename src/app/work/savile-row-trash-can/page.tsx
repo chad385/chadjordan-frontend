@@ -16,6 +16,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { creativeWorkJsonLd } from '@/lib/schema/json-ld';
 
 const project = getProject('savile-row-trash-can')!;
+const PAUL_SMITH_DEFENDER_URL = 'https://www.paulsmith.com/discover/collaborations/land-rover';
 
 const SCOPE = [
   'Choosing the car',
@@ -86,8 +87,17 @@ export default function SavileRowTrashCanPage() {
               The Mercedes-Benz W163 was built in Alabama, which is how it came to be called the Alabama Trash Can.
             </p>
             <p>
-              The idea isn&apos;t mine. Paul Smith once gave a Land Rover Defender a coat of many colors, a panel at a
-              time. This is a tribute: the same treatment, applied to the least likely car I could think of.
+              The idea isn&apos;t mine.{' '}
+              <a
+                className="site-link"
+                href={PAUL_SMITH_DEFENDER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Paul Smith once gave a Land Rover Defender
+              </a>{' '}
+              a coat of many colors, a panel at a time. This is a tribute: the same treatment, applied to the least
+              likely car I could think of.
             </p>
             <p>The car hasn&apos;t been built. I haven&apos;t even seen the donor car in person. That hasn&apos;t stopped me.</p>
           </div>
@@ -186,9 +196,17 @@ export default function SavileRowTrashCanPage() {
       <section className="border-b border-[color:var(--hairline-light)]">
         <div className="mx-auto max-w-[1440px] px-5 py-8 lg:px-8">
           <p className="max-w-[72ch] font-[family-name:var(--font-mono)] text-[0.72rem] leading-relaxed tracking-[0.04em] text-[color:var(--text-muted)]">
-            A tribute to Paul Smith&apos;s color-blocked Land Rover Defender, by Chad Jordan. AI-assisted visualization.
-            An unofficial design concept, not affiliated with or commissioned by Paul Smith, Land Rover or
-            Mercedes-Benz.
+            A tribute to{' '}
+            <a
+              className="site-link"
+              href={PAUL_SMITH_DEFENDER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Paul Smith&apos;s color-blocked Land Rover Defender
+            </a>
+            , by Chad Jordan. AI-assisted visualization. An unofficial design concept, not affiliated with or
+            commissioned by Paul Smith, Land Rover or Mercedes-Benz.
           </p>
         </div>
       </section>
