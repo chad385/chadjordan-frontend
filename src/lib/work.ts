@@ -361,11 +361,11 @@ export const NORDLYS_FILM: FilmAsset = {
 };
 
 export const SAVILE_ROW_FILM: FilmAsset = {
-  src: '/media/savile-row/evolution-film.mp4',
-  poster: '/media/savile-row/evolution-film-poster.webp',
-  label: 'A Mercedes wagon morphs through the decades into the color-blocked ML350',
+  src: '/media/savile-row/evolution-film-v2.mp4',
+  poster: '/media/savile-row/hero-studio-poster.webp',
+  label: 'A stock black Mercedes ML350 turns into the color-blocked Savile Row Trash Can',
   aspect: 'landscape',
-  durationLabel: '7 seconds',
+  durationLabel: '10 seconds',
 };
 
 export const SAVILE_ROW_PALETTE = [

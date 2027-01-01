@@ -11,6 +11,7 @@ export default function HeroFilm({
   width,
   height,
   caption,
+  returnToPoster = false,
 }: {
   src: string;
   poster: string;
@@ -18,6 +19,7 @@ export default function HeroFilm({
   width: number;
   height: number;
   caption?: string;
+  returnToPoster?: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [status, setStatus] = useState<FilmStatus>('pending');
@@ -96,27 +98,43 @@ export default function HeroFilm({
   const showControl = status === 'ready' || status === 'ended';
   const controlLabel = status === 'ended' ? 'Replay' : 'Play film';
   const controlAriaLabel = status === 'ended' ? 'Replay film' : 'Play film';
+  const showPosterOverlay = returnToPoster && status !== 'playing';
 
   return (
     <figure className="bg-[color:#e8e4e2]">
-      <video
-        ref={videoRef}
-        className="block h-auto w-full"
-        muted
-        playsInline
-        preload="auto"
-        poster={poster}
-        width={width}
-        height={height}
-        aria-label={label}
-        onPlay={() => setStatus('playing')}
-        onEnded={(event) => {
-          event.currentTarget.pause();
-          setStatus('ended');
-        }}
-      >
-        <source src={src} type="video/mp4" />
-      </video>
+      <div className="relative">
+        <video
+          ref={videoRef}
+          className="block h-auto w-full"
+          muted
+          playsInline
+          preload="auto"
+          poster={poster}
+          width={width}
+          height={height}
+          aria-label={label}
+          onPlay={() => setStatus('playing')}
+          onEnded={(event) => {
+            event.currentTarget.pause();
+            setStatus('ended');
+          }}
+        >
+          <source src={src} type="video/mp4" />
+        </video>
+        {returnToPoster ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={poster}
+            alt=""
+            aria-hidden="true"
+            width={width}
+            height={height}
+            className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity ${
+              showPosterOverlay ? 'opacity-100 duration-[400ms]' : 'opacity-0 duration-0'
+            }`}
+          />
+        ) : null}
+      </div>
       {caption || showControl ? (
         <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-2 px-5 py-2 lg:px-8">
           {showControl ? (
